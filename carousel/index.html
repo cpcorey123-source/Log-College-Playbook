@@ -1,0 +1,849 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Carousel vs 3-2 Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --panel:#FFFFFF; --ink:#131A26; --muted:#566074; --line:#D3D9E1;
+  --accent:#D9541A; --accent-soft:#FBE4D8; --chip:#E2E7EE;
+  --navy:#1B2A4A; --teal:#0C7C73; --red:#C8102E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+    --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+  --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--accent)}
+
+/* hero */
+header.hero{padding-block:36px 20px;display:grid;gap:14px}
+.hero h1{font-size:clamp(56px,11vw,112px);font-weight:800;line-height:.88;text-transform:uppercase}
+.hero .lede{max-width:62ch;color:var(--muted);font-size:18px}
+.chant{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chant span{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:4px}
+.chant span b{color:var(--accent);margin-right:6px}
+
+section{padding-block:28px}
+.sec-head{display:grid;gap:6px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(34px,5vw,48px);font-weight:800;text-transform:uppercase;line-height:1}
+.sec-head p{color:var(--muted);max-width:68ch}
+
+/* stage layout */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.court-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.court-box svg{display:block;width:100%;height:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}
+.now{display:grid;gap:6px}
+.now .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--muted)}
+.now h3{font-size:34px;font-weight:800;text-transform:uppercase;line-height:1}
+.now p{font-size:17px;min-height:5.2em}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ol.steps li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:6px;font-weight:600;color:var(--muted);cursor:pointer}
+ol.steps li .n{font-family:var(--display);font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--chip);font-size:14px;flex:none}
+ol.steps li.on{background:var(--accent-soft);color:var(--ink)}
+ol.steps li.on .n{background:var(--accent);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.legend .x{color:var(--red);font-weight:800;font-style:normal;margin-right:6px}
+.legend .dash{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:4px;margin-right:6px}
+.legend .solid{display:inline-block;width:22px;border-top:3px solid var(--teal);vertical-align:4px;margin-right:6px}
+.legend .dot{display:inline-block;width:22px;border-top:3px dotted var(--accent);vertical-align:4px;margin-right:6px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:17px}
+.level{display:grid;gap:10px}
+.level h3{font-size:28px;font-weight:800;text-transform:uppercase}
+.level .time{font-family:var(--display);font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.level ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.drill-cap{font-weight:600;min-height:3em}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05}
+.card .cue{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--accent)}
+.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.badge i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.loop{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loop span{background:var(--chip);padding:2px 10px;border-radius:4px}
+.loop em{font-style:normal;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* fullscreen + video mode */
+.court-box:fullscreen{display:grid;place-items:center;background:#0E131B;padding:24px}
+.court-box:fullscreen svg{max-height:92vh;width:auto;max-width:100%}
+.fs-cap{display:none}
+.court-box:fullscreen .fs-cap, html.video .fs-cap{display:block;position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--display);font-weight:800;text-transform:uppercase;color:#fff;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+html.video body{padding:0;background:#0E131B}
+html.video .hide-video{display:none!important}
+html.video #motion{padding:0}
+html.video #motion .stage{display:block}
+html.video #motion .panel{display:none}
+html.video .court-box{height:100vh;display:grid;place-items:center;background:#0E131B;border:0;border-radius:0}
+html.video .court-box svg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 450px);height:auto}
+html.video .fs-cap{top:60px;bottom:auto;left:28px;right:auto;text-align:left;font-size:46px;line-height:1.02;max-width:340px}
+html.video .fs-sub{display:block;position:absolute;left:28px;top:200px;max-width:250px;color:#C9D1DE;font-family:var(--body);font-size:20px;line-height:1.35}
+.fs-sub{display:none}
+html.dvideo body{padding:0;background:#0E131B}
+html.dvideo header,html.dvideo section:not(#drill){display:none}
+html.dvideo #drill{padding:0}html.dvideo #drill .sec-head,html.dvideo #drill .panel{display:none}
+html.dvideo #drill .stage{display:block}
+html.dvideo #drill .court-box{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.dvideo #drill .court-box svg{position:absolute;right:30px;top:50%;transform:translateY(-50%);height:96vh;width:auto}
+html.dvideo .dcap{display:block;position:absolute;left:30px;top:60px;max-width:390px;color:#fff;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.15;text-transform:uppercase}
+.dcap{display:none}
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;border:1px solid transparent}
+.path-list li .n{font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip)}
+.path-list li small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.path-list li b{display:block;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;text-transform:uppercase}
+.path-list li.on{background:var(--accent-soft);border-color:var(--accent)}
+.path-list li.on .n{background:var(--accent);color:#fff}
+.path-list li.done .n{background:var(--ink);color:var(--bg)}
+#pathTabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pcap,.psub{display:none}
+html.pvideo body{padding:0;background:#0E131B}
+html.pvideo header,html.pvideo section:not(#path){display:none}
+html.pvideo #path{padding:0}html.pvideo #path .sec-head,html.pvideo #path .panel{display:none}
+html.pvideo #path .stage{display:block}
+html.pvideo #pathBox{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.pvideo #pathSvg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 520px);height:auto}
+html.pvideo .pcap{display:block;position:absolute;left:28px;top:50px;max-width:370px;color:#fff;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;text-transform:uppercase}
+html.pvideo .psub{display:block;position:absolute;left:28px;top:250px;max-width:360px;color:#C9D1DE;font-family:var(--body);font-size:22px;line-height:1.35}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<header class="hero hide-video">
+  <div class="eyebrow">Zone offense · vs 3-2 · Call it when you see three up top</div>
+  <h1>Carousel</h1>
+  <p class="lede">A 2-1-2 motion that runs itself. Guards swing the ball, the other three rotate through the holes a 3-2 leaves open, and after every side the team is back in the same shape, ready to go again the other way.</p>
+  <div class="chant" aria-label="Team chant">
+    <span><b>1</b>Corner</span><span><b>2</b>Dive + Flash</span><span><b>3</b>Swing back</span><span><b>4</b>Reverse + Run</span>
+  </div>
+</header>
+
+<section id="motion">
+  <div class="sec-head hide-video">
+    <div class="eyebrow">The motion</div>
+    <h2>Watch it run</h2>
+    <p>Learn it with no defense first. Press play and let it loop: it runs six sides in a row so you can see the three teal players cycle through every spot. Turn on the 3-2 once players know their path.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="motionBox">
+      <svg id="motionSvg" viewBox="-20 -24 540 330" role="img" aria-label="Animated half court showing the Carousel motion against a 3-2 zone"></svg>
+      <div class="fs-cap" id="fsCap"></div>
+      <div class="fs-sub" id="fsSub"></div>
+    </div>
+    <div class="panel">
+      <div class="now">
+        <div class="tag" id="sideTag">Left side · Rotation 1 of 6</div>
+        <h3 id="beatTitle">Set</h3>
+        <p id="beatText"></p>
+      </div>
+      <ol class="steps" id="stepList"></ol>
+      <div class="controls">
+        <button class="primary" id="playBtn" type="button">Play</button>
+        <button id="prevBtn" type="button">◀ Back</button>
+        <button id="nextBtn" type="button">Step ▶</button>
+        <button id="speedBtn" type="button">Speed: Normal</button>
+      </div>
+      <div class="toggles">
+        <button id="defBtn" type="button" aria-pressed="false">Add 3-2 defense</button>
+        <button id="readBtn" type="button" aria-pressed="true">Scoring reads</button>
+        <button id="fsBtn" type="button">Big screen</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--navy)"></i>Guards (swing it)</span>
+        <span><i style="background:var(--teal)"></i>Rotators (move every side)</span>
+        <span><span class="x">X</span>3-2 zone</span>
+        <span><span class="dash"></span>Pass</span>
+        <span><span class="solid"></span>Cut</span>
+        <span><span class="dot"></span>Scoring read</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="sec-head hide-video">
+    <div class="eyebrow">Learn your path · no defense</div>
+    <h2>Where do I go?</h2>
+    <p>Pick the spot you start at. Only you move in color, one stop at a time, and the list tells you what the ball does right before you move. Four stops, then the loop starts over.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="pathBox">
+      <div class="pcap" id="pathCap"></div>
+      <div class="psub" id="pathSub"></div>
+      <svg id="pathSvg" viewBox="-20 -24 540 330" role="img" aria-label="Animated court showing one player's path through the Carousel motion"></svg>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="pathTabs">
+        <button type="button" data-spot="LS">Left slot</button>
+        <button type="button" data-spot="RS">Right slot</button>
+        <button type="button" data-spot="HP">High post</button>
+        <button type="button" data-spot="LC">Left corner</button>
+        <button type="button" data-spot="RC">Right corner</button>
+      </div>
+      <div class="now"><div class="tag" id="pathRole"></div><h3 id="pathTitle"></h3></div>
+      <ol class="path-list" id="pathList"></ol>
+      <div class="controls">
+        <button class="primary" id="pPlay" type="button">Pause</button>
+        <button id="pRestart" type="button">Start over</button>
+        <button id="pSpeed" type="button">Speed: Normal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Why it works</div>
+    <h2>Attack the back line</h2>
+    <p>A 3-2 puts three defenders up top and only two to guard the whole baseline. Carousel keeps the top three busy and makes those two bottom defenders cover too much ground.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Two guards, three defenders</h3><p>Guards stand in the gaps beside the top defender. Two defenders have to guess who takes the ball, and a quick swing makes all three slide.</p></div>
+    <div class="card"><h3>The corner pass empties the paint</h3><p>When the ball hits the corner, one of the two bottom defenders has to run out. Now one defender is guarding the whole paint.</p></div>
+    <div class="card"><h3>Dive + flash hits both holes</h3><p>The ball-side block and the free-throw line are the two soft spots once that defender leaves. We put a body in each at the same moment.</p></div>
+    <div class="card"><h3>The baseline run finds the empty corner</h3><p>The zone shifted to the ball. The runner lands in the corner they left, ready to catch on the reversal.</p></div>
+  </div>
+</section>
+
+<section id="drill" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">The drill · 20 players · 5 lines of 4</div>
+    <h2>Carousel Waves</h2>
+    <p>One line at each spot. The front of every line steps in and runs the full motion with real cuts: dive, flash, and the baseline run. When the wave ends, each player goes to the back of <b>the line to the right of the spot where they finished</b> (facing the basket; right corner wraps to left corner). That order sends every player through all five spots.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box">
+      <div class="dcap" id="dcapO"></div>
+      <svg id="drillSvg" viewBox="-100 -30 700 690" role="img" aria-label="Animated drill setup with five lines of four players rotating through the spots"></svg>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" id="lv1" aria-pressed="true">Level 1</button>
+        <button type="button" id="lv2" aria-pressed="false">Level 2</button>
+        <button type="button" id="lv3" aria-pressed="false">Level 3</button>
+      </div>
+      <div class="level" id="levelInfo"></div>
+      <p class="drill-cap" id="drillCap"></p>
+      <div class="meta" id="drillMeta"></div>
+      <div class="controls">
+        <button class="primary" id="dPlay" type="button">Pause</button>
+        <button id="dNext" type="button">Step ▶</button>
+        <button id="dReset" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Player jobs</div>
+    <h2>Who does what</h2>
+    <p>Teach the spots, not the players. Whoever is standing at a spot does that spot's job.</p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <span class="badge"><i style="background:var(--navy)"></i>Left + right slot</span>
+      <h3>Guards</h3>
+      <div class="cue">Sit in the gaps</div>
+      <ul>
+        <li>Line up between the top defender and the wing defender, never straight in front of one.</li>
+        <li>Two-count rule: catch, look, move it.</li>
+        <li>On the reversal catch, rip and attack the gap if the top defender is late.</li>
+        <li>Never dribble the ball into the corner. Pass it there.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge"><i style="background:var(--teal)"></i>Free-throw line</span>
+      <h3>High post</h3>
+      <div class="cue">Flash, face, find</div>
+      <ul>
+        <li>Arrive on the flash as the corner catches, with hands ready.</li>
+        <li>Catch and turn to face the rim every time.</li>
+        <li>Look rim, then the diver, then the weak-side guard.</li>
+        <li>Ball goes to a corner and you're already here? Dive to that block.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge"><i style="background:var(--teal)"></i>Both corners</span>
+      <h3>Corners</h3>
+      <div class="cue">Deep and wide</div>
+      <ul>
+        <li>Feet on the baseline and sideline corner. Stretch the bottom two defenders.</li>
+        <li>Ball-side corner: catch ready to shoot.</li>
+        <li>Weak-side corner: when the ball goes to the other corner, flash to the free-throw line.</li>
+        <li>After a dive, run the baseline to the empty corner.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>The rotators' loop</h3>
+    <p>Every teal player follows the same path. Teach this one sentence and the motion takes care of itself.</p>
+    <div class="loop"><span>Weak corner</span><em>→</em><span>Flash high</span><em>→</em><span>Dive</span><em>→</em><span>Run baseline</span><em>→</em><span>Corner catch</span><em>→</em><span>Weak corner…</span></div>
+  </div>
+</section>
+
+<section id="fixes" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Coaching</div>
+    <h2>What to watch for</h2>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>You see</th><th>Say</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Players standing right in front of defenders</td><td>"Gaps, not faces."</td><td>Freeze the drill and have each player point to the two defenders they're splitting.</td></tr>
+        <tr><td>The flash comes too early</td><td>"Flash on the catch."</td><td>The weak corner leaves only when the ball hits the other corner's hands.</td></tr>
+        <tr><td>The diver stops and watches</td><td>"Dive, then run."</td><td>Two-count on the block. No pass? Sprint the baseline to the empty corner.</td></tr>
+        <tr><td>Slow ball movement</td><td>"Two-count."</td><td>In Level 1, count out loud as a team. Hold it past two and the wave does 5 push-ups.</td></tr>
+        <tr><td>Play breaks (deflection, bad pass)</td><td>"RESET!"</td><td>Ball to the nearest slot, everyone fills the closest open spot in the 2-1-2, point guard calls "Carousel" again.</td></tr>
+        <tr><td>Defense switches out of the 3-2</td><td>"Read the top."</td><td>Count the defenders above the free-throw line. Three means Carousel. Two means your 2-3 set.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="install" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Installing it</div>
+    <h2>First three practices</h2>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="cue">Practice 1</div><h3>Walk it</h3><p>Show this page on a screen for 3 minutes. Then Level 1 only: walk, jog, game speed. Goal is 10 clean waves in a row with no coach talking.</p></div>
+    <div class="card"><div class="cue">Practice 2</div><h3>See it</h3><p>Level 1 at game speed as a warm-up (5 min), then Level 2 with a shadow defense. Stop waves to ask "where's the hole?"</p></div>
+    <div class="card"><div class="cue">Practice 3 +</div><h3>Score it</h3><p>Level 2 as a 5-minute warm-up, then Level 3 live to 11. From here, keep 10–12 minutes a week so it stays automatic.</p></div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const C={floor:"#E3BA82",floor2:"#D6A96E",paint:"#CF9A5C",line:"#FFFBF3",navy:"#1B2A4A",teal:"#0C7C73",red:"#C8102E",ball:"#E8601C",ink:"#131A26",wait:"#8C95A5",read:"#D9541A"};
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isVideo=location.hash==="#video";const pathHash=(location.hash.match(/^#path(LS|RS|HP|LC|RC)$/)||[])[1];if(pathHash)document.documentElement.classList.add("pvideo");const isDVideo=location.hash==="#drillvideo"||location.hash==="#drillvideo2";
+if(isDVideo)document.documentElement.classList.add("dvideo");
+if(isVideo)document.documentElement.classList.add("video");
+
+/* ---------- court ---------- */
+function drawCourt(svg,opts){
+  const defs=el("defs",{},svg);
+  const pat=el("pattern",{id:svg.id+"pl",width:"24",height:"8",patternUnits:"userSpaceOnUse"},defs);
+  el("rect",{width:"24",height:"8",fill:C.floor},pat);
+  el("line",{x1:"0",y1:"0",x2:"0",y2:"8",stroke:"#C99A5E","stroke-width":"0.6",opacity:"0.55"},pat);
+  ["arrowNavy","arrowTeal","arrowInk","arrowRead"].forEach((id,i)=>{
+    const col=[C.navy,C.teal,C.ink,C.read][i];
+    const m=el("marker",{id:svg.id+id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);
+  });
+  if(opts&&opts.outer){el("rect",{x:opts.outer[0],y:opts.outer[1],width:opts.outer[2],height:opts.outer[3],fill:C.floor2,rx:"8"},svg);}
+  const H=opts&&opts.full?470:290;
+  el("rect",{x:"0",y:"0",width:"500",height:H,fill:"url(#"+svg.id+"pl)"},svg);
+  const g=el("g",{fill:"none",stroke:C.line,"stroke-width":"3"},svg);
+  el("rect",{x:"170",y:"0",width:"160",height:"190",fill:C.paint,stroke:C.line},g);
+  el("path",{d:"M190 190 A60 60 0 0 0 310 190"},g);
+  el("path",{d:"M190 190 A60 60 0 0 1 310 190","stroke-dasharray":"8 8"},g);
+  el("path",{d:"M59.6 0 A197.5 197.5 0 1 0 440.4 0"},g);
+  el("line",{x1:"160",y1:"72",x2:"170",y2:"72"},g);el("line",{x1:"330",y1:"72",x2:"340",y2:"72"},g);
+  el("line",{x1:"160",y1:"110",x2:"170",y2:"110"},g);el("line",{x1:"330",y1:"110",x2:"340",y2:"110"},g);
+  el("line",{x1:"220",y1:"40",x2:"280",y2:"40","stroke-width":"4"},g);
+  el("circle",{cx:"250",cy:"52",r:"9",stroke:C.ball},g);
+  if(opts&&opts.full){
+    el("line",{x1:"0",y1:"470",x2:"500",y2:"470"},g);
+    el("path",{d:"M190 470 A60 60 0 0 1 310 470"},g);
+  }
+  el("rect",{x:"0",y:"0",width:"500",height:opts&&opts.full?470:H,fill:"none",stroke:C.line,"stroke-width":"4"},svg);
+  if(!(opts&&opts.full)){ // fade bottom edge
+    const lg=el("linearGradient",{id:svg.id+"fade",x1:"0",y1:"0",x2:"0",y2:"1"},defs);
+    el("stop",{offset:"0","stop-color":"#000","stop-opacity":"0"},lg);
+  }
+}
+
+/* ---------- geometry ---------- */
+const SP={LS:[172,262],RS:[328,262],HP:[250,182],LC:[30,32],RC:[470,32],LB:[184,92],RB:[316,92]};
+const mx=p=>[500-p[0],p[1]];
+function mirrorDef(a){return [mx(a[0]),mx(a[2]),mx(a[1]),mx(a[4]),mx(a[3])];}
+const DEF={};
+DEF.LS=[[210,224],[112,182],[360,200],[196,76],[306,82]];
+DEF.LC=[[214,206],[146,146],[300,168],[74,62],[204,100]];
+DEF.LC2=[[236,212],[166,124],[312,152],[74,62],[198,96]];
+DEF.RS=mirrorDef(DEF.LS);DEF.RC=mirrorDef(DEF.LC);DEF.RC2=mirrorDef(DEF.LC2);
+function divePath(S){const b=SP[S+"B"];return [SP.HP,[S==="L"?214:286,136],b];}
+function flashPath(W){const p=[SP.RC,[438,108],[336,170],SP.HP];return W==="R"?p:p.map((q,i)=>i===3?q:mx(q));}
+function runPath(S){const p=[SP.LB,[214,22],[300,20],[418,28],SP.RC];return S==="L"?p:p.map(mx);}
+const GUARDS=new Set([1,2]);
+const colorOf=id=>GUARDS.has(id)?C.navy:C.teal;
+const sideName=s=>s==="L"?"left":"right";
+
+/* ---------- timeline ---------- */
+function endPos(b){const e={};for(const k in b.start)e[k]=b.start[k].slice();b.moves.forEach(m=>e[m.id]=m.path[m.path.length-1].slice());return e;}
+function buildBeats(who0,nSides,withSet){
+  const who=Object.assign({},who0);
+  let pos={};for(const s in who)pos[who[s]]=SP[s].slice();
+  const beats=[];
+  const cp=o=>{const r={};for(const k in o)r[k]=o[k].slice();return r;};
+  if(withSet)beats.push({step:0,side:"L",phase:0,title:"Set: 2-1-2",text:"Guards sit in the gaps beside the top defender. One player at the free-throw line, two deep in the corners. Point guard calls \u201CCarousel!\u201D",start:cp(pos),moves:[],pass:null,ball:who.LS,def0:DEF.LS,def1:DEF.LS,reads:[]});
+  for(let ph=0;ph<nSides;ph++){
+    const S=ph%2===0?"L":"R",O=S==="L"?"R":"L";
+    const gs=who[S+"S"],go=who[O+"S"],cs=who[S+"C"],cw=who[O+"C"],hp=who.HP;
+    const mk=(o)=>{o.start=cp(pos);o.side=S;o.phase=ph;beats.push(o);
+      o.moves.forEach(m=>{pos[m.id]=m.path[m.path.length-1].slice();});};
+    mk({step:1,title:"Corner",text:`${gs} passes to ${cs} in the ${sideName(S)} corner. That pass pulls a bottom defender out of the paint.`,moves:[],pass:[gs,cs],ball:gs,def0:DEF[S+"S"],def1:DEF[S+"C"],reads:[{at:cs,label:"Shot?"}]});
+    mk({step:2,title:"Dive + Flash",text:`${hp} dives to the ${sideName(S)} block. ${cw} flashes from the weak corner to the free-throw line. ${cs} reads: shoot, hit the dive, or hit the flash.`,moves:[{id:hp,path:divePath(S)},{id:cw,path:flashPath(O)}],pass:null,ball:cs,def0:DEF[S+"C"],def1:DEF[S+"C2"],reads:[{from:cs,to:hp,label:"Dive"},{from:cs,to:cw,label:"Flash"},{from:cw,to:hp,label:"High-low"}]});
+    mk({step:3,title:"Swing back",text:`Nothing open? ${cs} passes back out to ${gs}. ${hp} holds the block for a two-count.`,moves:[],pass:[cs,gs],ball:cs,def0:DEF[S+"C2"],def1:DEF[S+"S"],reads:[]});
+    mk({step:4,title:"Reverse + Run",text:`${gs} swings it to ${go}. ${hp} runs the baseline under the rim to the empty ${sideName(O)} corner. Same 2-1-2 shape again. Now go the other way.`,moves:[{id:hp,path:runPath(S)}],pass:[gs,go],ball:gs,def0:DEF[S+"S"],def1:DEF[O+"S"],reads:[{from:go,to:hp,label:"Corner"},{at:go,label:"Attack gap"}]});
+    who.HP=cw;who[O+"C"]=hp;
+  }
+  beats.forEach(b=>b.end=endPos(b));
+  return {beats,who,pos};
+}
+const beats=buildBeats({LS:1,RS:2,HP:3,LC:4,RC:5},6,true).beats;
+
+/* ---------- motion render ---------- */
+const svg=document.getElementById("motionSvg");
+drawCourt(svg,{});
+const gTrail=el("g",{},svg),gRead=el("g",{},svg),gDef=el("g",{},svg),gOff=el("g",{},svg);
+const ballEl=el("g",{},svg);
+el("circle",{r:"8",fill:C.ball,stroke:"#5A2100","stroke-width":"1.5"},ballEl);
+el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":"1"},ballEl);
+const offEls={},defEls=[];
+for(let id=1;id<=5;id++){
+  const g=el("g",{},gOff);
+  el("circle",{r:"17",fill:colorOf(id),stroke:"#fff","stroke-width":"3"},g);
+  const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":"800","font-size":"22"},g);t.textContent=id;
+  offEls[id]=g;
+}
+for(let i=0;i<5;i++){
+  const g=el("g",{},gDef);
+  el("path",{d:"M-10 -10 L10 10 M10 -10 L-10 10",stroke:C.red,"stroke-width":"5","stroke-linecap":"round"},g);
+  const t=el("text",{x:"13",y:"14",fill:C.red,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"14"},g);t.textContent=i+1;
+  defEls.push(g);
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function along(path,t){
+  const L=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);L.push(d);tot+=d;}
+  let d=t*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const u=L[i]?clamp(d/L[i],0,1):1;return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}d-=L[i];}
+  return path[path.length-1];
+}
+function trim(path,a,b){ // shorten start by a, end by b
+  const p=path.map(q=>q.slice());
+  const s0=p[0],s1=p[1];let d=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);if(d>a){p[0]=[s0[0]+(s1[0]-s0[0])*a/d,s0[1]+(s1[1]-s0[1])*a/d];}
+  const n=p.length-1,e0=p[n-1],e1=p[n];d=Math.hypot(e1[0]-e0[0],e1[1]-e0[1]);if(d>b){p[n]=[e1[0]-(e1[0]-e0[0])*b/d,e1[1]-(e1[1]-e0[1])*b/d];}
+  return p;
+}
+function smoothD(p){ // rounded polyline
+  if(p.length<3)return "M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");
+  let d="M"+p[0][0]+" "+p[0][1];
+  for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=` Q${p[i][0]} ${p[i][1]} ${m[0]} ${m[1]}`;}
+  const l=p[p.length-1];return d+` L${l[0]} ${l[1]}`;
+}
+
+let idx=0,t=0,playing=false,stepOnce=false,speed=1,showDef=false,showReads=true,last=null;
+const DUR=1800,HOLD=1500;
+
+function drawTrails(b,gTrail,gRead,pfx,isGuard){
+  gTrail.innerHTML="";if(gRead)gRead.innerHTML="";
+  b.moves.forEach(m=>{
+    const g=isGuard(+m.id);
+    el("path",{d:smoothD(trim(m.path,20,20)),fill:"none",stroke:g?C.navy:C.teal,"stroke-width":"4","stroke-linecap":"round",opacity:"0.9","marker-end":`url(#${pfx}${g?"arrowNavy":"arrowTeal"})`},gTrail);
+  });
+  if(b.pass){
+    const a=b.start[b.pass[0]],z=b.end[b.pass[1]];
+    el("path",{d:smoothD(trim([a,z],20,22)),fill:"none",stroke:C.ink,"stroke-width":"3","stroke-dasharray":"9 7","marker-end":`url(#${pfx}arrowInk)`},gTrail);
+  }
+  if(!gRead)return;
+  b.reads.forEach(r=>{
+    if(r.at){const p=b.end[r.at];
+      el("circle",{cx:p[0],cy:p[1],r:"26",fill:"none",stroke:C.read,"stroke-width":"3","stroke-dasharray":"3 5"},gRead);
+      label(p[0],p[1]-36,r.label);
+    }else{const a=b.end[r.from],z=b.end[r.to];
+      el("path",{d:smoothD(trim([a,z],22,24)),fill:"none",stroke:C.read,"stroke-width":"3","stroke-dasharray":"2 6","stroke-linecap":"round","marker-end":"url(#motionSvgarrowRead)"},gRead);
+      label((a[0]+z[0])/2,(a[1]+z[1])/2,r.label);
+    }
+  });
+}
+function label(x,y,txt){
+  const g=el("g",{transform:`translate(${x},${y})`},gRead);
+  const w=txt.length*8.2+16;
+  el("rect",{x:-w/2,y:"-12",width:w,height:"24",rx:"12",fill:"#fff",stroke:C.read,"stroke-width":"2"},g);
+  const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.read,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"15"},g);t.textContent=txt.toUpperCase();
+}
+const titleEl=document.getElementById("beatTitle"),textEl=document.getElementById("beatText"),sideEl=document.getElementById("sideTag"),listEl=document.getElementById("stepList"),fsCap=document.getElementById("fsCap"),fsSub=document.getElementById("fsSub");
+const STEPN=["Set: 2-1-2","Corner","Dive + Flash","Swing back","Reverse + Run"];
+STEPN.forEach((n,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${i===0?"•":i}</span>${n}`;li.addEventListener("click",()=>{jumpToStep(i);});listEl.appendChild(li);});
+function jumpToStep(s){ // jump within current phase
+  const cur=beats[idx];let target=beats.findIndex(b=>b.phase===cur.phase&&b.step===s);
+  if(s===0)target=0; if(target<0)return; go(target,true);
+}
+function setText(b){
+  titleEl.textContent=b.title;textEl.textContent=b.text;
+  sideEl.textContent=`${b.side==="L"?"Left":"Right"} side · Rotation ${b.phase+1} of 6`;
+  [...listEl.children].forEach((li,i)=>li.classList.toggle("on",i===b.step));
+  fsCap.textContent=b.step?`${b.step}. ${b.title}`:b.title; fsSub.textContent=b.text;
+}
+function render(){
+  const b=beats[idx];const dur=DUR/speed;
+  const p=clamp(t/dur,0,1),e=ease(p);
+  const cur={};
+  for(let id=1;id<=5;id++){
+    const m=b.moves.find(m=>m.id===id);
+    cur[id]=m?along(m.path,e):b.start[id];
+    offEls[id].setAttribute("transform",`translate(${cur[id][0]},${cur[id][1]})`);
+  }
+  // ball
+  let bp;
+  if(b.pass){const pf=b.moves.length?0.5:0.8;const u=ease(clamp(p/pf,0,1));const a=b.start[b.pass[0]],z=cur[b.pass[1]];bp=[a[0]+(z[0]-a[0])*u,a[1]+(z[1]-a[1])*u];if(u>=1)bp=cur[b.pass[1]];
+    if(u>=1)bp=[bp[0]+13,bp[1]-13];else if(u<=0)bp=[a[0]+13,a[1]-13];}
+  else{const h=cur[b.ball];bp=[h[0]+13,h[1]-13];}
+  ballEl.setAttribute("transform",`translate(${bp[0]},${bp[1]})`);
+  const ed=ease(clamp((p-0.08)/0.92,0,1));
+  for(let i=0;i<5;i++){const a=b.def0[i],z=b.def1[i];defEls[i].setAttribute("transform",`translate(${a[0]+(z[0]-a[0])*ed},${a[1]+(z[1]-a[1])*ed})`);}
+  gDef.style.display=showDef?"":"none";
+  gRead.style.opacity=showReads&&p>=1?"1":"0";
+  gTrail.style.opacity=String(0.35+0.65*Math.min(1,p*3));
+}
+function go(i,animate){
+  idx=(i+beats.length)%beats.length;t=animate?0:DUR/speed;drawTrails(beats[idx],gTrail,gRead,"motionSvg",id=>GUARDS.has(id));setText(beats[idx]);render();
+}
+function tick(ts){
+  if(last==null)last=ts;const dt=ts-last;last=ts;
+  if(playing||stepOnce){
+    t+=dt;const dur=DUR/speed,hold=HOLD/speed;
+    if(stepOnce&&t>=dur){t=dur;stepOnce=false;}
+    if(playing&&t>=dur+hold){go(idx+1,true);}
+    render();
+  }
+  requestAnimationFrame(tick);
+}
+const playBtn=document.getElementById("playBtn");
+function setPlaying(v){playing=v;playBtn.textContent=v?"Pause":"Play";}
+playBtn.onclick=()=>{setPlaying(!playing);};
+document.getElementById("nextBtn").onclick=()=>{setPlaying(false);go(idx+1,true);stepOnce=true;};
+document.getElementById("prevBtn").onclick=()=>{setPlaying(false);go(idx-1,true);stepOnce=true;};
+const speedBtn=document.getElementById("speedBtn");
+speedBtn.onclick=()=>{speed=speed===1?0.55:1;speedBtn.textContent="Speed: "+(speed===1?"Normal":"Slow");t=Math.min(t,DUR/speed);};
+const defBtn=document.getElementById("defBtn"),readBtn=document.getElementById("readBtn");
+defBtn.onclick=()=>{showDef=!showDef;defBtn.setAttribute("aria-pressed",showDef);render();};
+readBtn.onclick=()=>{showReads=!showReads;readBtn.setAttribute("aria-pressed",showReads);render();};
+document.getElementById("fsBtn").onclick=()=>{const box=document.getElementById("motionBox");try{const r=box.requestFullscreen&&box.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+go(0,false);
+if(isVideo){speed=0.8;setPlaying(true);go(0,true);}
+else if(!reduce){setPlaying(true);go(0,true);}
+requestAnimationFrame(tick);
+
+/* ---------- learn your path ---------- */
+(function(){
+const psvg=document.getElementById("pathSvg");
+drawCourt(psvg,{});
+const pRoute=el("g",{},psvg),pBadge=el("g",{},psvg),pOff=el("g",{},psvg),pBall=el("g",{},psvg);
+el("circle",{r:"8",fill:C.ball,stroke:"#5A2100","stroke-width":"1.5"},pBall);
+el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":"1"},pBall);
+const START={LS:1,RS:2,HP:3,LC:4,RC:5};
+const NAME={LS:"left slot",RS:"right slot",HP:"free-throw line",LC:"left corner",RC:"right corner",LB:"left block",RB:"right block"};
+const TAB={LS:"Left slot",RS:"Right slot",HP:"High post",LC:"Left corner",RC:"Right corner"};
+const pEls={};
+for(let id=1;id<=5;id++){
+  const g=el("g",{},pOff);
+  el("circle",{r:"17",fill:GUARDS.has(id)?C.navy:C.teal,stroke:"#fff","stroke-width":"3"},g);
+  const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":"800","font-size":"22"},g);t.textContent=id;
+  const you=el("g",{},g);
+  el("circle",{r:"25",fill:"none",stroke:C.ball,"stroke-width":"4"},you);
+  const yl=el("text",{y:"-31","text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},you);yl.textContent="YOU";
+  pEls[id]={g,you};
+}
+function nearest(p){let best=null,bd=1e9;for(const k in SP){const d=Math.hypot(SP[k][0]-p[0],SP[k][1]-p[1]);if(d<bd){bd=d;best=k;}}return best;}
+let P=null,pi=0,pt=0,pPlaying=!reduce||!!pathHash,pSpeed=1,pLast=null,pEnd=false;
+const DURP=1300,HOLDE=2700,HOLDN=450,HOLDEND=2600;
+function setup(spot){
+  const f=START[spot];
+  const T=buildBeats(START,3,true).beats;
+  const ev=[];
+  for(let i=1;i<T.length&&ev.length<4;i++){
+    const b=T[i],sd=sideName(b.side),od=sideName(b.side==="L"?"R":"L");
+    const m=b.moves.find(m=>m.id===f);
+    if(m){
+      const from=nearest(b.start[f]);
+      if(b.step===2&&from==="HP")ev.push({i,trigger:`The ${sd} corner catches the ball`,action:`Dive to the ${sd} block`,kind:"move",m});
+      else if(b.step===2)ev.push({i,trigger:`The ball goes to the ${sd} corner`,action:"Flash to the free-throw line",kind:"move",m});
+      else if(b.step===4)ev.push({i,trigger:"The guard swings it across the top",action:`Run the baseline to the ${od} corner`,kind:"move",m});
+    }else if(b.pass&&b.pass[1]===f){
+      if(b.step===1)ev.push({i,trigger:"The guard passes to your corner",action:"Catch it. Shoot, or pass back out",kind:"catch"});
+      else if(b.step===3)ev.push({i,trigger:"The corner passes it back",action:"Catch it back",kind:"catch"});
+      else if(b.step===4)ev.push({i,trigger:"The other guard swings it to you",action:"Catch the swing. Attack the gap if it's open",kind:"catch"});
+    }else if(b.pass&&b.pass[0]===f&&GUARDS.has(f)){
+      if(b.step===1)ev.push({i,trigger:ev.length?"You have the ball":"Coach calls “Carousel!”",action:`Pass to the ${sd} corner`,kind:"pass"});
+      else if(b.step===4)ev.push({i,trigger:"You got it back",action:"Swing it to the other guard",kind:"pass"});
+    }
+  }
+  const e4=ev[ev.length-1].i;let end=e4;while(end<T.length-1&&T[end].step!==4)end++;
+  const finalSpot=nearest(T[end].end[f]);
+  const back=finalSpot===spot?`Back where you started, at the ${NAME[spot]}. Run it again.`:(GUARDS.has(f)?`Still at the ${NAME[finalSpot]}. Run it again.`:`You're in the ${NAME[finalSpot]} again. Same four stops, now on the other side.`);
+  P={spot,f,T:T.slice(0,end+1),ev,back,evAt:{}};
+  ev.forEach((e,k)=>P.evAt[e.i]=k);
+  // route drawing
+  pRoute.innerHTML="";pBadge.innerHTML="";
+  const offs=[[-28,-28],[28,-28],[28,28],[-28,28]];
+  ev.forEach((e,k)=>{
+    const b=T[e.i];let bp;
+    if(e.kind==="move"){
+      e.r=el("path",{d:smoothD(trim(e.m.path,20,20)),fill:"none",stroke:C.ball,"stroke-width":"5","stroke-linecap":"round",opacity:"0.85","marker-end":"url(#pathSvgarrowRead)"},pRoute);
+      const z=e.m.path[e.m.path.length-1];bp=[z[0]+offs[k][0],z[1]+offs[k][1]];
+    }else if(e.kind==="pass"){
+      const a=b.start[b.pass[0]],z=b.end[b.pass[1]];
+      e.r=el("path",{d:smoothD(trim([a,z],20,22)),fill:"none",stroke:C.ball,"stroke-width":"3","stroke-dasharray":"9 7",opacity:"0.85","marker-end":"url(#pathSvgarrowRead)"},pRoute);
+      bp=[(a[0]+z[0])/2,(a[1]+z[1])/2];
+    }else{const z=b.end[P.f];bp=[z[0]+offs[k][0],z[1]+offs[k][1]];}
+    const g=el("g",{transform:`translate(${bp[0]},${bp[1]})`},pBadge);
+    el("circle",{r:"13",fill:"#fff",stroke:C.ball,"stroke-width":"3"},g);
+    const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.ball,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},g);t.textContent=k+1;
+    e.g=g;
+  });
+  for(let id=1;id<=5;id++){const E=pEls[id];E.g.setAttribute("opacity",id===f?"1":"0.3");E.you.style.display=id===f?"":"none";}
+  pOff.appendChild(pEls[f].g);
+  // panel
+  document.querySelectorAll("#pathTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spot===spot));
+  document.getElementById("pathRole").textContent=GUARDS.has(f)?"Guard · you swing the ball":"Rotator · you move every side";
+  document.getElementById("pathTitle").textContent="You start: "+TAB[spot];
+  const list=document.getElementById("pathList");list.innerHTML="";
+  ev.forEach((e,k)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${k+1}</span><div><small>When: ${e.trigger}</small><b>${e.action}</b></div>`;list.appendChild(li);});
+  const li=document.createElement("li");li.innerHTML=`<span class="n">↻</span><div><small>Then</small><b>${back}</b></div>`;list.appendChild(li);
+  pi=0;pt=0;pEnd=false;markList();pRender();
+  window.__pathMs=P.T.reduce((s,b,i)=>s+DURP+(P.evAt[i]!=null?HOLDE:HOLDN),0)+HOLDEND;
+}
+function markList(){
+  const lis=[...document.getElementById("pathList").children];
+  const cur=P.evAt[pi];
+  lis.forEach((li,k)=>{const e=P.ev[k];li.classList.toggle("on",pEnd?k===lis.length-1:k===cur);li.classList.toggle("done",!pEnd&&e&&e.i<pi);});
+  P.ev.forEach(e=>{if(e.g)e.g.style.display="none";if(e.r)e.r.style.display=(!pEnd&&e.i===pi)?"":"none";});
+  const cap=document.getElementById("pathCap"),sub=document.getElementById("pathSub");
+  if(pEnd){cap.textContent="Back to start";sub.textContent=P.back;}
+  else if(cur!=null){cap.textContent=`${cur+1}. ${P.ev[cur].action}`;sub.textContent="When: "+P.ev[cur].trigger;}
+  else{cap.textContent=pi===0?"You start: "+TAB[P.spot]:"Watch the ball";sub.textContent=pi===0?"Find the orange ring. That's you.":P.T[pi].title;}
+}
+function pRender(){
+  const b=P.T[pi];const p=clamp(pt/(DURP/pSpeed),0,1),e=ease(p);const cur={};
+  for(let id=1;id<=5;id++){const m=b.moves.find(m=>m.id===id);cur[id]=m?along(m.path,e):b.start[id];pEls[id].g.setAttribute("transform",`translate(${cur[id][0]},${cur[id][1]})`);}
+  let bp;
+  if(b.pass){const pf=b.moves.length?0.5:0.8;const u=ease(clamp(p/pf,0,1));const a=b.start[b.pass[0]],z=cur[b.pass[1]];bp=u>=1?[z[0]+13,z[1]-13]:u<=0?[a[0]+13,a[1]-13]:[a[0]+(z[0]-a[0])*u,a[1]+(z[1]-a[1])*u];}
+  else{const h=cur[b.ball];bp=[h[0]+13,h[1]-13];}
+  pBall.setAttribute("transform",`translate(${bp[0]},${bp[1]})`);
+}
+function pTick(ts){
+  if(pLast==null)pLast=ts;const dt=ts-pLast;pLast=ts;
+  if(pPlaying&&P){
+    pt+=dt;const dur=DURP/pSpeed;
+    if(pEnd){if(pt>HOLDEND/pSpeed){pEnd=false;pi=0;pt=0;markList();}}
+    else{const hold=(P.evAt[pi]!=null?HOLDE:HOLDN)/pSpeed;
+      if(pt>=dur+hold){if(pi+1<P.T.length){pi++;pt=0;markList();}else{pEnd=true;pt=0;markList();}}}
+    if(!pEnd)pRender();
+  }
+  requestAnimationFrame(pTick);
+}
+document.querySelectorAll("#pathTabs button").forEach(b=>b.onclick=()=>setup(b.dataset.spot));
+const pPlay=document.getElementById("pPlay");pPlay.textContent=pPlaying?"Pause":"Play";
+pPlay.onclick=()=>{pPlaying=!pPlaying;pPlay.textContent=pPlaying?"Pause":"Play";};
+document.getElementById("pRestart").onclick=()=>setup(P.spot);
+const pSp=document.getElementById("pSpeed");
+pSp.onclick=()=>{pSpeed=pSpeed===1?0.6:1;pSp.textContent="Speed: "+(pSpeed===1?"Normal":"Slow");};
+setup(pathHash||"HP");
+requestAnimationFrame(pTick);
+})();
+
+/* ---------- drill ---------- */
+const dsvg=document.getElementById("drillSvg");
+drawCourt(dsvg,{full:true,outer:[-100,-30,700,690]});
+const ORDER=["LC","LS","HP","RS","RC"];
+const nextLine=L=>ORDER[(ORDER.indexOf(L)+1)%5];
+const DEFIDX={HP:0,LS:1,RS:2,LC:3,RC:4};
+function linePos(L,i){
+  if(L==="LC")return [-52,40+i*38];
+  if(L==="RC")return [552,40+i*38];
+  const x={LS:120,HP:250,RS:380}[L];return [x,512+i*38];
+}
+// line labels
+const lbl={LC:"Left corner",LS:"Left slot",HP:"High post",RS:"Right slot",RC:"Right corner"};
+ORDER.forEach(L=>{
+  const p=linePos(L,0);let x=p[0],y=p[1]-28,anchor="middle";
+  if(L==="LC"){x=-96;y=8;anchor="start";}if(L==="RC"){x=596;y=8;anchor="end";}
+  const t=el("text",{x,y,"text-anchor":anchor,fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"15","letter-spacing":"0.5"},dsvg);t.textContent=lbl[L].toUpperCase();
+});
+// rotation arrows hint
+const hint=el("g",{opacity:"0.55"},dsvg);
+[[[-52,210],[-52,300],[80,500]],[[160,600],[210,600]],[[290,600],[340,600]],[[420,500],[552,300],[552,210]]].forEach(p=>{
+  el("path",{d:smoothD(p),fill:"none",stroke:"#3A2A18","stroke-width":"3","stroke-dasharray":"2 7","stroke-linecap":"round","marker-end":"url(#drillSvgarrowInk)"},hint);
+});
+const dTrail=el("g",{},dsvg);
+const dPlayers={},dG=el("g",{},dsvg),dBall=el("g",{},dsvg);
+el("circle",{r:"8",fill:C.ball,stroke:"#5A2100","stroke-width":"1.5"},dBall);
+el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":"1"},dBall);
+for(let id=1;id<=20;id++){
+  const g=el("g",{},dG);
+  const c=el("circle",{r:"15",fill:C.wait,stroke:"#fff","stroke-width":"2.5"},g);
+  const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},g);t.textContent=id;
+  dPlayers[id]={g,c,pos:[0,0],from:[0,0],to:[0,0]};
+}
+let D, level=1, dStep=0, dT=0, dPlaying=!reduce, dPhase="idle", run=null, wave=0, dStepOnce=false;
+const DDUR=1300,DHOLD=550;
+const LEVELS={
+ 1:{name:"Walk it · Shell vs air",time:"8–10 min · 5 on court, 15 in lines",items:[
+   "Walk it first, then jog, then game speed.",
+   "Coach outlets the ball to the left slot. Run both sides (8 passes), then finish when you call “Score!”: corner shot, dive layup, or flash jumper.",
+   "From the spot where you finished, go to the back of the line to your right. The next five are already stepping in.",
+   "Goal: 10 clean waves in a row with no coach talking."]},
+ 2:{name:"Shadow 3-2",time:"8 min · 10 on court, 10 in lines",items:[
+   "Front of each line plays offense. Second in each line sets up the 3-2 at half speed: hands up, slide on every pass, no steals.",
+   "Offense calls out the hole on each catch: “Dive!” “Flash!” “Corner!”",
+   "Rotation: Offense → stay on as Defense at the spot where you finished → back of the line to your right."]},
+ 3:{name:"Live: Score + Reset",time:"10 min · play to 11",items:[
+   "Live 3-2. Offense must finish one full side before a jump shot. A layup is always open.",
+   "Scoring: dive or flash layup = 2, shot out of the motion = 1, score after running both sides = +1 bonus, defensive stop = 1 for the defense.",
+   "Play breaks? Yell “RESET!” Ball to the nearest slot, fill the 2-1-2, call Carousel again.",
+   "Same rotation: Offense → Defense → line to your right."]}
+};
+function dInit(){
+  D={lines:{},off:{},def:{}};let id=1;
+  ORDER.forEach(L=>{D.lines[L]=[];for(let i=0;i<4;i++)D.lines[L].push(id++);});
+  wave=0;dStep=0;dPhase="idle";
+  dApply(true);
+  dCaption("Set up: 5 lines of 4. One line at each spot of the 2-1-2.");
+}
+function targets(){
+  const tg={},role={};
+  ORDER.forEach(L=>{D.lines[L].forEach((id,i)=>{tg[id]=linePos(L,i);role[id]="wait";});
+    if(D.off[L]){tg[D.off[L]]=SP[L];role[D.off[L]]=(L==="LS"||L==="RS")?"guard":"rot";}
+    if(D.def[L]){tg[D.def[L]]=DEF.LS[DEFIDX[L]];role[D.def[L]]="def";}
+  });
+  return {tg,role};
+}
+function dApply(instant){
+  const {tg,role}=targets();
+  for(const id in dPlayers){const P=dPlayers[id];P.from=P.pos.slice();P.to=tg[id];
+    P.c.setAttribute("fill",role[id]==="guard"?C.navy:role[id]==="rot"?C.teal:role[id]==="def"?C.red:C.wait);
+    if(instant){P.pos=P.to.slice();P.g.setAttribute("transform",`translate(${P.pos[0]},${P.pos[1]})`);}}
+  dT=0;
+}
+const dCap=document.getElementById("drillCap"),dMeta=document.getElementById("drillMeta");
+function dCaption(s){dCap.textContent=s;document.getElementById("dcapO").textContent=s;dMeta.innerHTML=`<span>Wave ${wave}</span><span>${level===1?"5 active · 15 waiting":"10 active · 10 waiting"}</span>`;}
+function dAdvance(){
+  // state machine: idle -> in -> run -> rotate -> run -> rotate ...
+  if(dPhase==="idle"||dPhase==="rotated0"){
+    ORDER.forEach(L=>{D.off[L]=D.lines[L].shift();if(level>1)D.def[L]=D.lines[L].shift();});
+    wave=1;dPhase="in";dApply(false);
+    dCaption(level===1?"Wave in: the front of every line steps to its spot.":"Wave in: front of each line to offense, second in line sets the 3-2.");
+  }else if(dPhase==="in"||dPhase==="rotated"){
+    startRun();
+  }else if(dPhase==="run"){
+    const fin=run.finish; // spot -> player where each offensive player ended
+    dTrail.innerHTML="";
+    if(level===1){
+      ORDER.forEach(F=>{D.lines[nextLine(F)].push(fin[F]);});D.off={};
+      ORDER.forEach(L=>{D.off[L]=D.lines[L].shift();});
+      dCaption("Rotate: from the spot where you finished, go to the back of the line to your right. The next five step in.");
+    }else{
+      ORDER.forEach(K=>{D.lines[nextLine(K)].push(D.def[K]);});
+      D.def={};ORDER.forEach(F=>{D.def[F]=fin[F];});
+      ORDER.forEach(L=>{D.off[L]=D.lines[L].shift();});
+      dCaption("Rotate: defense goes to the back of the line to their right. Offense stays on and becomes the 3-2. Next five step in on offense.");
+    }
+    wave++;dPhase="rotated";dApply(false);
+  }
+}
+function startRun(){
+  const r=buildBeats(D.off,2,false);
+  const w=r.who;
+  const last=r.beats[r.beats.length-1];
+  const sc={step:5,side:"R",phase:1,title:"Finish",text:`Coach calls \u201CScore!\u201D ${w.LS} hits ${w.LC} in the corner for the shot.`,start:Object.assign({},r.pos),moves:[],pass:[w.LS,w.LC],shot:true,ball:w.LS,def0:DEF.LS,def1:DEF.LC,reads:[]};
+  sc.end=endPos(sc);r.beats.push(sc);
+  const guards=new Set([D.off.LS,D.off.RS]);
+  const xid=[];ORDER.forEach(K=>{if(D.def[K])xid[DEFIDX[K]]=D.def[K];});
+  run={beats:r.beats,i:0,guards,xid,finish:w};
+  dPhase="run";dRunBeat(0);
+}
+function dRunBeat(i){
+  run.i=i;dT=0;const b=run.beats[i];
+  drawTrails(b,dTrail,null,"drillSvg",id=>run.guards.has(id));
+  const tag=b.step===5?"":`${b.side==="L"?"Left":"Right"} side \u00B7 ${b.step}. `;
+  dCaption(`${tag}${b.title}: ${b.text}`);
+}
+function dRender(dt){
+  if(dPhase==="run"){
+    dT+=dt;const b=run.beats[run.i];const p=clamp(dT/DDUR,0,1),e=ease(p);
+    const cur={};
+    for(const k in b.start){const id=+k;const m=b.moves.find(m=>m.id===id);cur[id]=m?along(m.path,e):b.start[k];
+      const P=dPlayers[id];P.pos=cur[id].slice();P.g.setAttribute("transform",`translate(${cur[id][0]},${cur[id][1]})`);}
+    let bp;
+    if(b.pass){const pf=b.shot?0.45:(b.moves.length?0.5:0.8);const u=ease(clamp(p/pf,0,1));const A=b.start[b.pass[0]],Z=cur[b.pass[1]];
+      bp=u>=1?[Z[0]+13,Z[1]-13]:u<=0?[A[0]+13,A[1]-13]:[A[0]+(Z[0]-A[0])*u,A[1]+(Z[1]-A[1])*u];
+      if(b.shot&&p>0.55){const v=clamp((p-0.55)/0.45,0,1),S0=[Z[0]+13,Z[1]-13];bp=[S0[0]+(250-S0[0])*v,S0[1]+(52-S0[1])*v-Math.sin(Math.PI*v)*70];}}
+    else{const h=cur[b.ball];bp=[h[0]+13,h[1]-13];}
+    dBall.setAttribute("transform",`translate(${bp[0]},${bp[1]})`);
+    const ed=ease(clamp((p-0.08)/0.92,0,1));
+    run.xid.forEach((id,x)=>{if(!id)return;const A=b.def0[x],Z=b.def1[x],P=dPlayers[id];P.pos=[A[0]+(Z[0]-A[0])*ed,A[1]+(Z[1]-A[1])*ed];P.g.setAttribute("transform",`translate(${P.pos[0]},${P.pos[1]})`);});
+    if(dStepOnce&&dT>=DDUR){dStepOnce=false;}
+    if(dPlaying&&dT>=DDUR+DHOLD){if(run.i+1<run.beats.length)dRunBeat(run.i+1);else dAdvance();}
+    return;
+  }
+  dT+=dt;const dur=1300,u=ease(clamp(dT/dur,0,1));
+  for(const id in dPlayers){const P=dPlayers[id];P.pos=[P.from[0]+(P.to[0]-P.from[0])*u,P.from[1]+(P.to[1]-P.from[1])*u];P.g.setAttribute("transform",`translate(${P.pos[0]},${P.pos[1]})`);}
+  const holder=D.off.LS?dPlayers[D.off.LS].pos:[250,640];
+  dBall.setAttribute("transform",`translate(${holder[0]+13},${holder[1]-13})`);
+  if(dPlaying&&dT>dur+(dPhase==="idle"?900:1200))dAdvance();
+}
+let dLast=null;
+function dTick(ts){if(dLast==null)dLast=ts;const dt=ts-dLast;dLast=ts;if(dPlaying||dStepOnce||(dPhase!=="run"&&dT<1300))dRender(dt);requestAnimationFrame(dTick);}
+const lvlInfo=document.getElementById("levelInfo");
+function showLevel(n){
+  level=n;[1,2,3].forEach(i=>document.getElementById("lv"+i).setAttribute("aria-pressed",i===n));
+  const L=LEVELS[n];lvlInfo.innerHTML=`<h3>${L.name}</h3><div class="time">${L.time}</div><ul>${L.items.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  dInit();
+}
+[1,2,3].forEach(i=>document.getElementById("lv"+i).onclick=()=>showLevel(i));
+const dPlayBtn=document.getElementById("dPlay");
+dPlayBtn.textContent=dPlaying?"Pause":"Play";
+dPlayBtn.onclick=()=>{dPlaying=!dPlaying;dPlayBtn.textContent=dPlaying?"Pause":"Play";};
+document.getElementById("dNext").onclick=()=>{dPlaying=false;dPlayBtn.textContent="Play";if(dPhase==="run"&&run.i+1<run.beats.length){dRunBeat(run.i+1);dStepOnce=true;}else dAdvance();};
+document.getElementById("dReset").onclick=()=>showLevel(level);
+if(!isVideo){showLevel(location.hash==="#drillvideo2"?2:1);requestAnimationFrame(dTick);}
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,681 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Minuteman Screening Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --panel:#FFFFFF; --ink:#131A26; --muted:#566074; --line:#D3D9E1;
+  --accent:#D9541A; --accent-soft:#FBE4D8; --chip:#E2E7EE;
+  --navy:#1B2A4A; --teal:#0C7C73; --red:#C8102E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+    --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+  --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--accent)}
+
+/* hero */
+header.hero{padding-block:36px 20px;display:grid;gap:14px}
+.hero h1{font-size:clamp(56px,11vw,112px);font-weight:800;line-height:.88;text-transform:uppercase}
+.hero .lede{max-width:62ch;color:var(--muted);font-size:18px}
+.chant{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chant span{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:4px}
+.chant span b{color:var(--accent);margin-right:6px}
+
+section{padding-block:28px}
+.sec-head{display:grid;gap:6px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(34px,5vw,48px);font-weight:800;text-transform:uppercase;line-height:1}
+.sec-head p{color:var(--muted);max-width:68ch}
+
+/* stage layout */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.court-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.court-box svg{display:block;width:100%;height:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}
+.now{display:grid;gap:6px}
+.now .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--muted)}
+.now h3{font-size:34px;font-weight:800;text-transform:uppercase;line-height:1}
+.now p{font-size:17px;min-height:5.2em}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ol.steps li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:6px;font-weight:600;color:var(--muted);cursor:pointer}
+ol.steps li .n{font-family:var(--display);font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--chip);font-size:14px;flex:none}
+ol.steps li.on{background:var(--accent-soft);color:var(--ink)}
+ol.steps li.on .n{background:var(--accent);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.legend .x{color:var(--red);font-weight:800;font-style:normal;margin-right:6px}
+.legend .dash{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:4px;margin-right:6px}
+.legend .solid{display:inline-block;width:22px;border-top:3px solid var(--teal);vertical-align:4px;margin-right:6px}
+.legend .dot{display:inline-block;width:22px;border-top:3px dotted var(--accent);vertical-align:4px;margin-right:6px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:17px}
+.level{display:grid;gap:10px}
+.level h3{font-size:28px;font-weight:800;text-transform:uppercase}
+.level .time{font-family:var(--display);font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.level ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.drill-cap{font-weight:600;min-height:3em}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05}
+.card .cue{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--accent)}
+.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.badge i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.loop{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loop span{background:var(--chip);padding:2px 10px;border-radius:4px}
+.loop em{font-style:normal;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* fullscreen + video mode */
+.court-box:fullscreen{display:grid;place-items:center;background:#0E131B;padding:24px}
+.court-box:fullscreen svg{max-height:92vh;width:auto;max-width:100%}
+.fs-cap{display:none}
+.court-box:fullscreen .fs-cap, html.video .fs-cap{display:block;position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--display);font-weight:800;text-transform:uppercase;color:#fff;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+html.video body{padding:0;background:#0E131B}
+html.video .hide-video{display:none!important}
+html.video #motion{padding:0}
+html.video #motion .stage{display:block}
+html.video #motion .panel{display:none}
+html.video .court-box{height:100vh;display:grid;place-items:center;background:#0E131B;border:0;border-radius:0}
+html.video .court-box svg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 450px);height:auto}
+html.video .fs-cap{top:60px;bottom:auto;left:28px;right:auto;text-align:left;font-size:46px;line-height:1.02;max-width:340px}
+html.video .fs-sub{display:block;position:absolute;left:28px;top:200px;max-width:250px;color:#C9D1DE;font-family:var(--body);font-size:20px;line-height:1.35}
+.fs-sub{display:none}
+html.dvideo body{padding:0;background:#0E131B}
+html.dvideo header,html.dvideo section:not(#drill){display:none}
+html.dvideo #drill{padding:0}html.dvideo #drill .sec-head,html.dvideo #drill .panel{display:none}
+html.dvideo #drill .stage{display:block}
+html.dvideo #drill .court-box{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.dvideo #drill .court-box svg{position:absolute;right:30px;top:50%;transform:translateY(-50%);height:96vh;width:auto}
+html.dvideo .dcap{display:block;position:absolute;left:30px;top:60px;max-width:390px;color:#fff;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.15;text-transform:uppercase}
+.dcap{display:none}
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;border:1px solid transparent}
+.path-list li .n{font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip)}
+.path-list li small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.path-list li b{display:block;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;text-transform:uppercase}
+.path-list li.on{background:var(--accent-soft);border-color:var(--accent)}
+.path-list li.on .n{background:var(--accent);color:#fff}
+.path-list li.done .n{background:var(--ink);color:var(--bg)}
+#pathTabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pcap,.psub{display:none}
+html.pvideo body{padding:0;background:#0E131B}
+html.pvideo header,html.pvideo section:not(#path){display:none}
+html.pvideo #path{padding:0}html.pvideo #path .sec-head,html.pvideo #path .panel{display:none}
+html.pvideo #path .stage{display:block}
+html.pvideo #pathBox{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.pvideo #pathSvg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 520px);height:auto}
+html.pvideo .pcap{display:block;position:absolute;left:28px;top:50px;max-width:370px;color:#fff;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;text-transform:uppercase}
+html.pvideo .psub{display:block;position:absolute;left:28px;top:250px;max-width:360px;color:#C9D1DE;font-family:var(--body);font-size:22px;line-height:1.35}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+.follow{display:flex;align-items:center;gap:10px;font-weight:600}
+.follow select{font:inherit;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+@media (min-width:861px){#motion .stage>.left-col{position:sticky;top:12px}}
+.left-col{display:grid;gap:14px;align-content:start}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px}
+.notes-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.notes-head label{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase}
+.notes-status{font-size:13px;color:var(--muted)}
+.notes textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;min-height:140px}
+.notes textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+html.video #motion .court-box svg{width:calc(100vw - 540px)}
+html.video .fs-cap{font-size:34px;max-width:390px;top:40px}
+html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
+.modes button[aria-pressed="true"]{background:#C8102E;border-color:#C8102E;color:#fff}
+#walkBox{display:grid;gap:8px}
+.walk-head{font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05;color:#C8102E}
+.path-list .jt{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+.path-list .then{margin-top:4px;font-weight:600;color:var(--ink)}
+.path-list li.on .n{background:#C8102E}
+.path-list li.on{background:var(--accent-soft);border-color:#C8102E}
+html.video .wrap,html.pvideo .wrap,html.dvideo .wrap{max-width:none}
+</style>
+
+<div class="wrap">
+<header class="hero hide-video">
+  <div class="eyebrow">Log College playbook · Man-to-man offense · Off-ball screens</div>
+  <h1>Minuteman</h1>
+  <p class="lede">An off-ball screening continuity where all five players screen, cut or catch on every side. Swing the ball, flex cut off a baseline screen, then screen the screener. When it's done you're back in the same set with new people, ready to run it the other way.</p>
+  <div class="chant" aria-label="Team chant">
+    <span><b>1</b>Reverse</span><span><b>2</b>Flex cut</span><span><b>3</b>Screen the screener</span>
+  </div>
+</header>
+
+<section id="spot" class="hide-video">
+  <div class="grid2">
+    <div class="card"><div class="cue">When to call it</div><h3>They're in man-to-man</h3><p>Every defender is following one of our players. Point guard calls <b>"Minuteman!"</b>: two at the top, one on each block, one in the corner on the ball side.</p></div>
+    <div class="card"><div class="cue">Screening rules</div><h3>Screen, wait, cut</h3>
+      <ul>
+        <li><b>Screen a body, not a spot.</b> Feet wide, arms in, hold it for a count of two.</li>
+        <li><b>Wait for the screen.</b> The cutter doesn't move until the screener's feet stop.</li>
+        <li><b>Shoulder to shoulder.</b> Cut so close to the screener that your shoulders brush.</li>
+        <li><b>Read the defender.</b> He trails you? Curl to the rim. He goes under? Pop and shoot.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="sec-head hide-video">
+    <div class="eyebrow">The motion · Off-ball screens</div>
+    <h2>Watch it run</h2>
+    <p>Learn it with no defense first. Each side is three steps, and after every side the team is back in the same set, flipped to the other side, with new people in every spot. It runs ten sides so you can see everyone come back to where they started. Add the man defense once players know their path.</p>
+  </div>
+  <div class="stage">
+    <div class="left-col">
+      <div class="court-box" id="motionBox">
+        <svg id="motionSvg" viewBox="-20 -24 540 330" role="img" aria-label="Animated half court showing the Minuteman off-ball screen motion against man-to-man defense"></svg>
+        <div class="fs-cap" id="fsCap"></div>
+        <div class="fs-sub" id="fsSub"></div>
+      </div>
+      <div class="notes hide-video">
+        <div class="notes-head"><label for="coachNotes">Coach's notes</label><span id="notesStatus" class="notes-status"></span></div>
+        <textarea id="coachNotes" rows="6" placeholder="Type your notes for this set…"></textarea>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="now">
+        <div class="tag" id="sideTag">Left side</div>
+        <h3 id="beatTitle">Set</h3>
+        <p id="beatText"></p>
+      </div>
+      <ol class="steps" id="stepList"></ol>
+      <div class="controls">
+        <button class="primary" id="playBtn" type="button">Play</button>
+        <button id="prevBtn" type="button">◀ Back</button>
+        <button id="nextBtn" type="button">Step ▶</button>
+        <button id="speedBtn" type="button">Speed: Normal</button>
+      </div>
+      <div class="toggles">
+        <button id="defBtn" type="button" aria-pressed="false">Add man defense</button>
+        <button id="readBtn" type="button" aria-pressed="true">Scoring reads</button>
+        <button id="fsBtn" type="button">Big screen</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--navy)"></i>Offense</span>
+        <span><span class="x">X</span>Man defense (X3 guards 3)</span>
+        <span><span class="dash"></span>Pass</span>
+        <span><span class="solid" style="border-color:var(--navy)"></span>Cut</span>
+        <span><span class="dot"></span>Scoring read</span>
+        <span><span style="display:inline-block;width:18px;border-top:5px solid var(--red);vertical-align:3px;margin-right:6px"></span>Screen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="sec-head hide-video">
+    <div class="eyebrow">Learn your path · no defense</div>
+    <h2>Where do I go?</h2>
+    <p>Pick the spot you start at. You're the red player. Everyone runs the same loop of five jobs, just starting at a different point: swing it and down screen, pop to the corner, flex cut, flex screen and come up top, catch the swing.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="pathBox">
+      <div class="pcap" id="pathCap"></div>
+      <div class="psub" id="pathSub"></div>
+      <svg id="pathSvg" viewBox="-20 -24 540 330" role="img" aria-label="Animated court showing one player's path through Minuteman"></svg>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="pathTabs">
+        <button type="button" data-spot="LT">Left top</button>
+        <button type="button" data-spot="RT">Right top</button>
+        <button type="button" data-spot="LB">Left block</button>
+        <button type="button" data-spot="RB">Right block</button>
+        <button type="button" data-spot="LC">Corner</button>
+      </div>
+      <div class="now"><div class="tag">Every spot does every job</div><h3 id="pathTitle"></h3></div>
+      <ol class="path-list" id="pathList"></ol>
+      <div class="controls">
+        <button class="primary" id="pPlay" type="button">Pause</button>
+        <button id="pRestart" type="button">Start over</button>
+        <button id="pSpeed" type="button">Speed: Normal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Why it works</div>
+    <h2>Screens make defenders choose</h2>
+    <p>Every screen forces a defender to fight through or get help. Middle school defenders rarely do either well.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>The flex layup</h3><p>The corner defender is watching the ball swing. The baseline cut off the screen beats him to the rim.</p></div>
+    <div class="card"><h3>Screen the screener</h3><p>Right after the flex screen, the screener's own defender gets screened. That's two screens in two seconds, and someone is open.</p></div>
+    <div class="card"><h3>The corner pop</h3><p>The player popping to the corner drags his defender out of the lane, so the flex cutter has room.</p></div>
+    <div class="card"><h3>Everyone screens, everyone scores</h3><p>Every player sets screens and uses them. No defender can hide, and every kid learns to play off the ball.</p></div>
+  </div>
+</section>
+
+<section id="drill" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">The drill · 20 players · 5 lines of 4</div>
+    <h2>Minuteman Waves</h2>
+    <p>One line at each spot of the set. The front of every line steps in and runs both sides with every screen and cut, then finishes on the third reversal with the flex cutter catching for a layup. When the wave ends, each player goes to the back of <b>the line at the spot where they finished</b>. That order sends every player through all five spots.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="drillBox">
+      <div class="dcap" id="dcapO"></div>
+      <svg id="drillSvg" viewBox="-100 -60 700 720" role="img" aria-label="Animated drill with five lines of four players running Minuteman"></svg>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" id="lv1" aria-pressed="true">Level 1</button>
+        <button type="button" id="lv2" aria-pressed="false">Level 2</button>
+        <button type="button" id="lv3" aria-pressed="false">Level 3</button>
+      </div>
+      <div class="level" id="levelInfo"></div>
+      <p class="drill-cap" id="drillCap"></p>
+      <div class="meta" id="drillMeta"></div>
+      <div class="controls">
+        <button class="primary" id="dPlay" type="button">Pause</button>
+        <button id="dNext" type="button">Step ▶</button>
+        <button id="dReset" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Player jobs</div>
+    <h2>Five jobs, one loop</h2>
+    <p>Every player moves through these in order. Teach the jobs, not the positions.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="cue">1 · Top with the ball</div><h3>Swing & down screen</h3><ul><li>Swing it to the other top.</li><li>After the flex cut goes by, run down and screen for the flex screener.</li><li>Stay on the block when you're done.</li></ul></div>
+    <div class="card"><div class="cue">2 · Block, ball coming to you</div><h3>Pop to the corner</h3><ul><li>When the ball swings to your side, pop out to the corner.</li><li>Catch ready to shoot. Your pop clears room for the cutter.</li></ul></div>
+    <div class="card"><div class="cue">3 · Corner, ball swinging away</div><h3>Flex cut</h3><ul><li>Wait for the screen.</li><li>Run the baseline shoulder to shoulder off the screener to the other block.</li><li>Hand up, looking for the layup.</li></ul></div>
+    <div class="card"><div class="cue">4 · Block by the corner</div><h3>Screen, then come up</h3><ul><li>Step out and set the flex screen, facing the baseline.</li><li>Then wait for your teammate's down screen and come up to the top, ready to shoot.</li></ul></div>
+    <div class="card"><div class="cue">5 · Other top</div><h3>Catch the swing</h3><ul><li>Catch the reversal and look for the flex cutter first.</li><li>Then the player coming off the down screen.</li><li>Now you're the top with the ball.</li></ul></div>
+    <div class="card"><div class="cue">Everyone</div><h3>Read your man</h3><ul><li>Trailed? Curl to the rim.</li><li>He goes under? Pop and shoot.</li><li>Screener's man helps? Slip to the rim.</li></ul></div>
+  </div>
+</section>
+
+<section id="fixes" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Coaching</div>
+    <h2>What to watch for</h2>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>You see</th><th>Say</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Cutter leaves before the screen</td><td>"Wait for it."</td><td>The cutter counts "one-two" after the screener stops, then goes.</td></tr>
+        <tr><td>Screens don't hit anyone</td><td>"Screen a body."</td><td>Screener jump stops with a wide base facing the defender he's screening.</td></tr>
+        <tr><td>Cutter runs wide of the screen</td><td>"Shoulder to shoulder."</td><td>Put a chair as the screener in Level 1. Cutters brush the chair.</td></tr>
+        <tr><td>Nobody pops to the corner</td><td>"Ball comes, you go."</td><td>The block player on the ball side leaves the moment the swing pass is thrown.</td></tr>
+        <tr><td>Two players at the top</td><td>"Passer goes down."</td><td>The player who swings the ball always screens down. He never stays up.</td></tr>
+        <tr><td>Play breaks</td><td>"RESET!"</td><td>Ball to a top spot, fill the set, call Minuteman again.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const C={floor:"#E3BA82",floor2:"#D6A96E",paint:"#CF9A5C",line:"#FFFBF3",navy:"#1B2A4A",teal:"#0C7C73",red:"#C8102E",ball:"#E8601C",ink:"#131A26",wait:"#8C95A5",read:"#D9541A"};
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const H=location.hash;
+const isVideo=H==="#video";
+const pathHash=(H.match(/^#path(LT|RT|LB|RB|LC)$/)||[])[1];
+const isDVideo=H==="#drillvideo"||H==="#drillvideo2";
+if(isVideo)document.documentElement.classList.add("video");
+if(pathHash)document.documentElement.classList.add("pvideo");
+if(isDVideo)document.documentElement.classList.add("dvideo");
+
+/* ---------- court ---------- */
+function drawCourt(svg,opts){
+  const defs=el("defs",{},svg);
+  const pat=el("pattern",{id:svg.id+"pl",width:"24",height:"8",patternUnits:"userSpaceOnUse"},defs);
+  el("rect",{width:"24",height:"8",fill:C.floor},pat);
+  el("line",{x1:"0",y1:"0",x2:"0",y2:"8",stroke:"#C99A5E","stroke-width":"0.6",opacity:"0.55"},pat);
+  ["arrowNavy","arrowTeal","arrowInk","arrowRead","arrowRed"].forEach((id,i)=>{
+    const col=[C.navy,C.teal,C.ink,C.read,C.red][i];
+    const m=el("marker",{id:svg.id+id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);
+  });
+  if(opts.outer)el("rect",{x:opts.outer[0],y:opts.outer[1],width:opts.outer[2],height:opts.outer[3],fill:C.floor2,rx:"8"},svg);
+  const Hh=opts.full?470:290;
+  el("rect",{x:"0",y:"0",width:"500",height:Hh,fill:"url(#"+svg.id+"pl)"},svg);
+  const g=el("g",{fill:"none",stroke:C.line,"stroke-width":"3"},svg);
+  el("rect",{x:"170",y:"0",width:"160",height:"190",fill:C.paint,stroke:C.line},g);
+  el("path",{d:"M190 190 A60 60 0 0 0 310 190"},g);
+  el("path",{d:"M190 190 A60 60 0 0 1 310 190","stroke-dasharray":"8 8"},g);
+  el("path",{d:"M59.6 0 A197.5 197.5 0 1 0 440.4 0"},g);
+  [[160,72,170],[330,72,340],[160,110,170],[330,110,340]].forEach(a=>el("line",{x1:a[0],y1:a[1],x2:a[2],y2:a[1]},g));
+  el("line",{x1:"220",y1:"40",x2:"280",y2:"40","stroke-width":"4"},g);
+  el("circle",{cx:"250",cy:"52",r:"9",stroke:C.ball},g);
+  if(opts.full){el("line",{x1:"0",y1:"470",x2:"500",y2:"470"},g);el("path",{d:"M190 470 A60 60 0 0 1 310 470"},g);}
+  el("rect",{x:"0",y:"0",width:"500",height:Hh,fill:"none",stroke:C.line,"stroke-width":"4"},svg);
+}
+function ballGlyph(parent){const g=el("g",{},parent);el("circle",{r:"8",fill:C.ball,stroke:"#5A2100","stroke-width":"1.5"},g);el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":"1"},g);return g;}
+function playerGlyph(parent,id,fill,r){const g=el("g",{},parent);const c=el("circle",{r:r||17,fill,stroke:"#fff","stroke-width":"3"},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":"800","font-size":r?"17":"22"},g);t.textContent=id;return {g,c};}
+function defGlyph(parent,n){const g=el("g",{},parent);el("path",{d:"M-10 -10 L10 10 M10 -10 L-10 10",stroke:C.red,"stroke-width":"5","stroke-linecap":"round"},g);const t=el("text",{x:"12",y:"15",fill:C.red,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"13"},g);t.textContent=n;return g;}
+
+/* ---------- math ---------- */
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function along(path,t){
+  const L=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);L.push(d);tot+=d;}
+  let d=t*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const u=L[i]?clamp(d/L[i],0,1):1;return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}d-=L[i];}
+  return path[path.length-1];
+}
+function trim(path,a,b){const p=path.map(q=>q.slice());const s0=p[0],s1=p[1];let d=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);if(d>a)p[0]=[s0[0]+(s1[0]-s0[0])*a/d,s0[1]+(s1[1]-s0[1])*a/d];const n=p.length-1,e0=p[n-1],e1=p[n];d=Math.hypot(e1[0]-e0[0],e1[1]-e0[1]);if(d>b)p[n]=[e1[0]-(e1[0]-e0[0])*b/d,e1[1]-(e1[1]-e0[1])*b/d];return p;}
+function smoothD(p){if(p.length<3)return "M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");let d="M"+p[0][0]+" "+p[0][1];for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=` Q${p[i][0]} ${p[i][1]} ${m[0]} ${m[1]}`;}const l=p[p.length-1];return d+` L${l[0]} ${l[1]}`;}
+function zigD(p){ // dribble line
+  const a=p[0],z=p[p.length-1];const L=Math.hypot(z[0]-a[0],z[1]-a[1]);const n=Math.max(3,Math.round(L/14));const ux=(z[0]-a[0])/L,uy=(z[1]-a[1])/L;let d=`M${a[0]} ${a[1]}`;
+  for(let i=1;i<n;i++){const t=i/n,s=(i%2?1:-1)*6;d+=` L${a[0]+ux*L*t-uy*s} ${a[1]+uy*L*t+ux*s}`;}return d+` L${z[0]} ${z[1]}`;}
+
+
+/* ---------- Minuteman geometry (flex-style off-ball screen continuity) ---------- */
+const mx=p=>[500-p[0],p[1]];
+const SP={LT:[178,252],RT:[322,252],LB:[178,98],RB:[322,98],LC:[34,38],RC:[466,38]};
+const SPOTS=["LT","RT","LB","RB","LC","RC"];
+const sideName=s=>s==="L"?"left":"right";
+function endPos(b){const e={};for(const k in b.start)e[k]=b.start[k].slice();b.moves.forEach(m=>e[m.id]=m.path[m.path.length-1].slice());return e;}
+
+/* who: {LT,RT,LB,RB,LC} with the ball at LT (corner on the ball side). */
+function buildBeats(who0,nSides,opts){
+  opts=opts||{};const who=Object.assign({},who0);
+  const pos={};for(const k in who)pos[who[k]]=SP[k].slice();
+  const beats=[];const cp=o=>{const r={};for(const k in o)r[k]=o[k].slice();return r;};
+  const push=(o)=>{o.start=cp(pos);o.screens=o.screens||[];o.moves=o.moves||[];o.passes=o.passes||[];o.reads=o.reads||[];o.ev=o.ev||{};beats.push(o);o.moves.forEach(m=>{pos[m.id]=m.path[m.path.length-1].slice();});o.end=endPos(o);};
+  if(opts.set)push({step:0,side:"L",phase:0,title:"Set",text:"Two at the top, one on each block, one in the corner on the ball side. Point guard calls “Minuteman!”",ball:who.LT});
+  for(let ph=0;ph<nSides;ph++){
+    const S=ph%2===0?"L":"R",O=S==="L"?"R":"L";
+    const f=q=>S==="L"?q:mx(q);
+    const st=who[S+"T"],ot=who[O+"T"],sb=who[S+"B"],ob=who[O+"B"],sc=who[S+"C"];
+    const base={side:S,phase:ph};const fin=opts.finish&&ph===nSides-1;
+    const screenSpot=f([168,84]);
+    push(Object.assign({},base,{step:1,title:"Reverse",text:`${st} swings it to ${ot} at the other top. ${ob} pops out to the ${sideName(O)} corner.`,
+      moves:[{id:ob,path:[SP[O+"B"],f([404,76]),SP[O+"C"]]},{id:sb,path:[SP[S+"B"],screenSpot]}],passes:[[st,ot]],ball:st,
+      reads:fin?[]:[{from:ot,to:ob,label:"Corner shot"}],screens:[{at:f([168,64]),ang:0}],
+      ev:{[st]:{trigger:"You have the ball up top",action:"Swing it to the other top"},[ot]:{trigger:"The ball is coming across",action:"Catch it at the top, eyes on the cutter"},[ob]:{trigger:"The ball swings to your side",action:`Pop out to the ${sideName(O)} corner`},[sb]:{trigger:"The ball swings away",action:"Step out and set the flex screen, feet wide, facing the baseline"}}}));
+    push(Object.assign({},base,{step:2,title:"Flex cut",text:`${sc} runs the baseline off ${sb}'s screen to the ${sideName(O)} block, looking for a layup.`,
+      moves:[{id:sc,path:[SP[S+"C"],f([104,62]),f([206,62]),f([290,88]),SP[O+"B"]]}],screens:[{at:f([168,64]),ang:0}],passes:fin?[[ot,sc]]:[],shot:!!fin,ball:ot,
+      reads:fin?[]:[{from:ot,to:sc,label:"Flex layup"}],
+      ev:{[sc]:{trigger:"The ball swings away from you",action:`Flex cut: run the baseline off the screen to the ${sideName(O)} block`}}}));
+    if(fin){who.__cut=sc;break;}
+    push(Object.assign({},base,{step:3,title:"Screen the screener",text:`${st} comes down and screens for ${sb}. ${sb} comes up off it to the top. ${st} stays on the ${sideName(S)} block.`,
+      moves:[{id:st,path:[SP[S+"T"],f([192,178]),f([186,138]),SP[S+"B"]]},{id:sb,delay:0.45,path:[screenSpot,f([150,150]),f([150,214]),SP[S+"T"]]}],ball:ot,
+      reads:[{from:ot,to:sb,label:"Top shot"}],screens:[{at:f([190,132]),ang:0}],
+      ev:{[st]:{trigger:"The flex cut goes by",action:"Go down and screen for the flex screener, then stay on the block"},[sb]:{trigger:"Your teammate comes down to screen you",action:"Come up off the screen to the top, ready to shoot"}}}));
+    const nw={};nw[S+"T"]=sb;nw[S+"B"]=st;nw[O+"B"]=sc;nw[O+"C"]=ob;delete who[S+"C"];Object.assign(who,nw);
+  }
+  // normalize: after an odd number of sides the ball is at RT with the corner on the right
+  return {beats,pos,who};
+}
+
+/* ---------- man defense: each X sits between his man and the rim ---------- */
+function manDef(cur,holder,bp){
+  const rim=[250,60],out={};
+  for(const k in cur){const id=+k,p=cur[k];let vx=rim[0]-p[0],vy=rim[1]-p[1];const L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;
+    const d=id===holder?20:Math.min(46,L*0.35);
+    let x=p[0]+vx*d,y=p[1]+vy*d;
+    if(id!==holder&&bp){x+=(bp[0]-p[0])*0.1;y+=(bp[1]-p[1])*0.1;}
+    out[id]=[x,y];}
+  return out;
+}
+
+/* ---------- shared beat render ---------- */
+function frame(b,p){
+  const e=ease(p),cur={};
+  for(const k in b.start){const id=+k;const m=b.moves.find(m=>m.id===id);cur[id]=m?along(m.path,m.delay?ease(clamp((p-m.delay)/(1-m.delay),0,1)):e):b.start[k];}
+  let bp,holder=b.ball;const legs=b.passes.length;
+  if(legs){
+    const pf=b.shot?0.6:(b.moves.length?0.6:0.8);const u=clamp(p/pf,0,1);
+    const k=Math.min(legs-1,Math.floor(u*legs)),v=ease(clamp(u*legs-k,0,1));
+    const [a,z]=b.passes[k];const A=k===0?b.start[a]:cur[a],Z=cur[z];
+    holder=u>=1?b.passes[legs-1][1]:null;
+    bp=u>=1?[cur[b.passes[legs-1][1]][0]+13,cur[b.passes[legs-1][1]][1]-13]:[A[0]+13+(Z[0]-A[0])*v,A[1]-13+(Z[1]-A[1])*v];
+    if(b.shot&&p>pf){const w=clamp((p-pf)/(1-pf),0,1);const s0=[cur[b.passes[legs-1][1]][0]+13,cur[b.passes[legs-1][1]][1]-13];bp=[s0[0]+(250-s0[0])*w,s0[1]+(52-s0[1])*w-Math.sin(Math.PI*w)*22];}
+  }else{const h=cur[b.ball];bp=[h[0]+13,h[1]-13];}
+  return {cur,bp,def:manDef(cur,holder,bp)};
+}
+function drawTrails(b,gT,gR,pfx){
+  gT.innerHTML="";if(gR)gR.innerHTML="";
+  (b.screens||[]).forEach(sc=>{const a=sc.ang*Math.PI/180,dx=Math.cos(a)*18,dy=Math.sin(a)*18;el("line",{x1:sc.at[0]-dx,y1:sc.at[1]-dy,x2:sc.at[0]+dx,y2:sc.at[1]+dy,stroke:C.red,"stroke-width":"7","stroke-linecap":"round",opacity:"0.9"},gT);});
+  b.moves.forEach(m=>{el("path",{d:smoothD(trim(m.path,20,20)),fill:"none",stroke:C.navy,"stroke-width":"4","stroke-linecap":"round","stroke-linejoin":"round",opacity:"0.9","marker-end":`url(#${pfx}arrowNavy)`},gT);});
+  b.passes.forEach(([a,z],k)=>{const A=k===0?b.start[a]:b.end[a],Z=b.end[z];
+    el("path",{d:smoothD(trim([A,Z],20,22)),fill:"none",stroke:C.ink,"stroke-width":"3","stroke-dasharray":"9 7","marker-end":`url(#${pfx}arrowInk)`},gT);});
+  if(!gR)return;
+  b.reads.forEach(r=>{const a=b.end[r.from],z=b.end[r.to];
+    el("path",{d:smoothD(trim([a,z],22,24)),fill:"none",stroke:C.read,"stroke-width":"3","stroke-dasharray":"2 6","stroke-linecap":"round","marker-end":`url(#${pfx}arrowRead)`},gR);
+    const x=(a[0]+z[0])/2,y=(a[1]+z[1])/2,g=el("g",{transform:`translate(${x},${y})`},gR),w=r.label.length*8.2+16;
+    el("rect",{x:-w/2,y:"-12",width:w,height:"24",rx:"12",fill:"#fff",stroke:C.read,"stroke-width":"2"},g);
+    const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.read,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"15"},g);t.textContent=r.label.toUpperCase();});
+}
+function manGlyph(parent,n){const g=el("g",{},parent);el("path",{d:"M-9 -9 L9 9 M9 -9 L-9 9",stroke:C.red,"stroke-width":"5","stroke-linecap":"round"},g);const t=el("text",{x:"11",y:"14",fill:C.red,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"13"},g);t.textContent=n;return g;}
+
+/* ---------- 1. motion ---------- */
+(function(){
+const START={LT:1,RT:2,LB:3,RB:4,LC:5};
+const beats=buildBeats(START,10,{set:true}).beats;
+const svg=document.getElementById("motionSvg");drawCourt(svg,{});
+const gT=el("g",{},svg),gR=el("g",{},svg),gD=el("g",{},svg),gO=el("g",{},svg);const ballEl=ballGlyph(svg);
+const off={};for(let id=1;id<=5;id++)off[id]=playerGlyph(gO,id,C.navy).g;
+const defs={};for(let id=1;id<=5;id++)defs[id]=manGlyph(gD,id);
+let idx=0,t=0,playing=false,stepOnce=false,speed=1,showDef=false,showReads=true,last=null;const DUR=1900,HOLD=1400;
+const titleEl=document.getElementById("beatTitle"),textEl=document.getElementById("beatText"),sideEl=document.getElementById("sideTag"),listEl=document.getElementById("stepList"),fsCap=document.getElementById("fsCap"),fsSub=document.getElementById("fsSub");
+["Set","Reverse","Flex cut","Screen the screener"].forEach((n,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${i===0?"•":i}</span>${n}`;li.onclick=()=>{const cur=beats[idx];let tg=i===0?0:beats.findIndex(b=>b.phase===cur.phase&&b.step===i);if(tg>=0)go(tg,true);};listEl.appendChild(li);});
+function setText(b){titleEl.textContent=b.title;textEl.textContent=b.text;sideEl.textContent=b.step?`${b.side==="L"?"Left":"Right"} side · Rotation ${b.phase+1} of 10`:"Starting spots";[...listEl.children].forEach((li,i)=>li.classList.toggle("on",i===b.step));fsCap.textContent=b.step?`${b.step}. ${b.title}`:b.title;fsSub.textContent=b.text;}
+function render(){const b=beats[idx],p=clamp(t/(DUR/speed),0,1),f=frame(b,p);
+  for(const id in f.cur)off[id].setAttribute("transform",`translate(${f.cur[id][0]},${f.cur[id][1]})`);
+  ballEl.setAttribute("transform",`translate(${f.bp[0]},${f.bp[1]})`);
+  for(const id in f.def)defs[id].setAttribute("transform",`translate(${f.def[id][0]},${f.def[id][1]})`);
+  gD.style.display=showDef?"":"none";gR.style.opacity=showReads&&p>=1?"1":"0";gT.style.opacity=String(0.35+0.65*Math.min(1,p*3));}
+function go(i,anim){idx=(i+beats.length)%beats.length;t=anim?0:DUR/speed;drawTrails(beats[idx],gT,gR,"motionSvg");setText(beats[idx]);render();}
+function tick(ts){if(last==null)last=ts;const dt=ts-last;last=ts;if(playing||stepOnce){t+=dt;const dur=DUR/speed;if(stepOnce&&t>=dur){t=dur;stepOnce=false;}if(playing&&t>=dur+HOLD/speed)go(idx+1,true);render();}requestAnimationFrame(tick);}
+const playBtn=document.getElementById("playBtn");function setPlaying(v){playing=v;playBtn.textContent=v?"Pause":"Play";}
+playBtn.onclick=()=>setPlaying(!playing);
+document.getElementById("nextBtn").onclick=()=>{setPlaying(false);go(idx+1,true);stepOnce=true;};
+document.getElementById("prevBtn").onclick=()=>{setPlaying(false);go(idx-1,true);stepOnce=true;};
+const sb=document.getElementById("speedBtn");sb.onclick=()=>{speed=speed===1?0.55:1;sb.textContent="Speed: "+(speed===1?"Normal":"Slow");};
+const db=document.getElementById("defBtn");db.onclick=()=>{showDef=!showDef;db.setAttribute("aria-pressed",showDef);render();};
+const rb=document.getElementById("readBtn");rb.onclick=()=>{showReads=!showReads;rb.setAttribute("aria-pressed",showReads);render();};
+document.getElementById("fsBtn").onclick=()=>{const box=document.getElementById("motionBox");try{const r=box.requestFullscreen&&box.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+go(0,false);if(isVideo){speed=0.85;}
+if(isVideo||!reduce){setPlaying(true);go(0,true);}
+requestAnimationFrame(tick);
+})();
+
+/* ---------- 2. path ---------- */
+(function(){
+const START={LT:1,RT:2,LB:3,RB:4,LC:5};
+const TAB={LT:"Left top",RT:"Right top",LB:"Left block",RB:"Right block",LC:"Corner"};
+const NAME={LT:"left top",RT:"right top",LB:"left block",RB:"right block",LC:"left corner",RC:"right corner"};
+const R=buildBeats(START,5,{set:true});const T=R.beats;
+const svg=document.getElementById("pathSvg");drawCourt(svg,{});
+const gRoute=el("g",{},svg),gBadge=el("g",{},svg),gO=el("g",{},svg);const ballEl=ballGlyph(svg);
+const pl={};
+for(let id=1;id<=5;id++){const P=playerGlyph(gO,id,C.navy);const you=el("g",{},P.g);el("circle",{r:"25",fill:"none",stroke:C.red,"stroke-width":"4"},you);const yl=el("text",{y:"-31","text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},you);yl.textContent="YOU";pl[id]={g:P.g,c:P.c,you};}
+let S=null,pi=0,pt=0,playing=!reduce||!!pathHash,speed=1,last=null,atEnd=false;const DURP=1400,HOLDE=2400,HOLDN=250,HOLDEND=2800;const durOf=i=>S&&S.evAt[i]!=null?DURP:850;
+function nearest(p){let best=null,bd=1e9;for(const k of SPOTS){const d=Math.hypot(SP[k][0]-p[0],SP[k][1]-p[1]);if(d<bd){bd=d;best=k;}}return best;}
+function setup(spot){
+  const f=START[spot];const ev=[];
+  T.forEach((b,i)=>{if(b.ev[f])ev.push(Object.assign({i},b.ev[f]));});
+  S={spot,f,ev,evAt:{}};ev.forEach((e,k)=>S.evAt[e.i]=k);S.lastI=ev[ev.length-1].i;
+  const endSpot=nearest(T[S.lastI].end[f]);
+  S.back=endSpot===spot?`Back at the ${NAME[spot]}, where you started. Keep the chain going.`:`You're at the ${NAME[endSpot]}. Same jobs again, the chain never stops.`;
+  gRoute.innerHTML="";gBadge.innerHTML="";
+  const offs=[[-28,-28],[28,-28],[28,28],[-28,28],[0,-34],[0,34],[-34,0],[34,0]];
+  ev.forEach((e,k)=>{const b=T[e.i];const m=b.moves.find(m=>m.id===f);let bp;
+    if(m){e.r=el("path",{d:smoothD(trim(m.path,20,20)),fill:"none",stroke:C.red,"stroke-width":"5","stroke-linecap":"round",opacity:"0.8","marker-end":"url(#pathSvgarrowRed)"},gRoute);const z=m.path[m.path.length-1];bp=[z[0]+offs[k%8][0],z[1]+offs[k%8][1]];}
+    else{const z=b.end[f];bp=[z[0]+offs[k%8][0],z[1]+offs[k%8][1]];}
+    const g=el("g",{transform:`translate(${bp[0]},${bp[1]})`},gBadge);el("circle",{r:"13",fill:"#fff",stroke:C.red,"stroke-width":"3"},g);
+    const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.red,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},g);t.textContent=k+1;e.g=g;});
+  for(let id=1;id<=5;id++){pl[id].g.setAttribute("opacity",id===f?"1":"0.3");pl[id].you.style.display=id===f?"":"none";pl[id].c.setAttribute("fill",id===f?C.red:C.navy);}
+  gO.appendChild(pl[f].g);
+  document.querySelectorAll("#pathTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spot===spot));
+  document.getElementById("pathTitle").textContent="You start: "+TAB[spot];
+  const list=document.getElementById("pathList");list.innerHTML="";
+  ev.forEach((e,k)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${k+1}</span><div><small>When: ${e.trigger}</small><b>${e.action}</b></div>`;list.appendChild(li);});
+  const li=document.createElement("li");li.innerHTML=`<span class="n">↻</span><div><small>Then</small><b>${S.back}</b></div>`;list.appendChild(li);
+  pi=0;pt=0;atEnd=false;mark();render();
+  window.__pathMs=T.slice(0,S.lastI+1).reduce((s,b,i)=>s+durOf(i)+(S.evAt[i]!=null?HOLDE:HOLDN),0)+HOLDEND;
+}
+function mark(){const lis=[...document.getElementById("pathList").children],cur=S.evAt[pi];
+  lis.forEach((li,k)=>{const e=S.ev[k];li.classList.toggle("on",atEnd?k===lis.length-1:k===cur);li.classList.toggle("done",!atEnd&&!!e&&e.i<pi);});
+  S.ev.forEach(e=>{if(e.g)e.g.style.display="none";if(e.r)e.r.style.display=(!atEnd&&e.i===pi)?"":"none";});
+  const cap=document.getElementById("pathCap"),sub=document.getElementById("pathSub");
+  if(atEnd){cap.textContent="Keep the chain going";sub.textContent=S.back;}
+  else if(cur!=null){cap.textContent=`${cur+1}. ${S.ev[cur].action}`;sub.textContent="When: "+S.ev[cur].trigger;}
+  else{cap.textContent=pi===0?"You start: "+TAB[S.spot]:"Watch the ball";sub.textContent=pi===0?"You're the red player.":T[pi].title;}}
+function render(){const b=T[pi],p=clamp(pt/(durOf(pi)/speed),0,1),f=frame(b,p);for(const id in f.cur)pl[id].g.setAttribute("transform",`translate(${f.cur[id][0]},${f.cur[id][1]})`);ballEl.setAttribute("transform",`translate(${f.bp[0]},${f.bp[1]})`);}
+function tick(ts){if(last==null)last=ts;const dt=ts-last;last=ts;
+  if(playing&&S){pt+=dt;const dur=durOf(pi)/speed;
+    if(atEnd){if(pt>HOLDEND/speed){atEnd=false;pi=0;pt=0;mark();}}
+    else{const hold=(S.evAt[pi]!=null?HOLDE:HOLDN)/speed;if(pt>=dur+hold){if(pi+1<=S.lastI){pi++;pt=0;mark();}else{atEnd=true;pt=0;mark();}}}
+    if(!atEnd)render();}
+  requestAnimationFrame(tick);}
+document.querySelectorAll("#pathTabs button").forEach(b=>b.onclick=()=>setup(b.dataset.spot));
+const pp=document.getElementById("pPlay");pp.textContent=playing?"Pause":"Play";pp.onclick=()=>{playing=!playing;pp.textContent=playing?"Pause":"Play";};
+document.getElementById("pRestart").onclick=()=>setup(S.spot);
+const ps=document.getElementById("pSpeed");ps.onclick=()=>{speed=speed===1?0.6:1;ps.textContent="Speed: "+(speed===1?"Normal":"Slow");};
+setup(pathHash||"LT");requestAnimationFrame(tick);
+})();
+
+
+/* ---------- 3. drill ---------- */
+(function(){
+const svg=document.getElementById("drillSvg");
+drawCourt(svg,{full:true,outer:[-100,-60,700,720]});
+const ORDER=["LC","LB","LT","RT","RB"];
+const nextLine=L=>ORDER[(ORDER.indexOf(L)+1)%5];
+const ONCOURT={LT:SP.LT,RT:SP.RT,LB:SP.LB,RB:SP.RB,LC:SP.LC};
+function linePos(L,i){
+  if(L==="LC")return [-52,40+i*38];
+  if(L==="LB")return [150-i*38,-30];
+  if(L==="RB")return [350+i*38,-30];
+  return [L==="LT"?178:322,512+i*38];
+}
+const lbl={LC:["Corner",-96,14,"start"],LB:["Left block",40,-52,"start"],RB:["Right block",460,-52,"end"],LT:["Left top",178,486,"middle"],RT:["Right top",322,486,"middle"]};
+for(const L in lbl){const [txt,x,y,a]=lbl[L];const t=el("text",{x,y,"text-anchor":a,"dominant-baseline":"central",fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"15","letter-spacing":"0.5"},svg);t.textContent=txt.toUpperCase();}
+const gT=el("g",{},svg),gP=el("g",{},svg);const ballEl=ballGlyph(svg);
+const P={};for(let id=1;id<=20;id++){const g=playerGlyph(gP,id,C.wait,15);P[id]={g:g.g,c:g.c,pos:[0,0],from:[0,0],to:[0,0]};}
+const LEVELS={
+ 1:{name:"Walk it · no defense",time:"8–10 min · 5 on court, 15 in lines",items:["Walk it with no ball first, then jog, then game speed with the ball.","Coach outlets to the left top. Run both sides, then finish on the third reversal: the flex cutter gets the ball for a layup.","When the wave ends, go to the back of the line at the spot where you finished. Next five step in.","Goal: 10 clean waves in a row, every screen set with feet wide."]},
+ 2:{name:"Shadow man",time:"8 min · 10 on court, 10 in lines",items:["Second in each line guards the player from their line at half speed and follows him through every screen.","Defenders try to fight over the top of screens so cutters learn to read: curl to the rim, or pop to the top.","Rotation: offense stays on and guards the next player at the spot where they finished. Defense goes to the back of the line where their man finished."]},
+ 3:{name:"Live: Minuteman to 11",time:"10 min · play to 11",items:["Live man-to-man. Offense must run the full Minuteman once (both sides) before a jump shot. A layup is always open.","Flex layup or score off a screen = 3 points. Any other score = 2. Stop = 1 for the defense.","Play breaks? \u201CRESET!\u201D Ball to a top spot, fill the set, call Minuteman again.","Same rotation as Level 2."]}};
+let D,level=1,dT=0,playing=!reduce||isDVideo,phase="idle",run=null,wave=0,stepOnce=false;const DDUR=1400,DHOLD=550;
+const cap=document.getElementById("drillCap"),meta=document.getElementById("drillMeta"),capO=document.getElementById("dcapO");
+function caption(s){cap.textContent=s;capO.textContent=s;meta.innerHTML=`<span>Wave ${wave}</span><span>${level===1?"5 active · 15 waiting":"10 active · 10 waiting"}</span>`;}
+function init(){D={lines:{},off:{},def:{}};let id=1;ORDER.forEach(L=>{D.lines[L]=[];for(let i=0;i<4;i++)D.lines[L].push(id++);});wave=0;phase="idle";gT.innerHTML="";apply(true);caption("Set up: 5 lines of 4, one line at each spot of the set.");}
+function targets(){const tg={},role={};ORDER.forEach(L=>{D.lines[L].forEach((id,i)=>{tg[id]=linePos(L,i);role[id]="wait";});
+  if(D.off[L]){tg[D.off[L]]=ONCOURT[L];role[D.off[L]]="off";}});
+  const cur={};ORDER.forEach(L=>{if(D.off[L])cur[D.off[L]]=ONCOURT[L];});
+  const md=manDef(cur,D.off.LT,null);
+  ORDER.forEach(L=>{if(D.def[L]){tg[D.def[L]]=D.off[L]?md[D.off[L]]:ONCOURT[L];role[D.def[L]]="def";}});
+  return {tg,role};}
+function apply(instant){const {tg,role}=targets();for(const id in P){const Q=P[id];Q.from=Q.pos.slice();Q.to=tg[id];Q.c.setAttribute("fill",role[id]==="off"?C.navy:role[id]==="def"?C.red:C.wait);if(instant){Q.pos=Q.to.slice();Q.g.setAttribute("transform",`translate(${Q.pos[0]},${Q.pos[1]})`);}}dT=0;}
+function startRun(){
+  const who={LT:D.off.LT,RT:D.off.RT,LB:D.off.LB,RB:D.off.RB,LC:D.off.LC};
+  const r=buildBeats(who,3,{finish:true});
+  const w=r.who,lastB=r.beats[r.beats.length-1];
+  const sc=w.__cut,ob=w.RB,sb=w.LB;
+  lastB.title="Finish: flex layup";lastB.text=`${w.RT} hits ${sc} on the flex cut for the layup.`;
+  const back={step:4,side:"L",phase:2,title:"Back to spots",text:`${sc} jogs back to the corner, ${ob} back to the right block, ${sb} back to the left block.`,start:Object.assign({},lastB.end),
+    moves:[{id:sc,path:[lastB.end[sc],[250,40],[110,50],SP.LC]},{id:ob,path:[lastB.end[ob],SP.RB]},{id:sb,path:[lastB.end[sb],SP.LB]}],passes:[],ball:w.RT,reads:[],ev:{}};
+  back.end=endPos(back);
+  const fin={LT:w.LT,RT:w.RT,LB:w.LB,RB:w.RB,LC:w.LC};
+  const guard={};ORDER.forEach(L=>{if(D.def[L])guard[D.off[L]]=D.def[L];});
+  run={beats:r.beats.concat([back]),i:0,fin,guard};
+  phase="run";runBeat(0);
+}
+function runBeat(i){run.i=i;dT=0;const b=run.beats[i];drawTrails(b,gT,null,"drillSvg");const tag=(b.title.startsWith("Finish")||b.title.startsWith("Back"))?"":`${b.side==="L"?"Left":"Right"} side · `;caption(`${tag}${b.title}: ${b.text}`);}
+function advance(){
+  if(phase==="idle"){ORDER.forEach(L=>{D.off[L]=D.lines[L].shift();if(level>1)D.def[L]=D.lines[L].shift();});wave=1;phase="in";apply(false);caption(level===1?"Wave in: the front of every line steps to its spot.":"Wave in: front of each line on offense, second in line guards them.");}
+  else if(phase==="in"||phase==="rotated"){startRun();}
+  else if(phase==="run"){gT.innerHTML="";const fin=run.fin;
+    if(level===1){ORDER.forEach(F=>D.lines[F].push(fin[F]));D.off={};ORDER.forEach(L=>D.off[L]=D.lines[L].shift());caption("Rotate: back of the line at the spot where you finished. Next five step in.");}
+    else{ORDER.forEach(F=>{const dId=run.guard[fin[F]];if(dId)D.lines[F].push(dId);});D.def={};ORDER.forEach(L=>{D.def[L]=fin[L];D.off[L]=D.lines[L].shift();});caption("Rotate: defense goes to the back of the line where their man finished. Offense stays on and guards the next player at their spot.");}
+    wave++;phase="rotated";apply(false);}
+}
+function render(dt){
+  if(phase==="run"){dT+=dt;const b=run.beats[run.i],p=clamp(dT/DDUR,0,1),f=frame(b,p);
+    for(const id in f.cur){P[id].pos=f.cur[id].slice();P[id].g.setAttribute("transform",`translate(${f.cur[id][0]},${f.cur[id][1]})`);}
+    ballEl.setAttribute("transform",`translate(${f.bp[0]},${f.bp[1]})`);
+    for(const oid in run.guard){const did=run.guard[oid],d=f.def[oid];if(!d)continue;P[did].pos=d.slice();P[did].g.setAttribute("transform",`translate(${d[0]},${d[1]})`);}
+    if(stepOnce&&dT>=DDUR)stepOnce=false;
+    if(playing&&dT>=DDUR+DHOLD){if(run.i+1<run.beats.length)runBeat(run.i+1);else advance();}
+    return;}
+  dT+=dt;const u=ease(clamp(dT/1300,0,1));
+  for(const id in P){const Q=P[id];Q.pos=[Q.from[0]+(Q.to[0]-Q.from[0])*u,Q.from[1]+(Q.to[1]-Q.from[1])*u];Q.g.setAttribute("transform",`translate(${Q.pos[0]},${Q.pos[1]})`);}
+  const h=D.off.LT?P[D.off.LT].pos:[178,650];ballEl.setAttribute("transform",`translate(${h[0]+13},${h[1]-13})`);
+  if(playing&&dT>1300+(phase==="idle"?900:1200))advance();
+}
+let last=null;function tick(ts){if(last==null)last=ts;const dt=ts-last;last=ts;if(playing||stepOnce||(phase!=="run"&&dT<1300))render(dt);requestAnimationFrame(tick);}
+const info=document.getElementById("levelInfo");
+function showLevel(n){level=n;[1,2,3].forEach(i=>document.getElementById("lv"+i).setAttribute("aria-pressed",i===n));const L=LEVELS[n];info.innerHTML=`<h3>${L.name}</h3><div class="time">${L.time}</div><ul>${L.items.map(x=>`<li>${x}</li>`).join("")}</ul>`;init();}
+[1,2,3].forEach(i=>document.getElementById("lv"+i).onclick=()=>showLevel(i));
+const pb=document.getElementById("dPlay");pb.textContent=playing?"Pause":"Play";pb.onclick=()=>{playing=!playing;pb.textContent=playing?"Pause":"Play";};
+document.getElementById("dNext").onclick=()=>{playing=false;pb.textContent="Play";if(phase==="run"&&run.i+1<run.beats.length){runBeat(run.i+1);stepOnce=true;}else advance();};
+document.getElementById("dReset").onclick=()=>showLevel(level);
+showLevel(H==="#drillvideo2"?2:1);requestAnimationFrame(tick);
+})();
+
+/* ---------- 4. coach's notes ---------- */
+(function(){
+const ta=document.getElementById("coachNotes"),st=document.getElementById("notesStatus");if(!ta)return;
+const KEY="minutemanNotes",DEFAULT="1. Walk it with no ball first: everyone runs through all 5 jobs 3–4 times, then add the ball.";
+let ref=null,timer=null,lastSaved=null;
+function local(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function saveLocal(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+ta.value=local()||DEFAULT;
+async function save(){const v=ta.value;if(v===lastSaved)return;
+  if(!ref){saveLocal(v);st.textContent="Saved on this device";return;}
+  st.textContent="Saving…";
+  try{await ref.set({text:v,updatedAt:new Date().toISOString()});lastSaved=v;saveLocal(v);st.textContent="Saved";}
+  catch(e){saveLocal(v);st.textContent="Couldn't save. Saved on this device";}}
+ta.addEventListener("input",()=>{st.textContent="Editing…";clearTimeout(timer);timer=setTimeout(save,1200);});
+ta.addEventListener("blur",()=>{clearTimeout(timer);save();});
+(async()=>{let db=null;try{db=window.claude&&await window.claude.use("db");}catch(e){}
+  if(!db){st.textContent="Saved on this device";return;}
+  ref=db.doc("notes/minuteman");
+  ref.onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(typeof d.text==="string"&&document.activeElement!==ta){ta.value=d.text;lastSaved=d.text;st.textContent="Saved";}}},()=>{});
+})();
+})();
+})();
+</script>
+
+</body></html>

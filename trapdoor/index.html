@@ -1,0 +1,657 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Trapdoor vs Pressure 2-3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --panel:#FFFFFF; --ink:#131A26; --muted:#566074; --line:#D3D9E1;
+  --accent:#D9541A; --accent-soft:#FBE4D8; --chip:#E2E7EE;
+  --navy:#1B2A4A; --teal:#0C7C73; --red:#C8102E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+    --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+  --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--accent)}
+
+/* hero */
+header.hero{padding-block:36px 20px;display:grid;gap:14px}
+.hero h1{font-size:clamp(56px,11vw,112px);font-weight:800;line-height:.88;text-transform:uppercase}
+.hero .lede{max-width:62ch;color:var(--muted);font-size:18px}
+.chant{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chant span{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:4px}
+.chant span b{color:var(--accent);margin-right:6px}
+
+section{padding-block:28px}
+.sec-head{display:grid;gap:6px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(34px,5vw,48px);font-weight:800;text-transform:uppercase;line-height:1}
+.sec-head p{color:var(--muted);max-width:68ch}
+
+/* stage layout */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.court-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.court-box svg{display:block;width:100%;height:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}
+.now{display:grid;gap:6px}
+.now .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--muted)}
+.now h3{font-size:34px;font-weight:800;text-transform:uppercase;line-height:1}
+.now p{font-size:17px;min-height:5.2em}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ol.steps li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:6px;font-weight:600;color:var(--muted);cursor:pointer}
+ol.steps li .n{font-family:var(--display);font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--chip);font-size:14px;flex:none}
+ol.steps li.on{background:var(--accent-soft);color:var(--ink)}
+ol.steps li.on .n{background:var(--accent);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.legend .x{color:var(--red);font-weight:800;font-style:normal;margin-right:6px}
+.legend .dash{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:4px;margin-right:6px}
+.legend .solid{display:inline-block;width:22px;border-top:3px solid var(--teal);vertical-align:4px;margin-right:6px}
+.legend .dot{display:inline-block;width:22px;border-top:3px dotted var(--accent);vertical-align:4px;margin-right:6px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:17px}
+.level{display:grid;gap:10px}
+.level h3{font-size:28px;font-weight:800;text-transform:uppercase}
+.level .time{font-family:var(--display);font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.level ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.drill-cap{font-weight:600;min-height:3em}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05}
+.card .cue{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--accent)}
+.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.badge i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.loop{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loop span{background:var(--chip);padding:2px 10px;border-radius:4px}
+.loop em{font-style:normal;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* fullscreen + video mode */
+.court-box:fullscreen{display:grid;place-items:center;background:#0E131B;padding:24px}
+.court-box:fullscreen svg{max-height:92vh;width:auto;max-width:100%}
+.fs-cap{display:none}
+.court-box:fullscreen .fs-cap, html.video .fs-cap{display:block;position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--display);font-weight:800;text-transform:uppercase;color:#fff;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+html.video body{padding:0;background:#0E131B}
+html.video .hide-video{display:none!important}
+html.video #motion{padding:0}
+html.video #motion .stage{display:block}
+html.video #motion .panel{display:none}
+html.video .court-box{height:100vh;display:grid;place-items:center;background:#0E131B;border:0;border-radius:0}
+html.video .court-box svg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 450px);height:auto}
+html.video .fs-cap{top:60px;bottom:auto;left:28px;right:auto;text-align:left;font-size:46px;line-height:1.02;max-width:340px}
+html.video .fs-sub{display:block;position:absolute;left:28px;top:200px;max-width:250px;color:#C9D1DE;font-family:var(--body);font-size:20px;line-height:1.35}
+.fs-sub{display:none}
+html.dvideo body{padding:0;background:#0E131B}
+html.dvideo header,html.dvideo section:not(#drill){display:none}
+html.dvideo #drill{padding:0}html.dvideo #drill .sec-head,html.dvideo #drill .panel{display:none}
+html.dvideo #drill .stage{display:block}
+html.dvideo #drill .court-box{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.dvideo #drill .court-box svg{position:absolute;right:30px;top:50%;transform:translateY(-50%);height:96vh;width:auto}
+html.dvideo .dcap{display:block;position:absolute;left:30px;top:60px;max-width:390px;color:#fff;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.15;text-transform:uppercase}
+.dcap{display:none}
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;border:1px solid transparent}
+.path-list li .n{font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip)}
+.path-list li small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.path-list li b{display:block;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;text-transform:uppercase}
+.path-list li.on{background:var(--accent-soft);border-color:var(--accent)}
+.path-list li.on .n{background:var(--accent);color:#fff}
+.path-list li.done .n{background:var(--ink);color:var(--bg)}
+#pathTabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pcap,.psub{display:none}
+html.pvideo body{padding:0;background:#0E131B}
+html.pvideo header,html.pvideo section:not(#path){display:none}
+html.pvideo #path{padding:0}html.pvideo #path .sec-head,html.pvideo #path .panel{display:none}
+html.pvideo #path .stage{display:block}
+html.pvideo #pathBox{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.pvideo #pathSvg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 520px);height:auto}
+html.pvideo .pcap{display:block;position:absolute;left:28px;top:50px;max-width:370px;color:#fff;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;text-transform:uppercase}
+html.pvideo .psub{display:block;position:absolute;left:28px;top:250px;max-width:360px;color:#C9D1DE;font-family:var(--body);font-size:22px;line-height:1.35}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<header class="hero hide-video">
+  <div class="eyebrow">Log College playbook · Zone offense · vs pressure 2-3</div>
+  <h1>Trapdoor</h1>
+  <p class="lede">For the 2-3 that gets greedy: the top two jump the ball handler and the middle defender creeps up to the free-throw line to pick off lobs and soft passes. We beat the pressure with short passes, pull the middle defender up, and cut in behind him. When he steps up, the trapdoor to the rim opens.</p>
+  <div class="chant" aria-label="Team chant">
+    <span><b>1</b>Meet</span><span><b>2</b>Pull + Slide</span><span><b>3</b>Trapdoor</span><span><b>4</b>Reset</span>
+  </div>
+</header>
+
+<section id="spot" class="hide-video">
+  <div class="grid2">
+    <div class="card"><div class="cue">How to spot it</div><h3>Two jump the ball, one creeps up</h3><p>Both top defenders run at the point guard as soon as the ball crosses half court, and the middle defender of the back three is standing near the free-throw line instead of the rim. Point guard calls <b>"Trapdoor!"</b></p></div>
+    <div class="card"><div class="cue">Pressure rules</div><h3>Short, sharp, bounce</h3>
+      <ul>
+        <li><b>Meet every pass.</b> Step toward the ball.</li>
+        <li><b>Fake to pass.</b> Fake high, pass low.</li>
+        <li><b>No pass longer than the free-throw line</b> (15 feet). No lobs, no skips.</li>
+        <li><b>The passer drops behind the ball.</b> There is always an outlet behind you.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="sec-head hide-video">
+    <div class="eyebrow">The motion · 1-3-1 look</div>
+    <h2>Watch it run</h2>
+    <p>Learn it with no defense first. The set runs one side, resets, runs the other side, and is back in the exact starting spots. Turn on the pressure 2-3 once players know their path.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="motionBox">
+      <svg id="motionSvg" viewBox="-20 -24 540 330" role="img" aria-label="Animated half court showing the Trapdoor motion against a pressure 2-3 zone"></svg>
+      <div class="fs-cap" id="fsCap"></div>
+      <div class="fs-sub" id="fsSub"></div>
+    </div>
+    <div class="panel">
+      <div class="now">
+        <div class="tag" id="sideTag">Left side</div>
+        <h3 id="beatTitle">Set</h3>
+        <p id="beatText"></p>
+      </div>
+      <ol class="steps" id="stepList"></ol>
+      <div class="controls">
+        <button class="primary" id="playBtn" type="button">Play</button>
+        <button id="prevBtn" type="button">◀ Back</button>
+        <button id="nextBtn" type="button">Step ▶</button>
+        <button id="speedBtn" type="button">Speed: Normal</button>
+      </div>
+      <div class="toggles">
+        <button id="defBtn" type="button" aria-pressed="false">Add pressure 2-3</button>
+        <button id="readBtn" type="button" aria-pressed="true">Scoring reads</button>
+        <button id="fsBtn" type="button">Big screen</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--navy)"></i>Perimeter (point + wings)</span>
+        <span><i style="background:var(--teal)"></i>Inside (high post + baseline)</span>
+        <span><span class="x">X</span>2-3 zone</span>
+        <span><span class="dash"></span>Pass</span>
+        <span><span class="solid"></span>Cut</span>
+        <span><span class="dot"></span>Scoring read</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="sec-head hide-video">
+    <div class="eyebrow">Learn your path · no defense</div>
+    <h2>Where do I go?</h2>
+    <p>Pick the spot you start at. Only you move in color, one stop at a time, and the list tells you what happens right before you move. After both sides you are back where you started.</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="pathBox">
+      <div class="pcap" id="pathCap"></div>
+      <div class="psub" id="pathSub"></div>
+      <svg id="pathSvg" viewBox="-20 -24 540 330" role="img" aria-label="Animated court showing one player's path through Trapdoor"></svg>
+    </div>
+    <div class="panel">
+      <div class="tabs" id="pathTabs">
+        <button type="button" data-spot="P">Point</button>
+        <button type="button" data-spot="LW">Left wing</button>
+        <button type="button" data-spot="RW">Right wing</button>
+        <button type="button" data-spot="HP">High post</button>
+        <button type="button" data-spot="B">Baseline</button>
+      </div>
+      <div class="now"><div class="tag" id="pathRole"></div><h3 id="pathTitle"></h3></div>
+      <ol class="path-list" id="pathList"></ol>
+      <div class="controls">
+        <button class="primary" id="pPlay" type="button">Pause</button>
+        <button id="pRestart" type="button">Start over</button>
+        <button id="pSpeed" type="button">Speed: Normal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Why it works</div>
+    <h2>Their pressure is our opening</h2>
+    <p>Every defender they send at the ball is one fewer protecting the rim.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Two on the ball means three guard four</h3><p>When both top defenders jump the ball, one of our four other players has to be open. Short passes find that player before the trap closes.</p></div>
+    <div class="card"><h3>The meet beats the jump</h3><p>A wing stepping toward the ball shortens the pass. The middle defender can't jump a pass that only travels 12 feet.</p></div>
+    <div class="card"><h3>The elbow flash pulls him up</h3><p>The middle defender wants to be near the free-throw line. We give him someone to chase there, and the rim behind him is empty.</p></div>
+    <div class="card"><h3>The trapdoor cut</h3><p>The weak wing cuts in behind him while the baseline player catches in the short corner. A bounce pass to the short corner, a dump to the cutter, layup.</p></div>
+  </div>
+</section>
+
+<section id="drill" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">The drill · 20 players · 5 lines of 4</div>
+    <h2>Trapdoor Waves</h2>
+    <p>One line at each spot. The front of every line steps in and runs both sides with all the real cuts, then finishes with the trapdoor layup: bounce to the short corner, dump to the cutter. Everyone ends where they started, so each player goes to the back of <b>the line to their right</b> (facing the basket; the baseline line wraps to the left wing).</p>
+  </div>
+  <div class="stage">
+    <div class="court-box" id="drillBox">
+      <div class="dcap" id="dcapO"></div>
+      <svg id="drillSvg" viewBox="-100 -46 700 706" role="img" aria-label="Animated drill with five lines of four players running Trapdoor"></svg>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" id="lv1" aria-pressed="true">Level 1</button>
+        <button type="button" id="lv2" aria-pressed="false">Level 2</button>
+        <button type="button" id="lv3" aria-pressed="false">Level 3</button>
+      </div>
+      <div class="level" id="levelInfo"></div>
+      <p class="drill-cap" id="drillCap"></p>
+      <div class="meta" id="drillMeta"></div>
+      <div class="controls">
+        <button class="primary" id="dPlay" type="button">Pause</button>
+        <button id="dNext" type="button">Step ▶</button>
+        <button id="dReset" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Player jobs</div>
+    <h2>Who does what</h2>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <span class="badge"><i style="background:var(--navy)"></i>Top of the key</span>
+      <h3>Point</h3>
+      <div class="cue">Fake, pass, drop</div>
+      <ul>
+        <li>One hard dribble at the wing to shorten the pass.</li>
+        <li>Pass fake high, then a short pass to the wing who meets you.</li>
+        <li>Drop behind the ball right away. You are the outlet.</li>
+        <li>Catch the reset and dribble back to the top.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge"><i style="background:var(--navy)"></i>Free-throw line extended</span>
+      <h3>Wings</h3>
+      <div class="cue">Meet it or cut</div>
+      <ul>
+        <li>Ball side: step up and meet the pass. Catch, pivot, face the trap.</li>
+        <li>Read: bounce to the short corner, or hit the elbow.</li>
+        <li>Weak side: when the middle defender steps up, cut behind him to the rim.</li>
+        <li>No layup? Pop back out to your wing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge"><i style="background:var(--teal)"></i>Elbow + short corner</span>
+      <h3>Inside</h3>
+      <div class="cue">Pull and slide</div>
+      <ul>
+        <li>High post: flash to the ball-side elbow and take the middle defender with you.</li>
+        <li>If he doesn't follow you, you're open. Catch, face, score.</li>
+        <li>Baseline: run under the rim to the ball-side short corner on every wing catch.</li>
+        <li>Short corner catch: look for the cutter first, then your own shot.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Coaching</div>
+    <h2>What to watch for</h2>
+  </div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>You see</th><th>Say</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Wing waits for the pass</td><td>"Meet it!"</td><td>Tape a spot two steps above the wing. The wing must touch it before the catch.</td></tr>
+        <tr><td>Lob or skip pass</td><td>"Short, sharp, bounce."</td><td>Any pass longer than the free-throw line is a turnover in Level 3.</td></tr>
+        <tr><td>Player picks up the dribble in the trap</td><td>"Keep it alive."</td><td>Two dribbles max, but never pick it up until you see your outlet.</td></tr>
+        <tr><td>Point stands and watches after passing</td><td>"Drop behind."</td><td>The point has to be the first person the wing sees when turning around.</td></tr>
+        <tr><td>Weak wing cuts too early</td><td>"Wait for him to step up."</td><td>Cut when the high post reaches the elbow, not before.</td></tr>
+        <tr><td>Play breaks</td><td>"RESET!"</td><td>Ball to the point, fill the 1-3-1, call Trapdoor again.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const C={floor:"#E3BA82",floor2:"#D6A96E",paint:"#CF9A5C",line:"#FFFBF3",navy:"#1B2A4A",teal:"#0C7C73",red:"#C8102E",ball:"#E8601C",ink:"#131A26",wait:"#8C95A5",read:"#D9541A"};
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const H=location.hash;
+const isVideo=H==="#video";
+const pathHash=(H.match(/^#path(P|LW|RW|HP|B)$/)||[])[1];
+const isDVideo=H==="#drillvideo"||H==="#drillvideo2";
+if(isVideo)document.documentElement.classList.add("video");
+if(pathHash)document.documentElement.classList.add("pvideo");
+if(isDVideo)document.documentElement.classList.add("dvideo");
+
+/* ---------- court ---------- */
+function drawCourt(svg,opts){
+  const defs=el("defs",{},svg);
+  const pat=el("pattern",{id:svg.id+"pl",width:"24",height:"8",patternUnits:"userSpaceOnUse"},defs);
+  el("rect",{width:"24",height:"8",fill:C.floor},pat);
+  el("line",{x1:"0",y1:"0",x2:"0",y2:"8",stroke:"#C99A5E","stroke-width":"0.6",opacity:"0.55"},pat);
+  ["arrowNavy","arrowTeal","arrowInk","arrowRead"].forEach((id,i)=>{
+    const col=[C.navy,C.teal,C.ink,C.read][i];
+    const m=el("marker",{id:svg.id+id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);
+  });
+  if(opts.outer)el("rect",{x:opts.outer[0],y:opts.outer[1],width:opts.outer[2],height:opts.outer[3],fill:C.floor2,rx:"8"},svg);
+  const Hh=opts.full?470:290;
+  el("rect",{x:"0",y:"0",width:"500",height:Hh,fill:"url(#"+svg.id+"pl)"},svg);
+  const g=el("g",{fill:"none",stroke:C.line,"stroke-width":"3"},svg);
+  el("rect",{x:"170",y:"0",width:"160",height:"190",fill:C.paint,stroke:C.line},g);
+  el("path",{d:"M190 190 A60 60 0 0 0 310 190"},g);
+  el("path",{d:"M190 190 A60 60 0 0 1 310 190","stroke-dasharray":"8 8"},g);
+  el("path",{d:"M59.6 0 A197.5 197.5 0 1 0 440.4 0"},g);
+  [[160,72,170],[330,72,340],[160,110,170],[330,110,340]].forEach(a=>el("line",{x1:a[0],y1:a[1],x2:a[2],y2:a[1]},g));
+  el("line",{x1:"220",y1:"40",x2:"280",y2:"40","stroke-width":"4"},g);
+  el("circle",{cx:"250",cy:"52",r:"9",stroke:C.ball},g);
+  if(opts.full){el("line",{x1:"0",y1:"470",x2:"500",y2:"470"},g);el("path",{d:"M190 470 A60 60 0 0 1 310 470"},g);}
+  el("rect",{x:"0",y:"0",width:"500",height:Hh,fill:"none",stroke:C.line,"stroke-width":"4"},svg);
+}
+function ballGlyph(parent){const g=el("g",{},parent);el("circle",{r:"8",fill:C.ball,stroke:"#5A2100","stroke-width":"1.5"},g);el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":"1"},g);return g;}
+function playerGlyph(parent,id,fill,r){const g=el("g",{},parent);const c=el("circle",{r:r||17,fill,stroke:"#fff","stroke-width":"3"},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":"800","font-size":r?"17":"22"},g);t.textContent=id;return {g,c};}
+function defGlyph(parent,n){const g=el("g",{},parent);el("path",{d:"M-10 -10 L10 10 M10 -10 L-10 10",stroke:C.red,"stroke-width":"5","stroke-linecap":"round"},g);const t=el("text",{x:"12",y:"15",fill:C.red,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"13"},g);t.textContent=n;return g;}
+
+/* ---------- math ---------- */
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function along(path,t){
+  const L=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);L.push(d);tot+=d;}
+  let d=t*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const u=L[i]?clamp(d/L[i],0,1):1;return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}d-=L[i];}
+  return path[path.length-1];
+}
+function trim(path,a,b){const p=path.map(q=>q.slice());const s0=p[0],s1=p[1];let d=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);if(d>a)p[0]=[s0[0]+(s1[0]-s0[0])*a/d,s0[1]+(s1[1]-s0[1])*a/d];const n=p.length-1,e0=p[n-1],e1=p[n];d=Math.hypot(e1[0]-e0[0],e1[1]-e0[1]);if(d>b)p[n]=[e1[0]-(e1[0]-e0[0])*b/d,e1[1]-(e1[1]-e0[1])*b/d];return p;}
+function smoothD(p){if(p.length<3)return "M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");let d="M"+p[0][0]+" "+p[0][1];for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=` Q${p[i][0]} ${p[i][1]} ${m[0]} ${m[1]}`;}const l=p[p.length-1];return d+` L${l[0]} ${l[1]}`;}
+function zigD(p){ // dribble line
+  const a=p[0],z=p[p.length-1];const L=Math.hypot(z[0]-a[0],z[1]-a[1]);const n=Math.max(3,Math.round(L/14));const ux=(z[0]-a[0])/L,uy=(z[1]-a[1])/L;let d=`M${a[0]} ${a[1]}`;
+  for(let i=1;i<n;i++){const t=i/n,s=(i%2?1:-1)*6;d+=` L${a[0]+ux*L*t-uy*s} ${a[1]+uy*L*t+ux*s}`;}return d+` L${z[0]} ${z[1]}`;}
+
+/* ---------- Trapdoor geometry ---------- */
+const mx=p=>[500-p[0],p[1]];
+const SP={P:[250,268],LW:[70,174],RW:[430,174],HP:[250,168],BL:[88,58],BR:[412,58],
+  LM:[114,222],RM:[386,222],LE:[186,176],RE:[314,176],LO:[196,262],RO:[304,262],LT:[236,78],RT:[264,78]};
+function mirD(a){return [mx(a[1]),mx(a[0]),mx(a[4]),mx(a[3]),mx(a[2])];} // XLT,XRT,XLB,XC,XRB
+const DEF={};
+DEF.TOP=[[224,246],[276,246],[118,100],[250,132],[382,100]];
+DEF.WL=[[146,240],[134,196],[100,128],[214,150],[316,90]];
+DEF.PL=[[146,240],[134,196],[96,88],[200,156],[304,84]];
+DEF.TL=[[146,240],[134,196],[96,88],[204,150],[290,90]];
+DEF.WR=mirD(DEF.WL);DEF.PR=mirD(DEF.PL);DEF.TR=mirD(DEF.TL);
+const sideName=s=>s==="L"?"left":"right";
+const INSIDE=new Set([4,5]);
+function endPos(b){const e={};for(const k in b.start)e[k]=b.start[k].slice();b.moves.forEach(m=>e[m.id]=m.path[m.path.length-1].slice());return e;}
+
+/* who: {P,LW,RW,HP,B}; B starts in right short corner */
+function buildBeats(who0,nSides,opts){
+  opts=opts||{};const who=Object.assign({},who0);
+  const pos={};pos[who.P]=SP.P.slice();pos[who.LW]=SP.LW.slice();pos[who.RW]=SP.RW.slice();pos[who.HP]=SP.HP.slice();pos[who.B]=SP.BR.slice();
+  const beats=[];const cp=o=>{const r={};for(const k in o)r[k]=o[k].slice();return r;};
+  const push=(o)=>{o.start=cp(pos);o.moves=o.moves||[];o.passes=o.passes||[];o.reads=o.reads||[];o.ev=o.ev||{};beats.push(o);o.moves.forEach(m=>{pos[m.id]=m.path[m.path.length-1].slice();});o.end=endPos(o);};
+  if(opts.set)push({step:0,side:"L",phase:0,title:"Set: 1-3-1",text:"Point at the top, wings at the free-throw line extended, one player in the middle of the free-throw line, one in the right short corner. Point calls “Trapdoor!”",ball:who.P,def0:DEF.TOP,def1:DEF.TOP});
+  for(let ph=0;ph<nSides;ph++){
+    const S=ph%2===0?"L":"R",O=S==="L"?"R":"L";
+    const p=who.P,ws=who[S+"W"],wo=who[O+"W"],h=who.HP,b=who.B;
+    const W=SP[S+"W"],Wo=SP[O+"W"],M=SP[S+"M"],Ou=SP[S+"O"],E=SP[S+"E"],T=SP[S+"T"],SCs=SP["B"+S],SCo=SP["B"+O];
+    const base={side:S,phase:ph};
+    const stop=opts.stopAt&&opts.stopAt(ph);
+    push(Object.assign({},base,{step:1,title:"Meet",text:`${ws} steps up to meet the pass. ${p} fakes high and makes a short pass, then drops behind the ball as the outlet.`,
+      moves:[{id:ws,path:[W,M]},{id:p,path:[SP.P,Ou]}],passes:[[p,ws]],ball:p,def0:DEF.TOP,def1:DEF["W"+S],reads:[],
+      ev:{[ws]:{trigger:"Two defenders jump the point guard",action:"Step up and meet the pass"},[p]:{trigger:"You're pressured up top",action:"Fake high, short pass to the wing, drop behind the ball"}}}));
+    if(stop===1)break;
+    const run=[SCo,[SCo[0]+(S==="L"?-90:90),30],[SCs[0]+(S==="L"?90:-90),30],SCs];
+    push(Object.assign({},base,{step:2,title:"Pull + Slide",text:`${h} flashes to the ${sideName(S)} elbow and pulls the middle defender up. ${b} runs the baseline to the ${sideName(S)} short corner.`,
+      moves:[{id:h,path:[SP.HP,E]},{id:b,path:run}],ball:ws,def0:DEF["W"+S],def1:DEF["P"+S],reads:[{from:ws,to:h,label:"Elbow"}],
+      ev:{[h]:{trigger:"The wing catches it",action:`Flash to the ${sideName(S)} elbow. Pull the middle defender up`},[b]:{trigger:"The wing catches it",action:`Run the baseline to the ${sideName(S)} short corner`}}}));
+    if(stop===2)break;
+    const cut=[Wo,[Wo[0]+(S==="L"?-70:70),118],T];
+    push(Object.assign({},base,{step:3,title:"Trapdoor",text:`The middle defender stepped up, so ${wo} cuts in behind him to the front of the rim. ${ws} reads: bounce to ${b} in the short corner, or hit ${h} at the elbow.`,
+      moves:[{id:wo,path:cut}],ball:ws,def0:DEF["P"+S],def1:DEF["T"+S],reads:[{from:ws,to:b,label:"Bounce"},{from:b,to:wo,label:"Trapdoor"},{from:ws,to:h,label:"Elbow"}],
+      ev:{[wo]:{trigger:"The middle defender steps up to the elbow",action:"Cut behind him to the front of the rim"},[ws]:{trigger:"The cutter is coming",action:"Read: bounce to the short corner, or hit the elbow"},[b]:{trigger:"You're in the short corner",action:"Show your hands. Catch the bounce, find the cutter"}}}));
+    if(stop===3)break;
+    const drib={id:p,path:[Ou,SP.P],dribble:true};
+    push(Object.assign({},base,{step:4,title:"Reset",text:`No layup? ${ws} passes back to ${p}, who dribbles to the top. ${wo} pops back out, ${h} goes back to the middle, ${ws} goes back to the wing. ${b} stays in the ${sideName(S)} short corner. Now run it the other way.`,
+      moves:[drib,{id:ws,path:[M,W]},{id:wo,path:[T,[Wo[0]+(S==="L"?-40:40),120],Wo]},{id:h,path:[E,SP.HP]}],passes:[[ws,p]],ball:ws,def0:DEF["T"+S],def1:DEF.TOP,
+      ev:{[p]:{trigger:"The wing passes it back",action:"Catch it and dribble back to the top"},[ws]:{trigger:"Nothing open",action:"Pass back to the point, then back to your wing"},[wo]:{trigger:"Ball goes back out",action:"Pop back out to your wing"},[h]:{trigger:"Ball goes back out",action:"Back to the middle of the free-throw line"}}}));
+    // baseline player now in S short corner; next side swaps
+  }
+  return {beats,pos};
+}
+
+/* ---------- shared beat render ---------- */
+function frame(b,p){
+  const e=ease(p),cur={};
+  for(const k in b.start){const id=+k;const m=b.moves.find(m=>m.id===id);cur[id]=m?along(m.path,e):b.start[k];}
+  let bp;const legs=b.passes.length;
+  if(legs){
+    const pf=b.shot?0.5:(b.moves.length?0.6:0.8);const u=clamp(p/pf,0,1);
+    const k=Math.min(legs-1,Math.floor(u*legs)),v=ease(clamp(u*legs-k,0,1));
+    const [a,z]=b.passes[k];const A=k===0?b.start[a]:cur[a],Z=cur[z];
+    bp=u>=1?[cur[b.passes[legs-1][1]][0]+13,cur[b.passes[legs-1][1]][1]-13]:[A[0]+13+(Z[0]-A[0])*v,A[1]-13+(Z[1]-A[1])*v];
+    if(b.shot&&p>pf){const w=clamp((p-pf)/(1-pf),0,1);const s0=[cur[b.passes[legs-1][1]][0]+13,cur[b.passes[legs-1][1]][1]-13];bp=[s0[0]+(250-s0[0])*w,s0[1]+(52-s0[1])*w-Math.sin(Math.PI*w)*40];}
+  }else{const h=cur[b.ball];bp=[h[0]+13,h[1]-13];}
+  const ed=ease(clamp((p-0.08)/0.92,0,1));
+  const def=b.def0.map((a,i)=>{const z=b.def1[i];return [a[0]+(z[0]-a[0])*ed,a[1]+(z[1]-a[1])*ed];});
+  return {cur,bp,def};
+}
+function drawTrails(b,gT,gR,pfx,isInside,color){
+  gT.innerHTML="";if(gR)gR.innerHTML="";
+  b.moves.forEach(m=>{const ins=isInside(+m.id);const col=color||(ins?C.teal:C.navy);
+    const d=m.dribble?zigD(trim(m.path,20,20)):smoothD(trim(m.path,20,20));
+    el("path",{d,fill:"none",stroke:col,"stroke-width":"4","stroke-linecap":"round","stroke-linejoin":"round",opacity:"0.9","marker-end":`url(#${pfx}${color?"arrowRead":ins?"arrowTeal":"arrowNavy"})`},gT);});
+  b.passes.forEach(([a,z],k)=>{const A=k===0?b.start[a]:b.end[a],Z=b.end[z];
+    el("path",{d:smoothD(trim([A,Z],20,22)),fill:"none",stroke:C.ink,"stroke-width":"3","stroke-dasharray":"9 7","marker-end":`url(#${pfx}arrowInk)`},gT);});
+  if(!gR)return;
+  b.reads.forEach(r=>{const a=b.end[r.from],z=b.end[r.to];
+    el("path",{d:smoothD(trim([a,z],22,24)),fill:"none",stroke:C.read,"stroke-width":"3","stroke-dasharray":"2 6","stroke-linecap":"round","marker-end":`url(#${pfx}arrowRead)`},gR);
+    const x=(a[0]+z[0])/2,y=(a[1]+z[1])/2,g=el("g",{transform:`translate(${x},${y})`},gR),w=r.label.length*8.2+16;
+    el("rect",{x:-w/2,y:"-12",width:w,height:"24",rx:"12",fill:"#fff",stroke:C.read,"stroke-width":"2"},g);
+    const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.read,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"15"},g);t.textContent=r.label.toUpperCase();});
+}
+
+/* ---------- 1. motion ---------- */
+(function(){
+const START={P:1,LW:2,RW:3,HP:4,B:5};
+const beats=buildBeats(START,2,{set:true}).beats;
+const svg=document.getElementById("motionSvg");drawCourt(svg,{});
+const gT=el("g",{},svg),gR=el("g",{},svg),gD=el("g",{},svg),gO=el("g",{},svg);const ballEl=ballGlyph(svg);
+const off={};for(let id=1;id<=5;id++)off[id]=playerGlyph(gO,id,INSIDE.has(id)?C.teal:C.navy).g;
+const defs=["T1","T2","B1","M","B2"].map(n=>defGlyph(gD,n));
+let idx=0,t=0,playing=false,stepOnce=false,speed=1,showDef=false,showReads=true,last=null;const DUR=1900,HOLD=1500;
+const titleEl=document.getElementById("beatTitle"),textEl=document.getElementById("beatText"),sideEl=document.getElementById("sideTag"),listEl=document.getElementById("stepList"),fsCap=document.getElementById("fsCap"),fsSub=document.getElementById("fsSub");
+["Set: 1-3-1","Meet","Pull + Slide","Trapdoor","Reset"].forEach((n,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${i===0?"•":i}</span>${n}`;li.onclick=()=>{const cur=beats[idx];let tg=i===0?0:beats.findIndex(b=>b.phase===cur.phase&&b.step===i);if(tg>=0)go(tg,true);};listEl.appendChild(li);});
+function setText(b){titleEl.textContent=b.title;textEl.textContent=b.text;sideEl.textContent=b.step?`${b.side==="L"?"Left":"Right"} side`:"Starting spots";[...listEl.children].forEach((li,i)=>li.classList.toggle("on",i===b.step));fsCap.textContent=b.step?`${b.step}. ${b.title}`:b.title;fsSub.textContent=b.text;}
+function render(){const b=beats[idx],p=clamp(t/(DUR/speed),0,1),f=frame(b,p);
+  for(const id in f.cur)off[id].setAttribute("transform",`translate(${f.cur[id][0]},${f.cur[id][1]})`);
+  ballEl.setAttribute("transform",`translate(${f.bp[0]},${f.bp[1]})`);
+  f.def.forEach((d,i)=>defs[i].setAttribute("transform",`translate(${d[0]},${d[1]})`));
+  gD.style.display=showDef?"":"none";gR.style.opacity=showReads&&p>=1?"1":"0";gT.style.opacity=String(0.35+0.65*Math.min(1,p*3));}
+function go(i,anim){idx=(i+beats.length)%beats.length;t=anim?0:DUR/speed;drawTrails(beats[idx],gT,gR,"motionSvg",id=>INSIDE.has(id));setText(beats[idx]);render();}
+function tick(ts){if(last==null)last=ts;const dt=ts-last;last=ts;if(playing||stepOnce){t+=dt;const dur=DUR/speed;if(stepOnce&&t>=dur){t=dur;stepOnce=false;}if(playing&&t>=dur+HOLD/speed)go(idx+1,true);render();}requestAnimationFrame(tick);}
+const playBtn=document.getElementById("playBtn");function setPlaying(v){playing=v;playBtn.textContent=v?"Pause":"Play";}
+playBtn.onclick=()=>setPlaying(!playing);
+document.getElementById("nextBtn").onclick=()=>{setPlaying(false);go(idx+1,true);stepOnce=true;};
+document.getElementById("prevBtn").onclick=()=>{setPlaying(false);go(idx-1,true);stepOnce=true;};
+const sb=document.getElementById("speedBtn");sb.onclick=()=>{speed=speed===1?0.55:1;sb.textContent="Speed: "+(speed===1?"Normal":"Slow");};
+const db=document.getElementById("defBtn");db.onclick=()=>{showDef=!showDef;db.setAttribute("aria-pressed",showDef);render();};
+const rb=document.getElementById("readBtn");rb.onclick=()=>{showReads=!showReads;rb.setAttribute("aria-pressed",showReads);render();};
+document.getElementById("fsBtn").onclick=()=>{const box=document.getElementById("motionBox");try{const r=box.requestFullscreen&&box.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+go(0,false);if(isVideo){speed=0.8;}
+if(isVideo||!reduce){setPlaying(true);go(0,true);}
+requestAnimationFrame(tick);
+})();
+
+/* ---------- 2. path ---------- */
+(function(){
+const START={P:1,LW:2,RW:3,HP:4,B:5};
+const TAB={P:"Point",LW:"Left wing",RW:"Right wing",HP:"High post",B:"Baseline"};
+const HOME={P:"top of the key",LW:"left wing",RW:"right wing",HP:"middle of the free-throw line",B:"right short corner"};
+const T=buildBeats(START,2,{set:true}).beats;
+const svg=document.getElementById("pathSvg");drawCourt(svg,{});
+const gRoute=el("g",{},svg),gBadge=el("g",{},svg),gO=el("g",{},svg);const ballEl=ballGlyph(svg);
+const pl={};
+for(let id=1;id<=5;id++){const P=playerGlyph(gO,id,INSIDE.has(id)?C.teal:C.navy);const you=el("g",{},P.g);el("circle",{r:"25",fill:"none",stroke:C.ball,"stroke-width":"4"},you);const yl=el("text",{y:"-31","text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},you);yl.textContent="YOU";pl[id]={g:P.g,you};}
+let S=null,pi=0,pt=0,playing=!reduce||!!pathHash,speed=1,last=null,atEnd=false;const DURP=1400,HOLDE=2800,HOLDN=500,HOLDEND=2600;
+function setup(spot){
+  const f=START[spot];const ev=[];
+  T.forEach((b,i)=>{if(b.ev[f])ev.push(Object.assign({i},b.ev[f]));});
+  S={spot,f,ev,evAt:{}};ev.forEach((e,k)=>S.evAt[e.i]=k);
+  gRoute.innerHTML="";gBadge.innerHTML="";
+  const offs=[[-28,-28],[28,-28],[28,28],[-28,28],[0,-34],[0,34]];
+  ev.forEach((e,k)=>{const b=T[e.i];const m=b.moves.find(m=>m.id===f);let bp;
+    if(m){e.r=el("path",{d:m.dribble?zigD(trim(m.path,20,20)):smoothD(trim(m.path,20,20)),fill:"none",stroke:C.ball,"stroke-width":"5","stroke-linecap":"round",opacity:"0.85","marker-end":"url(#pathSvgarrowRead)"},gRoute);const z=m.path[m.path.length-1];bp=[z[0]+offs[k%6][0],z[1]+offs[k%6][1]];}
+    else{const z=b.end[f];bp=[z[0]+offs[k%6][0],z[1]+offs[k%6][1]];}
+    const g=el("g",{transform:`translate(${bp[0]},${bp[1]})`},gBadge);el("circle",{r:"13",fill:"#fff",stroke:C.ball,"stroke-width":"3"},g);
+    const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.ball,"font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"17"},g);t.textContent=k+1;e.g=g;});
+  for(let id=1;id<=5;id++){pl[id].g.setAttribute("opacity",id===f?"1":"0.3");pl[id].you.style.display=id===f?"":"none";}
+  gO.appendChild(pl[f].g);
+  document.querySelectorAll("#pathTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.spot===spot));
+  document.getElementById("pathRole").textContent=INSIDE.has(f)?"Inside player":"Perimeter player";
+  document.getElementById("pathTitle").textContent="You start: "+TAB[spot];
+  const list=document.getElementById("pathList");list.innerHTML="";
+  ev.forEach((e,k)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${k+1}</span><div><small>When: ${e.trigger}</small><b>${e.action}</b></div>`;list.appendChild(li);});
+  const li=document.createElement("li");li.innerHTML=`<span class="n">↻</span><div><small>Then</small><b>Back at the ${HOME[spot]}, where you started. Run it again.</b></div>`;list.appendChild(li);
+  pi=0;pt=0;atEnd=false;mark();render();
+  window.__pathMs=T.reduce((s,b,i)=>s+DURP+(S.evAt[i]!=null?HOLDE:HOLDN),0)+HOLDEND;
+}
+function mark(){const lis=[...document.getElementById("pathList").children],cur=S.evAt[pi];
+  lis.forEach((li,k)=>{const e=S.ev[k];li.classList.toggle("on",atEnd?k===lis.length-1:k===cur);li.classList.toggle("done",!atEnd&&!!e&&e.i<pi);});
+  S.ev.forEach(e=>{if(e.g)e.g.style.display="none";if(e.r)e.r.style.display=(!atEnd&&e.i===pi)?"":"none";});
+  const cap=document.getElementById("pathCap"),sub=document.getElementById("pathSub");
+  if(atEnd){cap.textContent="Back to start";sub.textContent=`You're back at the ${HOME[S.spot]}. Run it again.`;}
+  else if(cur!=null){cap.textContent=`${cur+1}. ${S.ev[cur].action}`;sub.textContent="When: "+S.ev[cur].trigger;}
+  else{cap.textContent=pi===0?"You start: "+TAB[S.spot]:"Watch the ball";sub.textContent=pi===0?"Find the orange ring. That's you.":T[pi].title;}}
+function render(){const b=T[pi],p=clamp(pt/(DURP/speed),0,1),f=frame(b,p);for(const id in f.cur)pl[id].g.setAttribute("transform",`translate(${f.cur[id][0]},${f.cur[id][1]})`);ballEl.setAttribute("transform",`translate(${f.bp[0]},${f.bp[1]})`);}
+function tick(ts){if(last==null)last=ts;const dt=ts-last;last=ts;
+  if(playing&&S){pt+=dt;const dur=DURP/speed;
+    if(atEnd){if(pt>HOLDEND/speed){atEnd=false;pi=0;pt=0;mark();}}
+    else{const hold=(S.evAt[pi]!=null?HOLDE:HOLDN)/speed;if(pt>=dur+hold){if(pi+1<T.length){pi++;pt=0;mark();}else{atEnd=true;pt=0;mark();}}}
+    if(!atEnd)render();}
+  requestAnimationFrame(tick);}
+document.querySelectorAll("#pathTabs button").forEach(b=>b.onclick=()=>setup(b.dataset.spot));
+const pp=document.getElementById("pPlay");pp.textContent=playing?"Pause":"Play";pp.onclick=()=>{playing=!playing;pp.textContent=playing?"Pause":"Play";};
+document.getElementById("pRestart").onclick=()=>setup(S.spot);
+const ps=document.getElementById("pSpeed");ps.onclick=()=>{speed=speed===1?0.6:1;ps.textContent="Speed: "+(speed===1?"Normal":"Slow");};
+setup(pathHash||"LW");requestAnimationFrame(tick);
+})();
+
+/* ---------- 3. drill ---------- */
+(function(){
+const svg=document.getElementById("drillSvg");
+drawCourt(svg,{full:true,outer:[-100,-46,700,706]});
+const ORDER=["LW","HP","P","RW","B"];
+const nextLine=L=>ORDER[(ORDER.indexOf(L)+1)%5];
+const DEFIDX={P:0,HP:1,LW:2,B:3,RW:4};
+const ONCOURT={P:SP.P,LW:SP.LW,RW:SP.RW,HP:SP.HP,B:SP.BR};
+function linePos(L,i){
+  if(L==="LW")return [-52,150+i*38];
+  if(L==="RW")return [552,150+i*38];
+  if(L==="B")return [372+i*38,-24];
+  const x={HP:170,P:330}[L];return [x,512+i*38];
+}
+const lbl={LW:["Left wing",-96,128,"start"],RW:["Right wing",596,128,"end"],B:["Baseline",356,-24,"end"],HP:["High post",170,484,"middle"],P:["Point",330,484,"middle"]};
+for(const L in lbl){const [txt,x,y,a]=lbl[L];const t=el("text",{x,y,"text-anchor":a,"dominant-baseline":"central",fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":"800","font-size":"15","letter-spacing":"0.5"},svg);t.textContent=txt.toUpperCase();}
+const hint=el("g",{opacity:"0.55"},svg);
+[[[-52,300],[-40,420],[140,500]],[[200,610],[300,610]],[[360,500],[540,420],[552,300]],[[560,130],[560,40],[520,-10]]].forEach(p=>el("path",{d:smoothD(p),fill:"none",stroke:"#3A2A18","stroke-width":"3","stroke-dasharray":"2 7","stroke-linecap":"round","marker-end":"url(#drillSvgarrowInk)"},hint));
+const gT=el("g",{},svg),gP=el("g",{},svg);const ballEl=ballGlyph(svg);
+const P={};for(let id=1;id<=20;id++){const g=playerGlyph(gP,id,C.wait,15);P[id]={g:g.g,c:g.c,pos:[0,0],from:[0,0],to:[0,0]};}
+const LEVELS={
+ 1:{name:"Walk it · Shell vs air",time:"8–10 min · 5 on court, 15 in lines",items:["Walk it, then jog, then game speed.","Coach outlets to the point. Run both sides, then finish with the trapdoor layup: bounce to the short corner, dump to the cutter.","Everyone ends where they started. Go to the back of the line to your right. Next five step in.","Goal: 10 clean waves in a row with every pass shorter than the free-throw line."]},
+ 2:{name:"Shadow pressure",time:"8 min · 10 on court, 10 in lines",items:["Second in each line plays a pressure 2-3 at half speed: top two trap the ball (hands high, no reaching), middle defender cheats up to the free-throw line.","Offense practices meeting passes and bouncing it under the middle defender's hands.","Rotation: Offense → stay on as Defense → back of the line to your right."]},
+ 3:{name:"Live: Beat the trap",time:"10 min · play to 11",items:["Live pressure 2-3. Trapdoor layup = 3 points. Any other score = 2. Steal or deflection = 1 for the defense.","Any pass longer than the free-throw line is a turnover, even if it's caught.","Play breaks? “RESET!” Ball to the point, fill the 1-3-1, call Trapdoor again.","Same rotation: Offense → Defense → line to your right."]}};
+let D,level=1,dT=0,playing=!reduce||isDVideo,phase="idle",run=null,wave=0,stepOnce=false;const DDUR=1400,DHOLD=550;
+const cap=document.getElementById("drillCap"),meta=document.getElementById("drillMeta"),capO=document.getElementById("dcapO");
+function caption(s){cap.textContent=s;capO.textContent=s;meta.innerHTML=`<span>Wave ${wave}</span><span>${level===1?"5 active · 15 waiting":"10 active · 10 waiting"}</span>`;}
+function init(){D={lines:{},off:{},def:{}};let id=1;ORDER.forEach(L=>{D.lines[L]=[];for(let i=0;i<4;i++)D.lines[L].push(id++);});wave=0;phase="idle";gT.innerHTML="";apply(true);caption("Set up: 5 lines of 4, one line at each spot of the 1-3-1.");}
+function targets(){const tg={},role={};ORDER.forEach(L=>{D.lines[L].forEach((id,i)=>{tg[id]=linePos(L,i);role[id]="wait";});
+  if(D.off[L]){tg[D.off[L]]=ONCOURT[L];role[D.off[L]]=(L==="HP"||L==="B")?"in":"per";}
+  if(D.def[L]){tg[D.def[L]]=DEF.TOP[DEFIDX[L]];role[D.def[L]]="def";}});return {tg,role};}
+function apply(instant){const {tg,role}=targets();for(const id in P){const Q=P[id];Q.from=Q.pos.slice();Q.to=tg[id];Q.c.setAttribute("fill",role[id]==="per"?C.navy:role[id]==="in"?C.teal:role[id]==="def"?C.red:C.wait);if(instant){Q.pos=Q.to.slice();Q.g.setAttribute("transform",`translate(${Q.pos[0]},${Q.pos[1]})`);}}dT=0;}
+function startRun(){
+  const who={P:D.off.P,LW:D.off.LW,RW:D.off.RW,HP:D.off.HP,B:D.off.B};
+  const r=buildBeats(who,3,{stopAt:ph=>ph===2?3:0});
+  const last=r.beats[r.beats.length-1];
+  const ws=who.LW,b=who.B,wo=who.RW;
+  const fin={step:5,side:"L",phase:2,title:"Finish",text:`Trapdoor layup: ${ws} bounces to ${b} in the short corner, ${b} dumps it to ${wo} at the rim.`,start:Object.assign({},last.end),moves:[],passes:[[ws,b],[b,wo]],shot:true,ball:ws,def0:DEF.TL,def1:DEF.TL,reads:[],ev:{}};
+  fin.end=endPos(fin);
+  // walk back to starting spots so the wave ends where it began
+  const back={step:6,side:"L",phase:2,title:"Back to spots",text:"Everyone jogs back to their starting spot.",start:Object.assign({},fin.end),moves:[],passes:[],ball:wo,def0:DEF.TL,def1:DEF.TOP,reads:[],ev:{}};
+  for(const L in who){const id=who[L],a=fin.end[id],z=ONCOURT[L];if(Math.hypot(a[0]-z[0],a[1]-z[1])>2)back.moves.push({id,path:[a,z]});}
+  back.end=endPos(back);
+  run={beats:r.beats.concat([fin,back]),i:0,ins:new Set([who.HP,who.B]),xid:[]};
+  ORDER.forEach(K=>{if(D.def[K])run.xid[DEFIDX[K]]=D.def[K];});
+  phase="run";runBeat(0);
+}
+function runBeat(i){run.i=i;dT=0;const b=run.beats[i];drawTrails(b,gT,null,"drillSvg",id=>run.ins.has(id));const tag=b.step>=5?"":`${b.side==="L"?"Left":"Right"} side · ${b.step}. `;caption(`${tag}${b.title}: ${b.text}`);}
+function advance(){
+  if(phase==="idle"){ORDER.forEach(L=>{D.off[L]=D.lines[L].shift();if(level>1)D.def[L]=D.lines[L].shift();});wave=1;phase="in";apply(false);caption(level===1?"Wave in: the front of every line steps to its spot.":"Wave in: front of each line on offense, second in line sets the pressure 2-3.");}
+  else if(phase==="in"||phase==="rotated"){startRun();}
+  else if(phase==="run"){gT.innerHTML="";
+    if(level===1){ORDER.forEach(L=>D.lines[nextLine(L)].push(D.off[L]));D.off={};ORDER.forEach(L=>D.off[L]=D.lines[L].shift());caption("Rotate: back of the line to your right. The next five step in.");}
+    else{ORDER.forEach(K=>D.lines[nextLine(K)].push(D.def[K]));D.def={};ORDER.forEach(L=>{D.def[L]=D.off[L];D.off[L]=D.lines[L].shift();});caption("Rotate: defense to the back of the line to their right, offense stays on as the pressure 2-3, next five step in.");}
+    wave++;phase="rotated";apply(false);}
+}
+function render(dt){
+  if(phase==="run"){dT+=dt;const b=run.beats[run.i],p=clamp(dT/DDUR,0,1),f=frame(b,p);
+    for(const id in f.cur){P[id].pos=f.cur[id].slice();P[id].g.setAttribute("transform",`translate(${f.cur[id][0]},${f.cur[id][1]})`);}
+    ballEl.setAttribute("transform",`translate(${f.bp[0]},${f.bp[1]})`);
+    run.xid.forEach((id,x)=>{if(!id)return;const d=f.def[x];P[id].pos=d.slice();P[id].g.setAttribute("transform",`translate(${d[0]},${d[1]})`);});
+    if(stepOnce&&dT>=DDUR)stepOnce=false;
+    if(playing&&dT>=DDUR+DHOLD){if(run.i+1<run.beats.length)runBeat(run.i+1);else advance();}
+    return;}
+  dT+=dt;const u=ease(clamp(dT/1300,0,1));
+  for(const id in P){const Q=P[id];Q.pos=[Q.from[0]+(Q.to[0]-Q.from[0])*u,Q.from[1]+(Q.to[1]-Q.from[1])*u];Q.g.setAttribute("transform",`translate(${Q.pos[0]},${Q.pos[1]})`);}
+  const h=D.off.P?P[D.off.P].pos:[250,650];ballEl.setAttribute("transform",`translate(${h[0]+13},${h[1]-13})`);
+  if(playing&&dT>1300+(phase==="idle"?900:1200))advance();
+}
+let last=null;function tick(ts){if(last==null)last=ts;const dt=ts-last;last=ts;if(playing||stepOnce||(phase!=="run"&&dT<1300))render(dt);requestAnimationFrame(tick);}
+const info=document.getElementById("levelInfo");
+function showLevel(n){level=n;[1,2,3].forEach(i=>document.getElementById("lv"+i).setAttribute("aria-pressed",i===n));const L=LEVELS[n];info.innerHTML=`<h3>${L.name}</h3><div class="time">${L.time}</div><ul>${L.items.map(x=>`<li>${x}</li>`).join("")}</ul>`;init();}
+[1,2,3].forEach(i=>document.getElementById("lv"+i).onclick=()=>showLevel(i));
+const pb=document.getElementById("dPlay");pb.textContent=playing?"Pause":"Play";pb.onclick=()=>{playing=!playing;pb.textContent=playing?"Pause":"Play";};
+document.getElementById("dNext").onclick=()=>{playing=false;pb.textContent="Play";if(phase==="run"&&run.i+1<run.beats.length){runBeat(run.i+1);stepOnce=true;}else advance();};
+document.getElementById("dReset").onclick=()=>showLevel(level);
+showLevel(H==="#drillvideo2"?2:1);requestAnimationFrame(tick);
+})();
+})();
+</script>
+
+</body></html>

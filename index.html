@@ -1,0 +1,384 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Log College Basketball Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Single committed look: black / red / white, like a team locker room. */
+:root{
+  color-scheme:dark;
+  --ink:#F4F1EC; --muted:#A3A7AF; --dim:#6E737C;
+  --bg:#0A0A0C; --bg2:#121216; --card:#17171C; --line:#2A2A31;
+  --red:#D1142F; --red2:#9E0E22; --white:#FFFFFF;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:0 72px}
+.wrap{max-width:1160px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance;letter-spacing:.01em;text-transform:uppercase}
+p{margin:0}
+.lbl{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
+nav.top .in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}
+nav.top .in::-webkit-scrollbar{display:none}
+nav.top .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap;text-decoration:none;margin-right:6px}
+nav.top .brand svg{width:28px;height:28px}
+nav.top a.t{font-family:var(--label);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 2px;border-bottom:2px solid transparent}
+nav.top a.t:hover{color:var(--ink);border-color:var(--red)}
+
+/* cover */
+.cover{position:relative;margin-inline:-16px;padding:56px 16px 48px;overflow:hidden;border-bottom:6px solid var(--red);
+  background:
+    radial-gradient(900px 420px at 78% 38%, rgba(209,20,47,.28), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg,#0E0E11,#07070A)}
+.cover .in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+@media (max-width:860px){.cover .in{grid-template-columns:1fr}.crest-wrap{order:-1;max-width:340px;margin:0 auto}}
+.cover .kicker{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.cover .kicker span{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:13px;color:var(--muted)}
+.cover .kicker span.r{color:var(--red)}
+.cover h1{font-weight:900;line-height:.82;font-size:clamp(56px,9.5vw,124px);margin-top:14px}
+.cover h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.cover h1 .red{color:var(--red)}
+.cover .season{display:inline-flex;gap:12px;align-items:center;margin-top:18px;font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase}
+.cover .season b{white-space:nowrap;background:var(--red);color:var(--white);padding:2px 12px}
+.cover .creed{margin-top:22px;font-family:var(--label);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);max-width:36ch}
+.cover .creed em{font-style:normal;color:var(--red)}
+.coaches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:640px}
+@media (max-width:520px){.coaches{grid-template-columns:1fr}}
+.coach{border:1px solid var(--line);background:rgba(23,23,28,.85);padding:14px 16px;display:grid;gap:4px}
+.coach .role{font-family:var(--label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--red)}
+.coach .name{font-family:var(--display);font-weight:800;font-size:26px;text-transform:uppercase;line-height:1}
+.coach .mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.coach .mail code{font-family:var(--body);color:var(--ink);user-select:all}
+.copy{font:inherit;font-size:12px;font-family:var(--label);font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);padding:2px 8px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+.crest-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+
+/* sections */
+section{padding-block:56px 8px}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sh>*{grid-column:2}
+.sh .num{grid-column:1;grid-row:1 / span 3;align-self:end;font-family:var(--display);font-weight:900;font-size:clamp(56px,9vw,96px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--red)}
+.sh h2{font-weight:900;font-size:clamp(34px,5.4vw,56px);line-height:.95}
+.sh p{color:var(--muted);max-width:70ch}
+
+/* how to use */
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps4{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);padding:16px;display:grid;gap:6px;align-content:start}
+.step .n{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;color:var(--red)}
+.step h3{font-size:22px;font-weight:800}
+.step p{color:var(--muted);font-size:15px}
+
+/* recognition */
+.recog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.recog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.recog{grid-template-columns:1fr}}
+.rc{background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:14px}
+.rc svg{width:100%;height:auto;display:block;background:#1d1c20}
+.rc .see{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted)}
+.rc .def{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1.05}
+.rc .call{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--muted)}
+.rc .call b{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.02em;color:var(--red)}
+.rc .call b.soon{color:var(--dim);font-size:18px}
+
+/* chapters */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.play{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);overflow:hidden;text-decoration:none;transition:border-color .15s, transform .15s}
+@media (max-width:560px){.play{grid-template-columns:1fr}}
+div.play.live:hover{border-color:var(--red)}
+.play .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.play .links a{text-decoration:none}
+.play a.where{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:#fff;background:var(--red);padding:6px 12px}
+.play a.where:hover{background:var(--red2)}
+.play a.open:hover{color:var(--red)}
+.play .dia{background:#1d1c20;display:grid;place-items:center;padding:10px;border-right:1px solid var(--line)}
+.play .dia svg{width:100%;height:auto;display:block}
+.play .txt{padding:16px 18px;display:grid;gap:8px;align-content:start}
+.play .vs{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--red)}
+.play h3{font-weight:900;font-size:44px;line-height:.9}
+.play p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:var(--label);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:1px 8px;color:var(--ink)}
+.play .go{margin-top:0;padding:6px 0;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.play .go::after{content:"";width:28px;height:2px;background:var(--red)}
+.play .tag{position:absolute;top:10px;left:10px;font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;padding:2px 8px}
+.play.soon{opacity:.62}
+.play.soon .tag{background:var(--line);color:var(--muted)}
+.play.soon h3{color:var(--dim);font-size:30px}
+.subh{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:var(--muted);margin:26px 0 12px;display:flex;gap:12px;align-items:center}
+.subh::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* standards */
+.creedlist{display:grid;gap:0;border-top:1px solid var(--line)}
+.creedlist>div{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.creedlist b{font-family:var(--display);font-weight:900;font-size:34px;color:var(--red);line-height:1}
+.creedlist h3{font-size:28px;font-weight:800;line-height:1}
+.creedlist p{color:var(--muted);margin-top:4px}
+
+/* goals placeholder + footer */
+.goal{border:1px dashed var(--line);padding:22px;display:grid;gap:8px;color:var(--muted)}
+.goal h3{color:var(--ink);font-size:26px}
+footer{margin-top:64px;border-top:6px solid var(--red);padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--dim);font-size:14px}
+footer b{color:var(--ink);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:20px}
+</style>
+
+<nav class="top" aria-label="Playbook sections">
+  <div class="in">
+    <a class="brand" href="#cover"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crestMark"/></svg>Log College</a>
+    <a class="t" href="#use">How to use</a>
+    <a class="t" href="#read">Read the D</a>
+    <a class="t" href="#ch-man">Vs man</a>
+    <a class="t" href="#ch-zone">Vs zone</a>
+    <a class="t" href="#ch-special">Special</a>
+    <a class="t" href="#ch-defense">Defense</a>
+    <a class="t" href="#ch-warmups">Warmups</a>
+    <a class="t" href="#way">Our way</a>
+    <a class="t" href="#staff">Staff</a>
+  </div>
+</nav>
+
+<!-- reusable crest mark (tricorn over a basketball) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crestMark" viewBox="0 0 500 500"><defs><path id="lcstop" d="M 78 250 A 172 172 0 0 1 422 250"/><path id="lcsbot" d="M 64 250 A 186 186 0 0 0 436 250"/><clipPath id="lcsclip"><circle cx="250" cy="250" r="142"/></clipPath></defs><circle cx="250" cy="250" r="238" fill="#0A0A0C"/><circle cx="250" cy="250" r="228" fill="none" stroke="#D1142F" stroke-width="10"/><circle cx="250" cy="250" r="150" fill="none" stroke="#F4F1EC" stroke-width="5"/><circle cx="250" cy="250" r="142" fill="#D1142F"/><g clip-path="url(#lcsclip)" stroke="#0A0A0C" stroke-width="9" fill="none" opacity=".9"><path d="M108 250 H392"/><path d="M250 108 V392"/><path d="M150 150 C200 200 200 300 150 350"/><path d="M350 150 C300 200 300 300 350 350"/></g><path transform="translate(153.4 212) scale(0.84) translate(9 9)" d="M8 0 H40 L48 8 V124 H92 L100 132 V152 L92 160 H8 L0 152 V8 Z" fill="#D1142F" stroke="#0A0A0C" stroke-width="10" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(119 9)" d="M30 0 H90 L120 30 V58 H76 V52 L68 44 H52 L44 52 V108 L52 116 H68 L76 108 V102 H120 V130 L90 160 H30 L0 130 V30 Z" fill="#D1142F" stroke="#0A0A0C" stroke-width="10" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(0 0)" d="M8 0 H40 L48 8 V124 H92 L100 132 V152 L92 160 H8 L0 152 V8 Z" fill="#0A0A0C" stroke="#0A0A0C" stroke-width="20" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(110 0)" d="M30 0 H90 L120 30 V58 H76 V52 L68 44 H52 L44 52 V108 L52 116 H68 L76 108 V102 H120 V130 L90 160 H30 L0 130 V30 Z" fill="#0A0A0C" stroke="#0A0A0C" stroke-width="20" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(0 0)" d="M8 0 H40 L48 8 V124 H92 L100 132 V152 L92 160 H8 L0 152 V8 Z" fill="#F4F1EC" stroke="#D1142F" stroke-width="5" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(110 0)" d="M30 0 H90 L120 30 V58 H76 V52 L68 44 H52 L44 52 V108 L52 116 H68 L76 108 V102 H120 V130 L90 160 H30 L0 130 V30 Z" fill="#F4F1EC" stroke="#D1142F" stroke-width="5" stroke-linejoin="round"/><g transform="translate(250 180) rotate(-6) scale(0.92)"><path d="M-126 -40 C-104 -12 -52 20 0 38 C52 20 104 -12 126 -40 C100 -26 74 -26 54 -38 C46 -84 -46 -84 -54 -38 C-74 -26 -100 -26 -126 -40 Z" fill="#0A0A0C" stroke="#F4F1EC" stroke-width="7" stroke-linejoin="round"/><path d="M-108 -26 C-80 -4 -40 16 0 26 C40 16 80 -4 108 -26" fill="none" stroke="#F4F1EC" stroke-width="3" opacity=".7"/><path d="M-50 -44 C-40 -54 40 -54 50 -44" fill="none" stroke="#D1142F" stroke-width="6"/><circle cx="-78" cy="-18" r="12" fill="#D1142F" stroke="#F4F1EC" stroke-width="4"/><circle cx="-78" cy="-18" r="4" fill="#F4F1EC"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header class="cover" id="cover">
+  <div class="in">
+    <div>
+      <div class="kicker"><span class="r">Log College Middle School</span><span>Warminster, PA</span><span>Centennial School District</span></div>
+      <h1>Log<br>College<br><span class="red">Playbook</span></h1>
+      <div class="season"><b>2026–27</b> Official team playbook</div>
+      <p class="creed">Hard cuts. On-time passes. <em>Every rep like it's the fourth quarter.</em></p>
+      <div class="coaches" id="staff">
+        <div class="coach">
+          <span class="role">Head Coach</span>
+          <span class="name">Conor Corey</span>
+          <span class="mail"><code id="m1">coreco@centennialsd.org</code><button class="copy" type="button" data-copy="m1">Copy</button></span>
+        </div>
+        <div class="coach">
+          <span class="role">Assistant Coach</span>
+          <span class="name">Rich Clemens</span>
+          <span class="mail"><code id="m2">clemri@centennialsd.org</code><button class="copy" type="button" data-copy="m2">Copy</button></span>
+        </div>
+      </div>
+    </div>
+    <div class="crest-wrap" id="crest"><svg viewBox="0 0 500 500" role="img" aria-label="Log College Basketball crest: varsity LC monogram in a colonial tricorn hat over a basketball"><defs><path id="lcbtop" d="M 78 250 A 172 172 0 0 1 422 250"/><path id="lcbbot" d="M 64 250 A 186 186 0 0 0 436 250"/><clipPath id="lcbclip"><circle cx="250" cy="250" r="142"/></clipPath></defs><circle cx="250" cy="250" r="238" fill="#0A0A0C"/><circle cx="250" cy="250" r="228" fill="none" stroke="#D1142F" stroke-width="10"/><circle cx="250" cy="250" r="150" fill="none" stroke="#F4F1EC" stroke-width="5"/><circle cx="250" cy="250" r="142" fill="#D1142F"/><g clip-path="url(#lcbclip)" stroke="#0A0A0C" stroke-width="9" fill="none" opacity=".9"><path d="M108 250 H392"/><path d="M250 108 V392"/><path d="M150 150 C200 200 200 300 150 350"/><path d="M350 150 C300 200 300 300 350 350"/></g><path transform="translate(153.4 212) scale(0.84) translate(9 9)" d="M8 0 H40 L48 8 V124 H92 L100 132 V152 L92 160 H8 L0 152 V8 Z" fill="#D1142F" stroke="#0A0A0C" stroke-width="10" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(119 9)" d="M30 0 H90 L120 30 V58 H76 V52 L68 44 H52 L44 52 V108 L52 116 H68 L76 108 V102 H120 V130 L90 160 H30 L0 130 V30 Z" fill="#D1142F" stroke="#0A0A0C" stroke-width="10" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(0 0)" d="M8 0 H40 L48 8 V124 H92 L100 132 V152 L92 160 H8 L0 152 V8 Z" fill="#0A0A0C" stroke="#0A0A0C" stroke-width="20" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(110 0)" d="M30 0 H90 L120 30 V58 H76 V52 L68 44 H52 L44 52 V108 L52 116 H68 L76 108 V102 H120 V130 L90 160 H30 L0 130 V30 Z" fill="#0A0A0C" stroke="#0A0A0C" stroke-width="20" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(0 0)" d="M8 0 H40 L48 8 V124 H92 L100 132 V152 L92 160 H8 L0 152 V8 Z" fill="#F4F1EC" stroke="#D1142F" stroke-width="5" stroke-linejoin="round"/><path transform="translate(153.4 212) scale(0.84) translate(110 0)" d="M30 0 H90 L120 30 V58 H76 V52 L68 44 H52 L44 52 V108 L52 116 H68 L76 108 V102 H120 V130 L90 160 H30 L0 130 V30 Z" fill="#F4F1EC" stroke="#D1142F" stroke-width="5" stroke-linejoin="round"/><g transform="translate(250 180) rotate(-6) scale(0.92)"><path d="M-126 -40 C-104 -12 -52 20 0 38 C52 20 104 -12 126 -40 C100 -26 74 -26 54 -38 C46 -84 -46 -84 -54 -38 C-74 -26 -100 -26 -126 -40 Z" fill="#0A0A0C" stroke="#F4F1EC" stroke-width="7" stroke-linejoin="round"/><path d="M-108 -26 C-80 -4 -40 16 0 26 C40 16 80 -4 108 -26" fill="none" stroke="#F4F1EC" stroke-width="3" opacity=".7"/><path d="M-50 -44 C-40 -54 40 -54 50 -44" fill="none" stroke="#D1142F" stroke-width="6"/><circle cx="-78" cy="-18" r="12" fill="#D1142F" stroke="#F4F1EC" stroke-width="4"/><circle cx="-78" cy="-18" r="4" fill="#F4F1EC"/></g><text font-family="Big Shoulders Display, Impact, Arial Narrow, sans-serif" font-weight="900" font-size="46" letter-spacing="6" fill="#F4F1EC"><textPath href="#lcbtop" startOffset="50%" text-anchor="middle">LOG COLLEGE</textPath></text><text font-family="Big Shoulders Display, Impact, Arial Narrow, sans-serif" font-weight="900" font-size="34" letter-spacing="10" fill="#D1142F"><textPath href="#lcbbot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">BASKETBALL</textPath></text><path d="M46.0,237.0 L49.4,245.3 L58.4,246.0 L51.6,251.8 L53.6,260.5 L46.0,255.8 L38.4,260.5 L40.4,251.8 L33.6,246.0 L42.6,245.3 Z" fill="#F4F1EC"/><path d="M454.0,237.0 L457.4,245.3 L466.4,246.0 L459.6,251.8 L461.6,260.5 L454.0,255.8 L446.4,260.5 L448.4,251.8 L441.6,246.0 L450.6,245.3 Z" fill="#F4F1EC"/><path d="M60.0,200.0 L62.1,205.1 L67.6,205.5 L63.4,209.1 L64.7,214.5 L60.0,211.6 L55.3,214.5 L56.6,209.1 L52.4,205.5 L57.9,205.1 Z" fill="#D1142F"/><path d="M60.0,284.0 L62.1,289.1 L67.6,289.5 L63.4,293.1 L64.7,298.5 L60.0,295.6 L55.3,298.5 L56.6,293.1 L52.4,289.5 L57.9,289.1 Z" fill="#D1142F"/><path d="M440.0,200.0 L442.1,205.1 L447.6,205.5 L443.4,209.1 L444.7,214.5 L440.0,211.6 L435.3,214.5 L436.6,209.1 L432.4,205.5 L437.9,205.1 Z" fill="#D1142F"/><path d="M440.0,284.0 L442.1,289.1 L447.6,289.5 L443.4,293.1 L444.7,298.5 L440.0,295.6 L435.3,298.5 L436.6,293.1 L432.4,289.5 L437.9,289.1 Z" fill="#D1142F"/></svg></div>
+  </div>
+</header>
+
+<section id="use">
+  <div class="sh"><span class="num">00</span><div class="lbl">Start here</div><h2>How to use this playbook</h2></div>
+  <div class="steps4">
+    <div class="step"><span class="n">1</span><h3>Read the defense</h3><p>Look at how they line up. The chart below tells you which play to call.</p></div>
+    <div class="step"><span class="n">2</span><h3>Open the play</h3><p>Tap a play card. Press play and watch the whole team run it with no defense.</p></div>
+    <div class="step"><span class="n">3</span><h3>Find your path</h3><p>In "Where do I go?" tap your starting spot. You're the red player. Learn every stop.</p></div>
+    <div class="step"><span class="n">4</span><h3>Know the drill</h3><p>Every play has a drill with three levels. Know Level 1 before practice.</p></div>
+  </div>
+</section>
+
+<section id="read">
+  <div class="sh"><span class="num">01</span><div class="lbl">Recognition</div><h2>Read the D, make the call</h2><p>Count the defenders above the free-throw line and watch if they follow a man or guard an area.</p></div>
+  <div class="recog" id="recog"></div>
+</section>
+
+<div id="chapters"></div>
+
+<section id="way">
+  <div class="sh"><span class="num" id="wayNum">07</span><div class="lbl">Culture</div><h2>The Log College way</h2><p>Plays win possessions. Habits win seasons.</p></div>
+  <div class="creedlist">
+    <div><b>01</b><div><h3>Cut like you want it</h3><p>Every cut is at full speed with a hand up. A lazy cut is a turnover waiting to happen.</p></div></div>
+    <div><b>02</b><div><h3>The ball never sticks</h3><p>Catch, look, move it. Two seconds is a long time.</p></div></div>
+    <div><b>03</b><div><h3>Talk on every play</h3><p>"Ball!" "Cut!" "Shot!" A quiet team is a confused team.</p></div></div>
+    <div><b>04</b><div><h3>Reset, don't panic</h3><p>When a play breaks, yell "RESET!", find your spot and run it again.</p></div></div>
+    <div><b>05</b><div><h3>Learn every spot</h3><p>Our sets rotate. You'll play every position, so know every job.</p></div></div>
+  </div>
+</section>
+
+<section id="goals">
+  <div class="sh"><span class="num" id="goalNum">08</span><div class="lbl">Targets</div><h2>Season goals</h2></div>
+  <div class="goal"><h3>Coming with the season blueprint</h3><p>Team goals for the first 12 practices and for the season will be posted here before the first practice in late January.</p></div>
+</section>
+
+<footer>
+  <div><b>Log College Basketball</b><br>Log College Middle School · Centennial School District</div>
+  <div>Head Coach Conor Corey · coreco@centennialsd.org<br>Assistant Coach Rich Clemens · clemri@centennialsd.org</div>
+</footer>
+</div>
+
+<script>
+/* =====================================================================
+   PLAYBOOK DATA. To add a play or drill, add one object to a chapter's
+   "items". status: "live" (has a page) or "soon" (placeholder).
+   diagram: spots [x,y] on a 500x300 half court (basket at top),
+   arrows: {from:[x,y], to:[x,y], via?:[x,y], kind:"cut"|"pass"|"screen"}.
+   ===================================================================== */
+const PLAYBOOK={
+  recognition:[
+    {see:"Every defender follows a man",def:"Man-to-man",call:"Horns / Split / Minuteman",href:"#ch-man",d:"man"},
+    {see:"Three defenders above the FT line",def:"3-2 zone",call:"Carousel",href:"#carousel",d:"32"},
+    {see:"Two jump the ball, middle creeps up",def:"Pressure 2-3",call:"Trapdoor",href:"#trapdoor",d:"23p"},
+    {see:"Two up top, three sitting back",def:"Standard 2-3",call:"Liberty",href:"#zone23",d:"23"}
+  ],
+  chapters:[
+    {id:"ch-man",label:"Offense",title:"Offense vs man-to-man",blurb:"Motion sets for when every defender has a man.",items:[
+      {id:"split",call:"Split",vs:"vs Man-to-man · 4-out, 1-in",status:"live",url:"split/",
+       summary:"Post entry, the passer screens for his wing, the wing pops for a shot, the screener slips to the rim. Everyone rotates through the post.",
+       chips:["Entry","Split","Slip","Kick & Flash","Swing"],
+       diagram:{spots:[[182,262],[318,262],[66,158],[434,158],[184,178]],labels:["","","","","P"],arrows:[{from:[182,262],to:[184,190],kind:"pass"},{from:[182,262],to:[110,204],kind:"screen"},{from:[66,158],via:[80,230],to:[172,258],kind:"cut"},{from:[110,204],via:[150,140],to:[214,86],kind:"cut"}]}}
+      ,{id:"minuteman",call:"Minuteman",vs:"vs Man-to-man · Off-ball screens",status:"live",url:"minuteman/",
+       summary:"Swing it, flex cut off a baseline screen, then screen the screener. All five players screen, cut or catch every side, and it resets itself.",
+       chips:["Reverse","Flex cut","Screen the screener"],
+       diagram:{spots:[[178,252],[322,252],[168,84],[322,98],[34,38]],arrows:[{from:[178,252],to:[310,252],kind:"pass"},{from:[34,38],via:[200,50],to:[310,94],kind:"cut"},{from:[168,84],to:[168,70],kind:"screen"},{from:[178,252],via:[196,176],to:[186,140],kind:"screen"}]}}
+      ,{id:"horns",call:"Horns",vs:"vs Man-to-man · Elbows + corners",status:"live",url:"horns/",
+       summary:"Enter to an elbow, then three classic Horns screens: a rip screen for the point guard, a pin-down for the corner, and a screen-and-pop to the top. Best when they deny the wings.",
+       chips:["Entry","Rip","Pin-down & pop","Reverse"],
+       diagram:{spots:[[250,252],[172,186],[328,186],[34,38],[466,38]],arrows:[{from:[250,252],to:[184,196],kind:"pass"},{from:[328,186],to:[276,212],kind:"screen"},{from:[250,252],via:[290,170],to:[262,98],kind:"cut"},{from:[466,38],via:[390,90],to:[336,176],kind:"cut"}]}}
+    ]},
+    {id:"ch-zone",label:"Offense",title:"Offense vs zone",blurb:"Count the defenders up top, then attack the holes.",items:[
+      {id:"carousel",call:"Carousel",vs:"vs 3-2 zone · 2-1-2",status:"live",url:"carousel/",
+       summary:"Guards sit in the gaps and swing it. The other three rotate: flash, dive, run the baseline, catch in the corner.",
+       chips:["Corner","Dive + Flash","Swing back","Reverse + Run"],
+       diagram:{spots:[[172,262],[328,262],[250,182],[30,32],[470,32]],arrows:[{from:[172,262],to:[40,44],kind:"pass"},{from:[250,182],via:[214,136],to:[184,92],kind:"cut"},{from:[470,32],via:[438,108],to:[262,180],kind:"cut"}]}},
+      {id:"trapdoor",call:"Trapdoor",vs:"vs pressure 2-3 · 1-3-1",status:"live",url:"trapdoor/",
+       summary:"Beat the trap with short passes, pull the middle defender up to the elbow, and cut in behind him for the layup.",
+       chips:["Meet","Pull + Slide","Trapdoor","Reset"],
+       diagram:{spots:[[250,268],[70,174],[430,174],[250,168],[412,58]],arrows:[{from:[70,174],to:[112,220],kind:"cut"},{from:[250,168],to:[190,176],kind:"cut"},{from:[430,174],via:[360,118],to:[240,78],kind:"cut"},{from:[412,58],via:[250,30],to:[92,58],kind:"cut"}]}},
+      {id:"zone23",call:"Liberty",vs:"vs standard 2-3 · 1-3-1",status:"live",url:"liberty/",
+       summary:"Hit the wing, flood one side with the baseline runner and the high post, then skip it across to the weak wing before the zone can slide. Resets itself and goes the other way.",
+       chips:["Wing entry","Corner + Elbow","Skip","Reset"],
+       diagram:{spots:[[250,268],[100,208],[400,208],[250,170],[466,38]],labels:["1","2","3","4","5"],arrows:[{from:[250,268],to:[118,216],kind:"pass"},{from:[466,38],via:[250,6],to:[52,38],kind:"cut"},{from:[250,170],to:[196,172],kind:"cut"},{from:[100,208],via:[250,150],to:[382,204],kind:"pass"}]}},
+      {id:"zone212",call:"TBD",vs:"vs 2-1-2",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[[250,262],[80,180],[420,180],[250,160],[250,60]],arrows:[]}},
+      {id:"zone131",call:"TBD",vs:"vs 1-3-1",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[[180,262],[320,262],[40,40],[460,40],[250,110]],arrows:[]}}
+    ]},
+    {id:"ch-special",label:"Situations",title:"Special situations",blurb:"Press break, inbounds plays and end-of-quarter sets.",items:[
+      {id:"press",call:"Revere",vs:"Press break · vs any trapping press",status:"live",url:"revere/",
+       summary:"The 1 hits the 4 in the middle, the 4 hits the 2 running the far sideline, and one quick pass becomes a 2-on-1 at their basket. The 3 runs wide on the other side.",
+       chips:["Inbound","Hit the 4","Hit the 2","2-on-1","Finish"],
+       diagram:{spots:[[110,250],[400,120],[130,90],[250,170],[250,296]],labels:["1","2","3","4","5"],arrows:[{from:[250,296],to:[128,256],kind:"pass"},{from:[110,250],to:[232,182],kind:"pass"},{from:[250,170],to:[382,128],kind:"pass"},{from:[130,90],via:[170,40],to:[230,30],kind:"cut"}]}},
+      {id:"blob",call:"TBD",vs:"Baseline out of bounds",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[[250,-6],[190,80],[310,80],[190,150],[310,150]],arrows:[]}},
+      {id:"slob",call:"TBD",vs:"Sideline out of bounds",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[[510,200],[430,200],[250,262],[250,150],[80,120]],arrows:[]}}
+    ]},
+    {id:"ch-defense",label:"Defense",title:"Defense",blurb:"Presses first, then how we guard in the half court.",items:[
+      {id:"blitz",call:"Blitz",vs:"Full-court press · 1-2-1-1 trap",status:"live",url:"blitz/",
+       summary:"Let them inbound to a corner, trap the catch, trap again at half court, and jump every pass that tries to get out. Beat? Sprint back.",
+       chips:["Inbound","Trap","Trap again","Get back"],
+       diagram:{spots:[[70,40]],labels:["B"],xs:[[250,50],[150,120],[350,120],[250,200],[250,275]],arrows:[{from:[250,50],to:[100,52],kind:"cut"},{from:[150,120],to:[96,80],kind:"cut"}]}},
+      {id:"pickpocket",call:"Pickpocket",vs:"Full-court press · soft 2-1-2",status:"live",url:"pickpocket/",
+       summary:"No trap and nobody on the inbounder. Keep the ball in front, sit in every passing lane, and steal it when he picks up his dribble. Then go score.",
+       chips:["Let it in","Push it up the line","Pick it","Go score"],
+       diagram:{spots:[],xs:[[180,70],[320,70],[250,150],[160,240],[340,240]],arrows:[{from:[320,70],to:[270,110],kind:"cut"}]}},
+      {id:"ambush",call:"Ambush",vs:"Full-court press · looks like a 2-2-1",status:"live",url:"ambush/",
+       summary:"Looks like a 2-2-1, plays like a trap. Let pass 1 in, pinch and trap the middle man on pass 2, and jump the far-sideline pass 3 so the ball never gets back to their better ball handlers.",
+       chips:["Let it in","Jump pass 2","Jump pass 3","Go score"],
+       diagram:{spots:[],xs:[[150,90],[350,90],[180,190],[320,190],[250,268]],arrows:[]}},
+      {id:"mand",call:"TBD",vs:"Base man-to-man",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[],xs:[[240,240],[100,160],[400,160],[160,80],[340,80]],arrows:[]}},
+      {id:"zoned",call:"TBD",vs:"Zone defense",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[],xs:[[200,200],[300,200],[110,90],[250,70],[390,90]],arrows:[]}}
+    ]},
+    {id:"ch-warmups",label:"Warmups & drills",title:"Warmups & drills",blurb:"How we get loose, and how we look doing it.",items:[
+      {id:"buzzsaw",noPath:true,call:"Buzzsaw",vs:"Pregame warmup · 12 players, 2 balls",status:"live",url:"buzzsaw/",
+       summary:"Scissor cuts through the lane, cut passes, a kick-out three and a short pull-up at the same time. Everyone rotates through five jobs.",
+       chips:["Scissor cut","Cut passes","Kick out + pull-up","Close out","Rotate"],
+       diagram:{spots:[[172,262],[328,262],[62,172],[438,172],[30,34],[470,34]],arrows:[{from:[172,262],via:[252,112],to:[312,94],kind:"cut"},{from:[328,262],via:[252,190],to:[214,176],kind:"cut"},{from:[312,94],to:[462,40],kind:"pass"}]}}
+    ]}
+  ]
+};
+
+/* ---------- rendering ---------- */
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+let uid=0;
+function court(defs){
+  const svg=el("svg",{viewBox:"-24 -24 548 330",role:"img"});
+  const g=el("g",{fill:"none",stroke:"#3A3942","stroke-width":"3"},svg);
+  el("rect",{x:"0",y:"0",width:"500",height:"300",fill:"#1d1c20",stroke:"none"},g);
+  el("rect",{x:"170",y:"0",width:"160",height:"190",fill:"#232228"},g);
+  el("path",{d:"M190 190 A60 60 0 0 0 310 190"},g);
+  el("path",{d:"M59.6 0 A197.5 197.5 0 1 0 440.4 0"},g);
+  el("line",{x1:"220",y1:"40",x2:"280",y2:"40","stroke-width":"4"},g);
+  el("circle",{cx:"250",cy:"52",r:"9",stroke:"#D1142F"},g);
+  el("path",{d:"M0 300 V0 H500 V300"},g);
+  return svg;
+}
+function diagram(d){
+  const svg=court();const id="ah"+(++uid);
+  const defs=el("defs",{},svg);
+  const m=el("marker",{id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:"#D1142F"},m);
+  const mp=el("marker",{id:id+"p",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:"#F4F1EC"},mp);
+  (d.arrows||[]).forEach(a=>{
+    const dd=a.via?`M${a.from[0]} ${a.from[1]} Q${a.via[0]} ${a.via[1]} ${a.to[0]} ${a.to[1]}`:`M${a.from[0]} ${a.from[1]} L${a.to[0]} ${a.to[1]}`;
+    if(a.kind==="screen"){el("path",{d:dd,stroke:"#D1142F","stroke-width":"4",fill:"none"},svg);const dx=a.to[0]-a.from[0],dy=a.to[1]-a.from[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*12,ny=dx/L*12;el("line",{x1:a.to[0]-nx,y1:a.to[1]-ny,x2:a.to[0]+nx,y2:a.to[1]+ny,stroke:"#D1142F","stroke-width":"5"},svg);}
+    else el("path",{d:dd,stroke:a.kind==="pass"?"#F4F1EC":"#D1142F","stroke-width":a.kind==="pass"?"3":"4","stroke-dasharray":a.kind==="pass"?"9 7":"none",fill:"none","stroke-linecap":"round","marker-end":`url(#${a.kind==="pass"?id+"p":id})`},svg);
+  });
+  (d.spots||[]).forEach((s,i)=>{const g=el("g",{transform:`translate(${s[0]},${s[1]})`},svg);el("circle",{r:"17",fill:"#F4F1EC",stroke:"#0A0A0C","stroke-width":"3"},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#0A0A0C","font-family":"Big Shoulders Display, Impact, sans-serif","font-weight":"900","font-size":"20"},g);t.textContent=(d.labels&&d.labels[i])||String(i+1);});
+  (d.xs||[]).forEach(s=>{el("path",{d:`M${s[0]-11} ${s[1]-11} L${s[0]+11} ${s[1]+11} M${s[0]+11} ${s[1]-11} L${s[0]-11} ${s[1]+11}`,stroke:"#D1142F","stroke-width":"5","stroke-linecap":"round"},svg);});
+  return svg;
+}
+function defDiagram(kind){
+  const X={man:[[250,236],[98,168],[402,168],[60,70],[440,70]],"32":[[250,232],[128,176],[372,176],[196,72],[304,72]],"23p":[[222,244],[278,244],[118,98],[250,142],[382,98]],"23":[[200,196],[300,196],[110,80],[250,60],[390,80]]}[kind];
+  const O={man:[[250,268],[74,176],[426,176],[32,34],[468,34]],"32":[[172,262],[328,262],[250,182],[30,32],[470,32]],"23p":[[250,268],[70,174],[430,174],[250,168],[412,58]],"23":[[172,262],[328,262],[250,182],[30,32],[470,32]]}[kind];
+  const svg=court();
+  O.forEach(s=>el("circle",{cx:s[0],cy:s[1],r:"13",fill:"#3A3942"},svg));
+  X.forEach(s=>el("path",{d:`M${s[0]-11} ${s[1]-11} L${s[0]+11} ${s[1]+11} M${s[0]+11} ${s[1]-11} L${s[0]-11} ${s[1]+11}`,stroke:"#D1142F","stroke-width":"6","stroke-linecap":"round"},svg));
+  if(kind!=="man")el("line",{x1:"0",y1:"190",x2:"500",y2:"190",stroke:"#F4F1EC","stroke-width":"2","stroke-dasharray":"6 8",opacity:".55"},svg);
+  return svg;
+}
+// recognition
+const recog=document.getElementById("recog");
+PLAYBOOK.recognition.forEach(r=>{const a=document.createElement("a");a.className="rc";a.href=r.href;a.style.textDecoration="none";
+  a.appendChild(defDiagram(r.d));
+  const s=document.createElement("div");s.className="see";s.textContent="You see: "+r.see;a.appendChild(s);
+  const d=document.createElement("div");d.className="def";d.textContent=r.def;a.appendChild(d);
+  const c=document.createElement("div");c.className="call";c.innerHTML=`Call <b class="${r.soon?"soon":""}"></b>`;c.querySelector("b").textContent=r.call;a.appendChild(c);
+  recog.appendChild(a);});
+// chapters
+const host=document.getElementById("chapters");
+PLAYBOOK.chapters.forEach((ch,ci)=>{
+  const sec=document.createElement("section");sec.id=ch.id;
+  const n=String(ci+2).padStart(2,"0");
+  sec.innerHTML=`<div class="sh"><span class="num">${n}</span><div class="lbl"></div><h2></h2><p></p></div><div class="cards"></div>`;
+  sec.querySelector(".lbl").textContent=ch.label;sec.querySelector("h2").textContent=ch.title;sec.querySelector("p").textContent=ch.blurb;
+  const cards=sec.querySelector(".cards");
+  ch.items.forEach(it=>{
+    const live=it.status==="live"&&it.url;
+    const card=document.createElement("div");card.className="play"+(live?" live":" soon");card.id=it.id;
+    const dia=document.createElement("div");dia.className="dia";dia.appendChild(diagram(it.diagram||{}));card.appendChild(dia);
+    const tx=document.createElement("div");tx.className="txt";
+    tx.innerHTML=`<div class="vs"></div><h3></h3><p></p><div class="chips"></div>${live?'<div class="links"><a class="go open">Open play</a>'+(it.noPath?"":'<a class="where">Where do I go?</a>')+'</div>':""}`;
+    tx.querySelector(".vs").textContent=live?it.vs:"Coming soon";tx.querySelector("h3").textContent=live?it.call:it.vs;tx.querySelector("p").textContent=it.summary;
+    it.chips.forEach((c,i)=>{const s=document.createElement("span");s.textContent=(i+1)+" "+c;tx.querySelector(".chips").appendChild(s);});
+    if(live){const o=tx.querySelector("a.open");o.href=it.url;o.target="_blank";o.rel="noopener";
+      const w=tx.querySelector("a.where");if(w){w.href=it.url+"#path";w.target="_blank";w.rel="noopener";}}
+    card.appendChild(tx);
+    const tag=document.createElement("span");tag.className="tag";tag.textContent=live?"In the book":"Coming soon";card.appendChild(tag);
+    cards.appendChild(card);
+  });
+  host.appendChild(sec);
+});
+const nCh=PLAYBOOK.chapters.length;
+document.getElementById("wayNum").textContent=String(nCh+2).padStart(2,"0");
+document.getElementById("goalNum").textContent=String(nCh+3).padStart(2,"0");
+// copy buttons
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);const txt=t.textContent;
+  const ok=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+  try{navigator.clipboard.writeText(txt).then(ok,()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);});}
+  catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);}}));
+
+
+</script>
+
+</body></html>
