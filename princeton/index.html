@@ -71,6 +71,8 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 .legend .x{color:var(--red);font-weight:800;font-style:normal;margin-right:6px}
 .legend .dash{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:4px;margin-right:6px}
 .legend .solid{display:inline-block;width:22px;border-top:3px solid var(--teal);vertical-align:4px;margin-right:6px}
+.legend .solid{border-top-color:var(--navy)}.legend .zig{color:var(--navy);font-weight:800;margin-right:6px}.legend .scr{display:inline-block;width:20px;height:12px;border-top:3px solid var(--navy);border-right:4px solid var(--navy);vertical-align:-1px;margin-right:6px;box-sizing:border-box;transform:translateY(5px);border-image:none}
+.legend .scr{border-top:none;background:linear-gradient(var(--navy),var(--navy)) 0 50%/18px 3px no-repeat;border-right:4px solid var(--navy);height:14px;transform:none;vertical-align:-2px}
 .legend .dot{display:inline-block;width:22px;border-top:3px dotted var(--accent);vertical-align:4px;margin-right:6px}
 
 /* tabs */
@@ -217,7 +219,9 @@ html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
         <span><i style="background:var(--navy)"></i>Offense</span>
         <span><span class="x">X</span>Defense</span>
         <span><span class="dash"></span>Pass</span>
-        <span><span class="solid"></span>Cut or dribble</span>
+        <span><span class="solid"></span>Cut (no ball)</span>
+        <span><span class="zig">〰</span>Dribble</span>
+        <span><span class="scr"></span>Screen</span>
         <span><span class="dot"></span>Scoring read</span>
       </div>
     </div>
@@ -348,6 +352,50 @@ html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
   </div>
 </section>
 
+<section id="drill" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Motion drill · 20 players · one basket</div>
+    <h2>Run it against a defense</h2>
+    <p>Once Stage 3 is clean, run the whole offense with five on defense. Pick the defense and watch it move: every time the ball moves, each defender slides to his job in that system. Stop after any pass and ask the kids what the defense just did and what it opened up.</p>
+  </div>
+  <div class="tabs" id="dLv" role="group" aria-label="Levels"></div>
+  <div class="toggles" id="dSys" role="group" aria-label="Defense" style="margin-top:10px">
+    <button type="button" data-s="none">No defense</button>
+    <button type="button" data-s="man">Vs man-to-man</button>
+    <button type="button" data-s="z23">Vs 2-3 zone</button>
+    <button type="button" data-s="z32">Vs 3-2 zone</button>
+  </div>
+  <div class="stage" style="margin-top:14px">
+    <div class="left-col">
+      <div class="court-box"><svg id="dSvg" viewBox="-60 -30 620 660" role="img" aria-label="Animated motion drill with a defense that moves with the ball"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--navy)"></i>Offense</span>
+        <span><i style="background:var(--red)"></i>Defense (X1–X5)</span>
+        <span><i style="background:#8C95A5"></i>Waiting</span>
+        <span><span class="dash"></span>Pass</span>
+        <span><span class="solid"></span>Cut</span>
+        <span><span class="zig">〰</span>Dribble</span>
+        <span><span class="scr"></span>Screen</span>
+        <span><span class="dot"></span>What's open</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="now"><div class="tag" id="dTag"></div><h3 id="dTitle"></h3><p id="dText" style="min-height:0"></p></div>
+      <div class="card" style="padding:12px;gap:4px;border-color:var(--red)"><div class="cue" style="color:var(--red)">The defense</div><p id="dDefTxt" style="font-weight:600"></p></div>
+      <div class="card" style="padding:12px;gap:4px;border-color:var(--teal)"><div class="cue" style="color:var(--teal)">So we</div><p id="dSo" style="font-weight:600"></p></div>
+      <div class="controls"><button class="primary" id="dPlay" type="button">Pause</button><button id="dNext" type="button">Step ▶</button><button id="dRe" type="button">Start over</button><button id="dSlow" type="button">Speed: Normal</button></div>
+      <div class="level"><h3 id="dName"></h3><p id="dDesc"></p></div>
+      <div class="card" style="padding:12px;gap:4px"><div class="cue">Say this</div><p id="dSay" style="font-weight:600"></p></div>
+      <div><div class="cue">Rotation</div><p id="dRot"></p></div>
+      <div class="card" style="padding:12px;gap:4px;border-color:var(--accent)"><div class="cue">Move up when</div><p id="dGoal" style="font-weight:600"></p></div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><div class="cue" id="dRespCue">Defender jobs</div><h3 id="dRespH"></h3><ul id="dResp"></ul></div>
+    <div class="card"><div class="cue">Coach's note</div><h3>Princeton is a man offense</h3><p>Against man-to-man, the screen and the backdoor are the whole point. Against a zone nobody chases a cutter, so the screen catches nobody and the backdoor becomes a baseline cut behind the zone. The cuts still find holes, and the zone settings show the kids where. If a team sits in a zone all game, switch: Liberty or Bullseye against a 2-3, and Carousel, Crossfire or Houdini against a 3-2.</p></div>
+  </div>
+</section>
+
 <section id="fixes" class="hide-video">
   <div class="sec-head"><div class="eyebrow">Coaching</div><h2>Fix it fast</h2></div>
   <div class="tbl"><table>
@@ -356,6 +404,7 @@ html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
       <tr><td>Wing fights for the ball while denied</td><td>"Backdoor!"</td><td>If he's between you and the ball, go behind him. Freeze and point at the open lane.</td></tr>
       <tr><td>Post catches with his back to the rim</td><td>"Catch and face."</td><td>Two feet, pivot, look at the rim. Every time, even in warm-ups.</td></tr>
       <tr><td>Lob pass on the backdoor</td><td>"Bounce it."</td><td>Bounce pass to the cutter's outside hand. A lob gets picked off.</td></tr>
+      <tr><td>Post drifts or moves on the chin screen</td><td>"Set it and stand still."</td><td>Post gets to the elbow first, feet wide, still. A moving screen is a foul. Guard waits for him, then cuts and brushes his shoulder.</td></tr>
       <tr><td>Cutter jogs</td><td>"Cut to score."</td><td>Hand up, sprint to the rim. A jogging cut is no cut.</td></tr>
       <tr><td>Shot after one pass</td><td>"Be patient."</td><td>Count passes out loud in Stage 4. Layup or 4 passes before a jumper.</td></tr>
       <tr><td>Two players in the same spot</td><td>"Fill the empty spot."</td><td>Two guards, two wings, one post. Look for the hole and fill it.</td></tr>
@@ -432,9 +481,9 @@ function buildBeats(opts){
         ev:{[c]:{t:"The ball goes to the post",a:"Cut backdoor to the rim, hand up"},[p]:{t:"The wing cuts",a:"Bounce pass to him"}}});
       push({step:3,title:"Layup",text:"Bounce pass from the post, layup.",passes:[[p,c]],shot:true,ball:p,shooter:c});return;}
     push({step:1,title:"Entry",text:"The guard with the ball passes to the wing on his side.",passes:[[a,c]],ball:a,
-      ev:{[a]:{t:"You have it at the top",a:"Pass to the wing on your side"},[c]:{t:"Your guard looks at you",a:"Step up, catch it, face the rim"},[p]:{t:"The ball goes to the wing",a:"Get ready to step to that elbow"},[d]:{t:"The ball goes to the other wing",a:"Stay wide. Your man can't help"}}});
-    push({step:2,title:"Chin cut",text:"The post steps to the ball-side elbow. The passer cuts right off the post's shoulder to the rim, hand up.",moves:[{id:p,path:[SP.HP,elb]},{id:a,path:[SP[S+"S"],f([212,232]),f([224,150]),f([238,92])]}],ball:c,reads:[{from:c,to:a,label:"Layup"}],
-      ev:{[p]:{t:"The ball goes to the wing",a:"Step to the ball-side elbow and be a wall"},[a]:{t:"You passed to the wing",a:"Cut off the post's shoulder to the rim, hand up"},[c]:{t:"Your guard cuts",a:"Look for him for the layup"}}});
+      ev:{[a]:{t:"You have it at the top",a:"Pass to the wing on your side"},[c]:{t:"Your guard looks at you",a:"Step up, catch it, face the rim"},[p]:{t:"The ball goes to the wing",a:"Get ready to screen at that elbow"},[d]:{t:"The ball goes to the other wing",a:"Stay wide. Your man can't help"}}});
+    push({step:2,title:"Chin cut",text:"The post sets a back screen at the ball-side elbow. The passer cuts hard off the screen, brushing the post's shoulder, to the rim with his hand up.",moves:[{id:p,scr:true,face:SP[S+"S"],path:[SP.HP,elb]},{id:a,path:[SP[S+"S"],f([212,232]),f([224,150]),f([238,92])]}],ball:c,reads:[{from:c,to:a,label:"Layup"}],
+      ev:{[p]:{t:"The ball goes to the wing",a:"Set a back screen at the ball-side elbow. Feet set, stand still"},[a]:{t:"You passed to the wing",a:"Cut hard off the post's screen to the rim, hand up"},[c]:{t:"Your guard cuts",a:"Look for him for the layup"}}});
     if(opts.plan==="s2"&&fin==="chin"){push({step:3,title:"Layup",text:"The wing hits the cutter for the layup.",passes:[[c,a]],shot:true,ball:c,shooter:a});return;}
     if(opts.plan==="s2"){
       push({step:3,title:"Clear",text:"No layup. The cutter clears out to the corner on his side.",moves:[{id:a,path:[f([238,92]),f([120,60]),f([34,36])]}],ball:c,
@@ -454,7 +503,7 @@ function buildBeats(opts){
     push({step:6,title:"Swing",text:"No layup. The cutter comes right back out to his wing. The post passes to the other slot to start the other side.",moves:[{id:a,path:[f([272,88]),f([384,116]),SP[O+"W"]]}],passes:[[p,d]],ball:p,
       ev:{[a]:{t:"No pass",a:"Come right back out to your wing"},[p]:{t:"Nothing open",a:"Pass to the other slot"},[d]:{t:"The post looks at you",a:"Catch it. You start the next side"}}});
     const n={};n[S+"S"]=b;n[O+"S"]=d;n[S+"W"]=c;n[O+"W"]=a;n.HP=p;Object.assign(who,n);};
-  if(opts.plan==="cont"){for(let i=0;i<(opts.sides||6);i++){beats.push(...[]);const st=beats.length;sideRun(S,null);for(let k=st;k<beats.length;k++){beats[k].side=S;beats[k].phase=i;}S=S==="L"?"R":"L";}}
+  if(opts.plan==="cont"){for(let i=0;i<(opts.sides||6);i++){beats.push(...[]);const st=beats.length;sideRun(S,null);for(let k=st;k<beats.length;k++){beats[k].side=S;beats[k].phase=i;}S=S==="L"?"R":"L";}if(opts.finish){const st=beats.length;sideRun(S,"back");for(let k=st;k<beats.length;k++){beats[k].side=S;beats[k].phase=opts.sides;}}}
   else sideRun("L",opts.fin);
   return beats;
 }
@@ -474,11 +523,18 @@ function manDef(cur,holder,bp){const out={};for(const k in cur){const p=cur[k];l
   let bx=bp[0]-p[0],by=bp[1]-p[1];const B=Math.hypot(bx,by)||1;bx/=B;by/=B;const deny=B<240?24:10;
   out[k]=[p[0]+vx*14+bx*deny,p[1]+vy*14+by*deny];}return out;}
 function drawTrails(b,gT,gR,pfx){gT.innerHTML="";if(gR)gR.innerHTML="";
-  b.moves.forEach(m=>el("path",{d:m.drib?dribD(m.path):smoothD(trim(m.path,20,20)),fill:"none",stroke:C.navy,"stroke-width":m.drib?3:4,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.9,"marker-end":`url(#${pfx}Navy)`},gT));
+  b.moves.forEach(m=>{if(m.scr){screenMark(gT,m,C.navy,true);return;}el("path",{d:m.drib?dribD(m.path):smoothD(trim(m.path,20,20)),fill:"none",stroke:C.navy,"stroke-width":m.drib?3:4,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.9,"marker-end":`url(#${pfx}Navy)`},gT);});
   b.passes.forEach(([a,z])=>{if(a===z)return;el("path",{d:smoothD(trim([b.start[a],b.end[z]],20,22)),fill:"none",stroke:C.ink,"stroke-width":3,"stroke-dasharray":"9 7","marker-end":`url(#${pfx}Ink)`},gT);});
   if(!gR)return;b.reads.forEach(r=>{const a=b.end[r.from],z=b.end[r.to];el("path",{d:smoothD(trim([a,z],22,24)),fill:"none",stroke:C.read,"stroke-width":3,"stroke-dasharray":"2 6","stroke-linecap":"round","marker-end":`url(#${pfx}Read)`},gR);
-    const g=el("g",{transform:`translate(${(a[0]+z[0])/2},${(a[1]+z[1])/2})`},gR),w=r.label.length*8.2+16;el("rect",{x:-w/2,y:-12,width:w,height:24,rx:12,fill:"#fff",stroke:C.read,"stroke-width":2},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.read,"font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":15},g);t.textContent=r.label.toUpperCase();});}
+    const sh=Math.hypot(z[0]-a[0],z[1]-a[1])<130,lp=sh?[z[0]+(z[0]<250?-80:80),z[1]-18]:[(a[0]+z[0])/2,(a[1]+z[1])/2],g=el("g",{transform:`translate(${lp[0]},${lp[1]})`},gR),w=r.label.length*8.2+16;el("rect",{x:-w/2,y:-12,width:w,height:24,rx:12,fill:"#fff",stroke:C.read,"stroke-width":2},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:C.read,"font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":15},g);t.textContent=r.label.toUpperCase();});}
 const START={LS:1,RS:2,LW:3,RW:4,HP:5};
+/* Screen = solid line that ends in a flat bar (a T), never an arrow. Same on every playbook page. */
+function screenMark(g,m,color,tag){const path=m.path,end=path[path.length-1],fc=m.face||path[0];let fx=fc[0]-end[0],fy=fc[1]-end[1];const fl=Math.hypot(fx,fy)||1;fx/=fl;fy/=fl;
+  const bar=[end[0]+fx*24,end[1]+fy*24],p=trim(path,20,0);
+  el("path",{d:smoothD(p.concat([bar])),fill:"none",stroke:color,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  el("line",{x1:bar[0]-fy*14,y1:bar[1]+fx*14,x2:bar[0]+fy*14,y2:bar[1]-fx*14,stroke:color,"stroke-width":5,"stroke-linecap":"round"},g);
+  if(!tag)return;const sx=end[0]<250?-1:1,q=el("g",{transform:`translate(${end[0]+sx*62},${end[1]-4})`},g);el("rect",{x:-34,y:-12,width:68,height:24,rx:12,fill:"#fff",stroke:color,"stroke-width":2},q);
+  const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:color,"font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":15},q);t.textContent="SCREEN";}
 
 /* ---------- 1. Watch it run ---------- */
 (function(){
@@ -502,14 +558,14 @@ const START={LS:1,RS:2,LW:3,RW:4,HP:5};
 /* ---------- 2. What do I do from here? ---------- */
 (function(){
   const NAME={1:"Slot with the ball",2:"Other slot",3:"Wing on the ball side",4:"Far wing",5:"High post"};
-  const NEXT={1:"Next side, you're the wing on the ball side. Tap that spot.",2:"Next side, you're the other slot again. Slide over when the guard cuts.",3:"Next side, you're the far wing. Stay wide and watch for the backdoor.",4:"You have the ball at the top. Next side, you're the slot with the ball.",5:"Stay in the post. Next side, step to the other elbow."};
+  const NEXT={1:"Next side, you're the wing on the ball side. Tap that spot.",2:"Next side, you're the other slot again. Slide over when the guard cuts.",3:"Next side, you're the far wing. Stay wide and watch for the backdoor.",4:"You have the ball at the top. Next side, you're the slot with the ball.",5:"Stay in the post. Next side, set the back screen at the other elbow."};
   const T=buildBeats({who:START,plan:"cont",sides:1});
   const svg=$("pSvg");drawCourt(svg,false);const gr=el("g",{},svg),gO=el("g",{},svg),ball=ballG(svg);const pl={};
   for(let i=1;i<=5;i++){const P=player(gO,i,C.navy),you=el("g",{},P.g);el("circle",{r:25,fill:"none",stroke:C.red,"stroke-width":4},you);const y=el("text",{y:-31,"text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":17},you);y.textContent="YOU";pl[i]={g:P.g,c:P.c,you};}
   let S=null,pi=0,pt=0,playing=!reduce,last=null,end=false;
   const dur=i=>S&&S.at[i]!=null?1.4:.8;
   function setup(r){r=+r;const ev=[];T.forEach((b,i)=>{if(b.ev[r])ev.push(Object.assign({i},b.ev[r]));});S={r,ev,at:{}};ev.forEach((e,k)=>S.at[e.i]=k);gr.innerHTML="";
-    ev.forEach(e=>{const m=T[e.i].moves.find(m=>m.id===r);if(m)e.path=el("path",{d:smoothD(trim(m.path,20,20)),fill:"none",stroke:C.red,"stroke-width":5,"stroke-linecap":"round",opacity:.85,"marker-end":"url(#pSvgRed)"},gr);});
+    ev.forEach(e=>{const m=T[e.i].moves.find(m=>m.id===r);if(m){if(m.scr){e.path=el("g",{},gr);screenMark(e.path,m,C.red,true);}else e.path=el("path",{d:smoothD(trim(m.path,20,20)),fill:"none",stroke:C.red,"stroke-width":5,"stroke-linecap":"round",opacity:.85,"marker-end":"url(#pSvgRed)"},gr);}});
     for(let i=1;i<=5;i++){pl[i].g.setAttribute("opacity",i===r?1:.3);pl[i].you.style.display=i===r?"":"none";pl[i].c.setAttribute("fill",i===r?C.red:C.navy);}gO.appendChild(pl[r].g);
     document.querySelectorAll("#pTabs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===r));
     $("pTag").textContent="Ball starts at the left slot";$("pTitle").textContent="You: "+NAME[r];
@@ -536,9 +592,9 @@ const START={LS:1,RS:2,LW:3,RW:4,HP:5};
     goal:"8 of 10 backdoor layups with the point guard bringing it up against pressure and no travel."},
    {name:"The chin cut",short:"4 players",plan:"s2",lines:["G","W","F","P"],size:{G:3,W:2,F:2,P:2},rot:{G:"D",D:"W",W:"F",F:"P",P:"G"},
     tag:"Stage 2 · 4 players + a defender on the point guard · 10 per basket",
-    isNew:"Add the far wing. Now the guard passes to the wing and cuts off the post's shoulder (the chin cut). Then the wing hits the post at the elbow and the far wing goes backdoor.",
-    say:"“Pass and cut off his shoulder. Post, be a wall. Far wing, wait for the post to catch it.”",
-    steps:["Walk the chin cut until the guard brushes the post's shoulder every time.","Add the elbow pass and the far wing's backdoor. Walk, then jog.","Put the defender on the point guard.","Game speed. Coach yells “Chin!” on some reps: the wing hits the cutter for the layup instead."],
+    isNew:"Add the far wing. Now the guard passes to the wing and the post sets a back screen at the elbow. The guard cuts off the screen to the rim (the chin cut). Then the wing hits the post at the elbow and the far wing goes backdoor.",
+    say:"“Post, set the screen and stand still. Guard, cut off it and brush his shoulder. Far wing, wait for the post to catch it.”",
+    steps:["Walk the chin cut: post sets the back screen first, then the guard cuts and brushes his shoulder every time.","Add the elbow pass and the far wing's backdoor. Walk, then jog.","Put the defender on the point guard.","Game speed. Coach yells “Chin!” on some reps: the wing hits the cutter for the layup instead."],
     rotText:"Point guard → defender → wing → far wing → post → point guard. The shooter rebounds and outlets to the next guard.",
     goal:"10 reps in a row with a real chin cut, an on-time elbow pass and a backdoor layup."},
    {name:"One full side",short:"5 players",plan:"s3",lines:["G","O","W","F","P"],size:{G:4,O:4,W:4,F:3,P:4},rot:{G:"D",D:"O",O:"W",W:"F",F:"P",P:"G"},
@@ -613,6 +669,118 @@ const START={LS:1,RS:2,LW:3,RW:4,HP:5};
   $("bNext").onclick=()=>{playing=false;pb.textContent="Play";if(phase==="run"&&run.i+1<run.b.length){beat(run.i+1);once=true;}else adv();};
   $("bRe").onclick=init;setD(true);pick(0);
   window.__pr={get D(){return D},get phase(){return phase},pick,get wave(){return wave}};
+})();
+
+/* ---------- 4. Motion drill against a defense ---------- */
+(function(){
+  const svg=$("dSvg");drawCourt(svg,true);
+  const rowLab=[];[["UP NEXT",546],["THEN",580],["THEN",614]].forEach(([t,y],i)=>{const e=el("text",{x:-50,y:y,fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":14},svg);e.textContent=t;rowLab.push(e);});
+  const gT=el("g",{},svg),gR=el("g",{},svg),gP=el("g",{},svg),gTag=el("g",{},svg),ball=ballG(svg);
+  const P={};for(let i=1;i<=20;i++){const g=player(gP,i,C.wait,15);P[i]={g:g.g,c:g.c,pos:[250,600],from:[250,600],to:[250,600]};}
+  const tags=[];for(let k=0;k<5;k++){const t=el("text",{"text-anchor":"middle",fill:C.red,"font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":15,stroke:"#fff","stroke-width":3.5,"paint-order":"stroke"},gTag);t.textContent="X"+(k+1);tags.push(t);}
+  const ROLES=["LS","RS","LW","RW","HP"];
+  const OFFSTART={LS:[200,492],RS:[300,492],LW:[70,484],RW:[430,484],HP:[250,506]};
+  const rowPos=(r,i)=>[60+i*34,540+r*34];
+  /* zone spots: [X1..X5] for each ball spot on the LEFT side; right side is mirrored */
+  const A23={base:[[200,232],[300,232],[250,96],[150,112],[350,112]],slot:[[186,234],[292,214],[250,96],[146,116],[346,104]],wing:[[96,176],[212,200],[214,78],[110,92],[300,86]],blk:[[150,180],[270,196],[246,74],[196,96],[300,84]],hp:[[196,214],[304,214],[250,156],[178,126],[322,126]],rim:[[200,170],[300,170],[250,82],[200,90],[300,90]]};
+  const A32={base:[[250,250],[150,206],[350,206],[186,96],[314,96]],slot:[[190,238],[126,184],[286,196],[170,96],[320,92]],wing:[[214,200],[94,172],[310,180],[112,98],[250,84]],blk:[[232,180],[130,150],[320,170],[210,80],[270,80]],hp:[[250,158],[176,206],[324,206],[196,124],[304,124]],rim:[[250,170],[170,170],[330,170],[210,84],[290,84]]};
+  function anchors(A,sw){const L=[[[250,440],A.base],[SP.LS,A.slot],[SP.LW,A.wing],[[214,96],A.blk],[SP.HP,A.hp],[[250,64],A.rim]],out=[];
+    L.forEach(([b,pos])=>{out.push([b,pos]);if(b[0]!==250)out.push([mx(b),sw.map(j=>mx(pos[j]))]);});return out;}
+  const AN={z23:anchors(A23,[1,0,2,4,3]),z32:anchors(A32,[0,2,1,4,3])};
+  function zone(sys,bp){let W=0;const s=[[0,0],[0,0],[0,0],[0,0],[0,0]];AN[sys].forEach(([b,pos])=>{const d=Math.hypot(bp[0]-b[0],bp[1]-b[1]),w=1/Math.pow(d+10,4);W+=w;pos.forEach((q,k)=>{s[k][0]+=q[0]*w;s[k][1]+=q[1]*w;});});return s.map(q=>[q[0]/W,q[1]/W]);}
+  const NAME={none:"No defense",man:"Vs man-to-man",z23:"Vs 2-3 zone",z32:"Vs 3-2 zone"};
+  const LAB={man:{},z23:{Layup:"Gap layup",Backdoor:"Behind the zone"},z32:{Layup:"Baseline",Backdoor:"Behind the zone"},none:{}};
+  const DT={
+    none:["No defense. Learn the spots.","No defense.","No defense.","No defense.","No defense.","No defense.","No defense."],
+    man:["Every defender picks up his man. The point guard's man pressures him from half court.",
+      "Defenders one pass away deny. The post's man plays behind him at the free-throw line.",
+      "The cutter's man chases him and runs right into the post's back screen.",
+      "Everybody follows his man. Defenders on the far side sag toward the paint to help.",
+      "The defense shifts with the ball back to the top.",
+      "The far wing's man is overplaying to stop the pass back out to him.",
+      "His man backs off to stop the cut, so the pass out is open."],
+    z23:["The zone sets up: two defenders up top, three across the bottom.",
+      "The top defender on the ball side runs out to the wing. The other top defender drops to the free-throw line. The low man on that side steps toward the wing.",
+      "The screen catches nobody: zone defenders don't chase cutters. The cutter runs right through the gap between the middle man and the low man.",
+      "The zone shifts with the ball. The low man on the far side has to watch the far wing and the rim at the same time.",
+      "The ball goes back to the top and the whole zone slides back to the middle.",
+      "The post catches in the middle of the free-throw line, the hole in a 2-3. The middle man has to step up to him, so nobody is under the rim.",
+      "The zone recovers. The top defender has to run all the way to the other slot."],
+    z32:["The zone sets up: three across the top, two on the blocks.",
+      "The wing defender takes the ball. The top man drops to the ball-side elbow. The low man on that side slides toward the corner.",
+      "A 3-2 only has two defenders on the baseline. The cutter goes right at the ball-side block, so the far low man has to slide over to stop him. That leaves the far side of the rim empty.",
+      "The far wing defender sinks to the elbow. The two low men watch the paint.",
+      "The ball goes back up top. The top man runs back up, and the high post opens behind him.",
+      "The post catches in the middle. The top man has to turn around, and both low men look at the post.",
+      "The far wing defender has a long run to close out on the other slot."]};
+  const SO={
+    none:["Bring it up and sprint to your spots.","Entry to the wing.","Post screens, guard cuts off it.","Fill every spot.","Reverse it to the top.","Post hits the backdoor cutter.","Swing it and run the other side."],
+    man:["Get to your spots fast and stay spread.","Wing: step up and catch it. Overplayed? Go backdoor.","Wing: hit the cutter for the layup.","Fill fast so the spacing is back.","Post: pop to the middle. You're the next pass.","Backdoor! Post bounces it to him.","Swing it and run the other side."],
+    z23:["Recognize it: two up top, three on the baseline means 2-3.","Wing: catch and face. Look inside first.","Wing: hit the cutter in the gap if the middle man doesn't slide.","Fill fast. The far wing is open for a three if his man sags.","Post: pop to the middle of the free-throw line. That's where the 2-3 is soft.","Far wing cuts baseline behind the zone. Post bounces it to him.","Swing it fast. Open three at the slot if he's late."],
+    z32:["Recognize it: one in the middle up top means 3-2.","Wing: catch and face. Look at the baseline.","Wing: hit the cutter if the far low man is late. If he gets there, remember it: the far side is open later.","Fill fast. The top of the zone is stretched.","Post: pop to the middle. You're open behind the top man.","Far wing cuts baseline behind the low man. Bounce it.","Swing it. Shot at the slot."]};
+  const RESP={
+    none:["No defense",[]],
+    man:["Man-to-man: X guards the same number",["<b>X1 guards 1 (point guard):</b> pressure from half court and make him pass.","<b>X2 guards 2 (other guard):</b> deny when one pass away, help in the paint when two passes away.","<b>X3 and X4 guard the wings:</b> deny the pass. If you overplay without seeing the ball, you get beat backdoor.","<b>X5 guards the post:</b> yell \"Screen!\" on the chin cut so your teammate can fight through it."]],
+    z23:["2-3 zone: two up, three down",["<b>X1 and X2 (top):</b> guard the slots. The ball-side one runs out to the wing; the other drops to the free-throw line.","<b>X3 (middle):</b> guard the paint. Step up to the post when he catches at the free-throw line.","<b>X4 and X5 (low):</b> guard the block and corner on your side. Ball on the other side? Slide to the rim.","<b>Weak spot:</b> the middle of the free-throw line and the baseline behind X3."]],
+    z32:["3-2 zone: three up, two down",["<b>X1 (top):</b> guard the ball up top. Drop to the high post when it goes to the wing.","<b>X2 and X3 (wings):</b> take the ball on your wing. Ball on the other side? Sink to the elbow.","<b>X4 and X5 (low):</b> guard the block on your side. Slide out on a corner pass. Ball on the other side? Slide to the middle.","<b>Weak spot:</b> the baseline. Only two defenders guard the blocks, corners and rim."]]};
+  const LV=[
+    {tab:"1 · 5 on 0",def:"none",name:"Run it, no defense",desc:"Five on offense, everyone else in lines below half court. The point guard brings it up, everyone sprints to a spot, and the group runs two full sides, then finishes with the backdoor layup. The next five step on.",say:"“Say your job out loud: Entry! Screen! Fill! Reverse! Backdoor!”",goal:"Three groups in a row run both sides with nobody in the wrong spot."},
+    {tab:"2 · Shadow defense",def:"man",name:"Shadow defense",desc:"Pick the defense: man, 2-3 or 3-2. The defense moves with every pass but keeps hands behind their backs. Freeze it after any pass and ask: \"What did the defense just do? What's open now?\" Run each defense for 3 or 4 reps.",say:"“Freeze! Where did their middle man go? Who's open now?”",goal:"Every player can tell you what opens up against man, a 2-3 and a 3-2."},
+    {tab:"3 · Live, coach calls it",def:"man",name:"Live: read the defense",desc:"The defense plays for real. Coach quietly tells the defense what to play each rep: man, then 2-3, then 3-2, then mix it up. The point guard has to call out what he sees before the entry pass. Layup any time; a jumper only after 4 passes.",say:"“Point guard, what is it? Man, two-three or three-two? Call it!”",goal:"The point guard calls the right defense 9 of 10 times, and the offense scores on half its trips."}];
+  const CYCLE=["man","z23","z32"];
+  let lv=0,sys="none",groups,offG,defG,line,phase="rot",run=null,dT=0,rep=0,playing=!reduce,once=false,speed=1;
+  const DDUR=1.6,HOLD=1.1;
+  function setSys(s){sys=s;document.querySelectorAll("#dSys button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
+    const r=RESP[s];$("dRespH").textContent=r[0];$("dResp").innerHTML=r[1].length?r[1].map(x=>`<li>${x}</li>`).join(""):"<li>Pick a defense above to see each defender's job.</li>";}
+  function defTargets(){const out={};if(defG==null)return out;const ids=groups[defG];
+    if(sys==="man")ROLES.forEach((R,k)=>{const o=OFFSTART[R];out[ids[k]]=[o[0]+(k===0?0:6),o[1]-(k===0?34:44)];});
+    else zone(sys,[250,440]).forEach((q,k)=>out[ids[k]]=q);return out;}
+  function place(now){const t={},col={};
+    groups[offG].forEach((id,k)=>{t[id]=OFFSTART[ROLES[k]];col[id]=C.navy;});
+    const d=defTargets();for(const id in d){t[id]=d[id];col[id]=C.red;}
+    line.forEach((g,r)=>groups[g].forEach((id,i)=>{t[id]=rowPos(r,i);col[id]=C.wait;}));
+    for(const id in t){const Q=P[id];Q.from=Q.pos.slice();Q.to=t[id];Q.c.setAttribute("fill",col[id]);if(now){Q.pos=t[id].slice();Q.from=Q.pos.slice();tf(Q.g,Q.pos);}}
+    dT=0;tagMove();}
+  function tagMove(){gTag.style.display=defG==null?"none":"";if(defG==null)return;groups[defG].forEach((id,k)=>tags[k].setAttribute("transform",`translate(${P[id].pos[0]},${P[id].pos[1]-21})`));}
+  function texts(step,title,text){$("dTag").textContent=`Level ${lv+1} · ${NAME[sys]} · rep ${rep+1}`;$("dTitle").textContent=title;$("dText").textContent=text;
+    $("dDefTxt").textContent=step==null?(defG==null?"No defense this level.":"The defense lines up in its set before the next group comes up the floor."):DT[sys][step];
+    $("dSo").textContent=step==null?"Next five: get to half court, point guard has the ball.":SO[sys][step];}
+  function init(){groups=[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]];offG=0;
+    if(sys==="none"){defG=null;line=[1,2,3];}else{defG=1;line=[2,3];}
+    rowLab[2].style.display=line.length>2?"":"none";rep=0;run=null;phase="rot";gT.innerHTML="";gR.innerHTML="";place(true);
+    const L=LV[lv];$("dRot").textContent=defG==null?"Offense goes to the back of the line. The next five step on at half court.":"Offense stays on and plays defense. Defense goes to the back of the line. The next five step on at half court.";
+    texts(null,"Ready",defG==null?"First five at half court. Point guard has the ball.":"First five at half court. Defense in its set.");tf(ball,[OFFSTART.LS[0]+12,OFFSTART.LS[1]-12]);}
+  function startRun(){const who={},bring={};ROLES.forEach((R,k)=>{const id=groups[offG][k];who[R]=id;bring[id]=P[id].pos.slice();});
+    run={b:buildBeats({who,plan:"cont",sides:2,bring,finish:true}),i:0,who};phase="run";beat(0);}
+  function beat(i){run.i=i;dT=0;const b=run.b[i],lab=LAB[sys];
+    const b2=Object.assign({},b,{reads:b.reads.map(r=>Object.assign({},r,{label:lab[r.label]||r.label}))});drawTrails(b2,gT,gR,"dSvg");gR.style.opacity=0;
+    const sideTxt=b.step?` (${side(b.side)} side${b.phase===2?", finish":""})`:"";texts(b.step,b.title+sideTxt,b.text);}
+  function rotate(){gT.innerHTML="";gR.innerHTML="";
+    if(defG==null){line.push(offG);offG=line.shift();}else{line.push(defG);defG=offG;offG=line.shift();}
+    rep++;if(lv===2)setSys(CYCLE[rep%3]);phase="rot";place(false);
+    texts(null,"Rotate",lv===2?`Coach calls the next defense: ${NAME[sys].replace("Vs ","")}. Offense has to read it.`:"Next group up.");}
+  function defPos(f){const out={};if(defG==null)return out;const ids=groups[defG];
+    if(sys==="man"){const md=manDef(f.cur,f.holder,f.bp);ROLES.forEach((R,k)=>{const o=run.who[R];if(md[o])out[ids[k]]=md[o];});}
+    else zone(sys,f.bp).forEach((q,k)=>out[ids[k]]=q);return out;}
+  function render(dt){
+    if(phase==="run"){dT+=dt;const D=DDUR/speed,b=run.b[run.i],p=clamp(dT/D,0,1),f=frame(b,p);
+      for(const id in f.cur){P[id].pos=f.cur[id].slice();tf(P[id].g,f.cur[id]);}tf(ball,f.bp);
+      const d=defPos(f);for(const id in d){P[id].pos=d[id];tf(P[id].g,d[id]);}tagMove();gR.style.opacity=p>=1?1:0;
+      if(once&&dT>=D)once=false;
+      if(playing&&dT>=D+HOLD/speed){if(run.i+1<run.b.length)beat(run.i+1);else rotate();}return;}
+    dT+=dt;const u=ease(clamp(dT/1.4,0,1));for(const k in P){const Q=P[k];Q.pos=[Q.from[0]+(Q.to[0]-Q.from[0])*u,Q.from[1]+(Q.to[1]-Q.from[1])*u];tf(Q.g,Q.pos);}tagMove();
+    const h=P[groups[offG][0]].pos;tf(ball,[h[0]+12,h[1]-12]);if(playing&&dT>2.4)startRun();}
+  let last=null;(function tick(ts){if(ts){if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;if(playing||once||(phase!=="run"&&dT<1.4))render(dt);}requestAnimationFrame(tick);})();
+  function pickLv(i){lv=i;[...$("dLv").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));const L=LV[i];
+    $("dName").textContent=L.name;$("dDesc").textContent=L.desc;$("dSay").textContent=L.say;$("dGoal").textContent=L.goal;
+    if(i===0)setSys("none");else if(sys==="none")setSys(L.def);if(i===2&&!CYCLE.includes(sys))setSys("man");init();}
+  LV.forEach((L,i)=>{const b=document.createElement("button");b.type="button";b.textContent=L.tab;b.onclick=()=>pickLv(i);$("dLv").appendChild(b);});
+  document.querySelectorAll("#dSys button").forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(s==="none"&&lv>0){pickLv(0);return;}if(s!=="none"&&lv===0){lv=1;[...$("dLv").children].forEach((x,k)=>x.setAttribute("aria-pressed",k===1));const L=LV[1];$("dName").textContent=L.name;$("dDesc").textContent=L.desc;$("dSay").textContent=L.say;$("dGoal").textContent=L.goal;}setSys(s);init();});
+  const pb=$("dPlay");pb.textContent=playing?"Pause":"Play";pb.onclick=()=>{playing=!playing;pb.textContent=playing?"Pause":"Play";};
+  $("dNext").onclick=()=>{playing=false;pb.textContent="Play";if(phase==="run"&&run.i+1<run.b.length){beat(run.i+1);once=true;}else if(phase==="run")rotate();else startRun(),once=true;};
+  $("dRe").onclick=init;$("dSlow").onclick=e=>{speed=speed===1?.55:1;e.target.textContent="Speed: "+(speed===1?"Normal":"Slow");};
+  pickLv(0);
+  window.__dr={get groups(){return groups},get offG(){return offG},get defG(){return defG},get line(){return line},get phase(){return phase},get rep(){return rep},pickLv,setSys:s=>{setSys(s);init();}};
 })();
 
 /* ---------- notes (this device) ---------- */
