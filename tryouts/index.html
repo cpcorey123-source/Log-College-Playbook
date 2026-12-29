@@ -1,0 +1,733 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tryout plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --panel:#FFFFFF; --ink:#131A26; --muted:#566074; --line:#D3D9E1;
+  --accent:#D9541A; --accent-soft:#FBE4D8; --chip:#E2E7EE;
+  --navy:#1B2A4A; --teal:#0C7C73; --red:#C8102E;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+    --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E131B; --panel:#161D28; --ink:#E8ECF2; --muted:#9BA5B6; --line:#283244;
+  --accent:#FF7A33; --accent-soft:#3A2418; --chip:#1F2835;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--accent)}
+
+/* hero */
+header.hero{padding-block:36px 20px;display:grid;gap:14px}
+.hero h1{font-size:clamp(56px,11vw,112px);font-weight:800;line-height:.88;text-transform:uppercase}
+.hero .lede{max-width:62ch;color:var(--muted);font-size:18px}
+.chant{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chant span{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:4px}
+.chant span b{color:var(--accent);margin-right:6px}
+
+section{padding-block:28px}
+.sec-head{display:grid;gap:6px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(34px,5vw,48px);font-weight:800;text-transform:uppercase;line-height:1}
+.sec-head p{color:var(--muted);max-width:68ch}
+
+/* stage layout */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.court-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.court-box svg{display:block;width:100%;height:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}
+.now{display:grid;gap:6px}
+.now .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--muted)}
+.now h3{font-size:34px;font-weight:800;text-transform:uppercase;line-height:1}
+.now p{font-size:17px;min-height:5.2em}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ol.steps li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:6px;font-weight:600;color:var(--muted);cursor:pointer}
+ol.steps li .n{font-family:var(--display);font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--chip);font-size:14px;flex:none}
+ol.steps li.on{background:var(--accent-soft);color:var(--ink)}
+ol.steps li.on .n{background:var(--accent);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.legend .x{color:var(--red);font-weight:800;font-style:normal;margin-right:6px}
+.legend .dash{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:4px;margin-right:6px}
+.legend .solid{display:inline-block;width:22px;border-top:3px solid var(--teal);vertical-align:4px;margin-right:6px}
+.legend .solid{border-top-color:var(--navy)}.legend .zig{color:var(--navy);font-weight:800;margin-right:6px}.legend .scr{display:inline-block;width:20px;height:12px;border-top:3px solid var(--navy);border-right:4px solid var(--navy);vertical-align:-1px;margin-right:6px;box-sizing:border-box;transform:translateY(5px);border-image:none}
+.legend .scr{border-top:none;background:linear-gradient(var(--navy),var(--navy)) 0 50%/18px 3px no-repeat;border-right:4px solid var(--navy);height:14px;transform:none;vertical-align:-2px}
+.legend .dot{display:inline-block;width:22px;border-top:3px dotted var(--accent);vertical-align:4px;margin-right:6px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:17px}
+.level{display:grid;gap:10px}
+.level h3{font-size:28px;font-weight:800;text-transform:uppercase}
+.level .time{font-family:var(--display);font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.level ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.drill-cap{font-weight:600;min-height:3em}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05}
+.card .cue{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--accent)}
+.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.badge i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.loop{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loop span{background:var(--chip);padding:2px 10px;border-radius:4px}
+.loop em{font-style:normal;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* fullscreen + video mode */
+.court-box:fullscreen{display:grid;place-items:center;background:#0E131B;padding:24px}
+.court-box:fullscreen svg{max-height:92vh;width:auto;max-width:100%}
+.fs-cap{display:none}
+.court-box:fullscreen .fs-cap, html.video .fs-cap{display:block;position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--display);font-weight:800;text-transform:uppercase;color:#fff;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+html.video body{padding:0;background:#0E131B}
+html.video .hide-video{display:none!important}
+html.video #motion{padding:0}
+html.video #motion .stage{display:block}
+html.video #motion .panel{display:none}
+html.video .court-box{height:100vh;display:grid;place-items:center;background:#0E131B;border:0;border-radius:0}
+html.video .court-box svg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 450px);height:auto}
+html.video .fs-cap{top:60px;bottom:auto;left:28px;right:auto;text-align:left;font-size:46px;line-height:1.02;max-width:340px}
+html.video .fs-sub{display:block;position:absolute;left:28px;top:200px;max-width:250px;color:#C9D1DE;font-family:var(--body);font-size:20px;line-height:1.35}
+.fs-sub{display:none}
+html.dvideo body{padding:0;background:#0E131B}
+html.dvideo header,html.dvideo section:not(#drill){display:none}
+html.dvideo #drill{padding:0}html.dvideo #drill .sec-head,html.dvideo #drill .panel{display:none}
+html.dvideo #drill .stage{display:block}
+html.dvideo #drill .court-box{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.dvideo #drill .court-box svg{position:absolute;right:30px;top:50%;transform:translateY(-50%);height:96vh;width:auto}
+html.dvideo .dcap{display:block;position:absolute;left:30px;top:60px;max-width:390px;color:#fff;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.15;text-transform:uppercase}
+.dcap{display:none}
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;border:1px solid transparent}
+.path-list li .n{font-family:var(--display);font-weight:800;font-size:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip)}
+.path-list li small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.path-list li b{display:block;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;text-transform:uppercase}
+.path-list li.on{background:var(--accent-soft);border-color:var(--accent)}
+.path-list li.on .n{background:var(--accent);color:#fff}
+.path-list li.done .n{background:var(--ink);color:var(--bg)}
+#pathTabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pcap,.psub{display:none}
+html.pvideo body{padding:0;background:#0E131B}
+html.pvideo header,html.pvideo section:not(#path){display:none}
+html.pvideo #path{padding:0}html.pvideo #path .sec-head,html.pvideo #path .panel{display:none}
+html.pvideo #path .stage{display:block}
+html.pvideo #pathBox{height:100vh;background:#0E131B;border:0;border-radius:0;padding:0}
+html.pvideo #pathSvg{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:calc(100vw - 520px);height:auto}
+html.pvideo .pcap{display:block;position:absolute;left:28px;top:50px;max-width:370px;color:#fff;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;text-transform:uppercase}
+html.pvideo .psub{display:block;position:absolute;left:28px;top:250px;max-width:360px;color:#C9D1DE;font-family:var(--body);font-size:22px;line-height:1.35}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+.follow{display:flex;align-items:center;gap:10px;font-weight:600}
+.follow select{font:inherit;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+@media (min-width:861px){#motion .stage>.left-col{position:sticky;top:12px}}
+.left-col{display:grid;gap:14px;align-content:start}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px}
+.notes-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.notes-head label{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase}
+.notes-status{font-size:13px;color:var(--muted)}
+.notes textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;min-height:140px}
+.notes textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+html.video #motion .court-box svg{width:calc(100vw - 540px)}
+html.video .fs-cap{font-size:34px;max-width:390px;top:40px}
+html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
+.modes button[aria-pressed="true"]{background:#C8102E;border-color:#C8102E;color:#fff}
+#walkBox{display:grid;gap:8px}
+.walk-head{font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05;color:#C8102E}
+.path-list .jt{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+.path-list .then{margin-top:4px;font-weight:600;color:var(--ink)}
+.path-list li.on .n{background:#C8102E}
+.path-list li.on{background:var(--accent-soft);border-color:#C8102E}
+</style><style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.goal{background:var(--ink);color:var(--bg);border-radius:10px;padding:18px;display:grid;gap:8px}
+.goal b{font-family:var(--display);font-size:22px;text-transform:uppercase;color:var(--accent)}
+.tl{display:grid;gap:10px}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;grid-template-columns:92px 1fr;gap:12px}
+@media (max-width:560px){.blk{grid-template-columns:1fr}}
+.blk .tm{font-family:var(--display);font-weight:800;font-size:20px;color:var(--accent)}
+.blk h3{font-size:24px;font-weight:800;text-transform:uppercase;line-height:1.05}
+.blk .where{font-weight:600;color:var(--muted);font-size:14px}
+.blk.coach{background:var(--chip)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+#cTabs button,#sTabs button{display:inline-flex;align-items:center;gap:6px}
+.talk{display:inline-block;background:var(--ink);color:var(--bg);font-family:var(--display);font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:4px;font-size:15px;margin-right:6px}
+.script{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.script li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.script li::before{content:counter(s);font-family:var(--display);font-weight:800;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+.dots{margin:0;padding-left:18px;display:grid;gap:2px;font-size:15px}
+.dl{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;margin:4px 6px 0 0}.dl.alt{background:var(--ink);color:var(--bg)}.daynav .dl{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+</style>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Log College basketball · Coaches' plan · 3 days · 55 players → 20</div>
+  <h1>Tryouts</h1>
+  <p class="lede">Four groups, four stations, the same four spots all three days. Buzzsaw waits until practice starts, so tryout time goes to things that show who can play. Each station is taught once on day 1, then gets one new piece each day, so we spend our time on reps instead of explaining. Then your 30 minutes of conditioning, rebounding and ball handling under pressure.</p>
+  <div class="daynav" role="group" aria-label="Jump to a day"><a class="dl" href="#day1">Day 1</a><a class="dl" href="#day2">Day 2</a><a class="dl" href="#day3">Day 3</a><a class="dl alt" href="tryout-sheets.pdf" target="_blank" rel="noopener">Print score sheets</a><a class="dl alt" href="station-cards.pdf" target="_blank" rel="noopener">Print station cards</a></div>
+  <div class="goal"><b>Why we're doing this</b><span>We're building a team that plays together in a system everyone knows: players who understand what's happening when they don't have the ball. So tryouts test more than shooting and dribbling. We're looking for kids who follow directions, see the floor, pass, talk and stay calm under pressure.</span></div>
+</header>
+
+<section id="setup">
+  <div class="sec-head"><div class="eyebrow">Before day 1</div><h2>Set it up</h2></div>
+  <div class="grid3">
+    <div class="card"><div class="cue">Check-in</div><h3>4 colors, numbers by arrival</h3><ul id="colorKey"></ul><p>Masking-tape number on the front and back. Same number all three days so the sheets match.</p></div>
+    <div class="card"><div class="cue">Who does what</div><h3>Coaches judge, helpers count</h3><ul><li><b>Coach 1:</b> station 1, Screen and cut (Main A). Rates following directions, screens, cutting and reading the defense, mid-range shot, talk.</li><li><b>Coach 2:</b> station 2, Compete (Side rim 4). Rates defense, toughness, seeing the open man, calm, talk. Also runs the clock and whistle.</li><li><b>Assistant 1:</b> station 3, Shooting machine (Main B). Reads the station card out loud and counts makes.</li><li><b>Assistant 2:</b> station 4, Handle and pass (Side 3 strip). Reads the card and counts times, passes and lost balls.</li></ul></div>
+    <div class="card"><div class="cue">Talk</div><h3>5 calls, taught day 1</h3><ul><li><b>"Ball!"</b> I'm guarding the ball.</li><li><b>"Shot!"</b> Shot is up, box out.</li><li><b>"Help!"</b> I'm in help.</li><li><b>"Screen left / right!"</b></li><li><b>A teammate's name</b> before every pass.</li></ul><p>Coach 2 can yell "Talk check!" any time. Every station has its own call.</p></div>
+  </div>
+  <div class="sec-head" style="margin-top:22px"><h2 style="font-size:clamp(26px,4vw,34px)">Gym map</h2><p>Four stations, one in each corner of the gym: Main A, Main B, Side rim 4 (using the 20-foot strip in front of it), and the strip by Side 3 (no rim). Side 1, Side 2 and the Side 3 rim aren't used.</p></div>
+  <div class="court-box" style="max-width:860px"><svg id="gym" viewBox="0 0 940 600" role="img" aria-label="Gym map with the four stations"></svg></div>
+</section>
+
+<section id="stations">
+  <div class="sec-head"><div class="eyebrow">Exact dots, exact words</div><h2>The 4 stations</h2><p>Pick a station and a day and watch it run. Put a floor dot on every orange circle. The leader reads the teach steps out loud the first time each group arrives, then runs it. Every station has levels. Pick a level to see it run: kids move up a level when they do it right.</p></div>
+  <div class="tabs" id="sTabs" role="group" aria-label="Pick a station"></div>
+  <div class="toggles" id="sDay" style="margin-top:10px"></div>
+  <div class="toggles" id="sLvWrap" style="margin-top:10px"><label for="sLv" style="font-weight:700;margin-right:6px">Level:</label><select id="sLv" style="font:inherit;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"></select><span id="sLvD" style="margin-left:8px;color:var(--muted)"></span></div>
+  <div class="stage" style="margin-top:14px">
+    <div class="left-col">
+      <div class="court-box"><svg id="sSvg" viewBox="0 0 400 300" role="img" aria-label="Animated station drill"></svg></div>
+      <p class="drill-cap" id="sCap" style="font-weight:600"></p>
+      <div class="controls" id="sCtl"><button class="primary" id="sPlay" type="button">Pause</button><button id="sStep" type="button">Step ▶</button><button id="sSlow" type="button">Speed: Normal</button></div>
+      <div id="sBuzz" class="card" style="display:none"><div class="cue">Watch it move</div><p>Station 1 is the Buzzsaw itself. The animation, the stages and the tap-your-line part are on the Buzzsaw page.</p><p><a class="dl" id="sBuzzBuild" href="../buzzsaw/#build">Watch this stage</a><a class="dl" href="../buzzsaw/#myline">What do I do? (tap your line)</a></p></div>
+      <div class="key"><span><i style="background:#FF8A1F"></i>Floor dot</span><span><i style="background:#1B2A4A"></i>Offense / active</span><span><i style="background:#C8102E"></i>Defense / hit stick</span><span><i style="background:#8C95A5"></i>Waiting</span><span><i style="background:#131A26;border-radius:3px"></i>Leader</span><span>- - Pass · — Move · 〰 Dribble · ··· Rotate</span></div>
+    </div>
+    <div class="panel">
+      <div class="now"><div class="tag" id="sTag"></div><h3 id="sTitle"></h3><p id="sPlace" style="min-height:0;font-weight:600"></p></div>
+      <div><div class="cue" id="sDotsH"></div><ul class="dots" id="sDots"></ul></div>
+      <div class="card" style="padding:12px;gap:6px"><div class="cue">Teach it (say this)</div><ol class="script" id="sTeach"></ol></div>
+      <div><div class="cue">Run it</div><p id="sRun"></p></div>
+      <p><span class="talk">Talk</span><span id="sTalk"></span></p>
+      <div class="card" style="padding:12px;gap:4px;border-color:var(--teal)"><div class="cue" style="color:var(--teal)" id="sJudgeH"></div><p id="sJudge" style="font-weight:600"></p></div>
+      <p class="eq" id="sEq" style="font-size:14px;color:var(--muted)"></p>
+    </div>
+  </div>
+  <div id="yWrap">
+  <div class="sec-head" style="margin-top:26px"><div class="eyebrow">Confused at this station? Tap your spot</div><h2 style="font-size:clamp(28px,4vw,38px)">What do I do here?</h2><p>Tap where you're standing. You're the red-circled player. The list tells you what to do and where you go next.</p></div>
+  <div class="tabs" id="yTabs" role="group" aria-label="Pick your spot"></div>
+  <div class="stage" style="margin-top:14px">
+    <div class="court-box"><svg id="ySvg" viewBox="0 0 400 300" role="img" aria-label="Your job at this station"></svg></div>
+    <div class="panel"><div class="now"><div class="tag" id="yTag"></div><h3 id="yTitle"></h3></div><ol class="path-list" id="yList"></ol><div class="controls"><button class="primary" id="yPlay" type="button">Pause</button><button id="yRe" type="button">Start over</button></div></div>
+  </div></div>
+</section>
+
+<section id="days">
+  <div class="sec-head"><div class="eyebrow">The 90 minutes</div><h2>Day by day</h2><p>Every group starts at a different station and goes 1 → 2 → 3 → 4. Coach 2 blows one whistle to switch, and the whole color moves together.</p></div>
+  <div class="tabs" id="dTabs" role="group" aria-label="Pick the day"></div>
+  <p id="dTheme" style="margin:12px 0;font-weight:600"></p>
+  <div class="tl" id="dBlocks"></div>
+</section>
+
+<section id="mycolor">
+  <div class="sec-head"><div class="eyebrow">Confused? Tap your color</div><h2>Where do I go?</h2><p>Tap your pinny color and the day. The map shows where your group goes for each block, and the list tells you what to do there and where you go next.</p></div>
+  <div class="tabs" id="cTabs" role="group" aria-label="Pick your color"></div>
+  <div class="toggles" id="cDay" style="margin-top:10px"></div>
+  <div class="stage" style="margin-top:14px">
+    <div class="court-box"><svg id="cGym" viewBox="0 0 940 600" role="img" aria-label="Gym map showing where your color goes"></svg></div>
+    <div class="panel">
+      <div class="now"><div class="tag" id="cTag"></div><h3 id="cTitle"></h3></div>
+      <ol class="path-list" id="cList"></ol>
+      <div class="controls"><button class="primary" id="cPlay" type="button">Pause</button><button id="cRe" type="button">Start over</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="sec-head"><div class="eyebrow">Day 2 and day 3</div><h2>Game time: what we're looking for</h2><p>Two games at once on the short courts: Short court 1 (Side 1 ↔ Side 3) and Short court 2 (Side 2 ↔ Side 4). Each coach stands at one court with the game checklist. Each assistant stands next to a coach and counts rebounds, turnovers and points. Colors only play their own color, so kids play with and against players at their level.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="cue">Coach's checklist (tally marks)</div><h3>Does he play our way?</h3><ul>
+      <li><b>Cuts:</b> cuts hard to the rim after passing, goes backdoor when overplayed.</li>
+      <li><b>Screens:</b> sets real screens (stops, wide base) and yells "Screen!"</li>
+      <li><b>Spacing:</b> fills the open spot instead of standing next to the ball.</li>
+      <li><b>Passing:</b> makes the extra pass, sees the open man, no forced passes.</li>
+      <li><b>Good shot / bad shot:</b> layups and open shots in his range (+), rushed or contested (−).</li>
+      <li><b>Defense:</b> talks (Ball, Help, Screen), helps, closes out, sprints back.</li>
+      <li><b>Calm:</b> doesn't panic against pressure. No wild drives into three defenders.</li></ul></div>
+    <div class="card"><div class="cue">Game rules that show it</div><h3>Make them play together</h3><ul>
+      <li>Basket off a cut or a screen = <b>3 points</b>. Any other basket = 2.</li>
+      <li><b>3 dribbles max</b>, then pass or shoot (a layup on a fast break is fine).</li>
+      <li>No jump shot until <b>3 passes</b> (layups any time).</li>
+      <li>Defense has to talk. Coach can give the ball away for a silent defense.</li>
+      <li>Subs in at the halfway whistle so everyone plays.</li></ul>
+      <p style="margin-top:6px"><b>Assistants count:</b> rebounds, turnovers and points for each number on the court. Numbers only.</p></div>
+  </div>
+</section>
+
+<section id="regroup">
+  <div class="sec-head"><div class="eyebrow">After day 1 and after day 2</div><h2>Regroup by level</h2><p>Day 1 colors are random (by arrival). After day 1, the score sheets put kids with players at their level, so a good player isn't stuck with a teammate who keeps turning it over, and you can put the best against the best.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="cue">Step 1 · staff huddle</div><h3>Add up a day score</h3><p>On the totals sheet, for every player:</p><ul><li>Coach 1's boxes (5 × 1–5)</li><li>+ Coach 2's boxes (5 × 1–5)</li><li>+ dribble level (1–7)</li><li>+ shooting level (1–7)</li></ul><p>That's the day score (top possible: 64).</p></div>
+    <div class="card"><div class="cue">Step 2 · rank and split</div><h3>Four groups by level</h3><ul><li>Top 14 → <span class="swatch" style="background:#C8102E"></span><b>Red</b></li><li>Next 14 → <span class="swatch" style="background:#1F5FBF"></span><b>Blue</b></li><li>Next 14 → <span class="swatch" style="background:#1E9E5A"></span><b>Green</b></li><li>Last 13 → <span class="swatch" style="background:#D9A400"></span><b>Gold</b></li></ul><p>Numbers stay the same. Only the pinny color changes. Write it on the regroup sheet and tape it by the door.</p></div>
+    <div class="card"><div class="cue">Step 3 · eye test</div><h3>Coaches can move a kid</h3><p>The numbers don't see everything. A coach can move any kid up or down one group, like a great player who had a bad shooting day.</p><p><b>After day 2:</b> do it again with day 1 + day 2 scores and the 4-on-4 checklist. Kids who dominated their group move up, and kids who struggled move down. Mark K / B / C, and the bubble kids play in rounds 5 and 6 on day 3.</p></div>
+  </div>
+</section>
+
+<section id="eval">
+  <div class="sec-head"><div class="eyebrow">Keeping track of 55 kids</div><h2>Sheets and station cards</h2><p>Print a set of score sheets each day. Print the station cards once and put them in sheet protectors so the assistants can read the teach steps word for word.</p></div>
+  <div class="grid2">
+    <div class="card"><div class="cue">Coaches' sheets</div><h3>Judge it, 1 to 5</h3><ul><li><b>1</b> Not yet. <b>3</b> Solid, could play for us. <b>5</b> One of the best in the gym.</li><li>Coach 1: Follows directions · Screens · Cuts and reads · Mid-range shot · Talk.</li><li>Coach 2: Defense · Tough · Sees the open man · Calm · Talk.</li><li>Notes: + for something you liked, − for a concern.</li></ul></div>
+    <div class="card"><div class="cue">Assistants' sheets</div><h3>Just count</h3><ul><li>Assistant 1: makes in round 1 and round 2, and a check if he yelled "Shot!" as the caller.</li><li>Assistant 2: day 1 highest dribble level done clean (1–7), day 2 good passes, day 3 highest level against the hit sticks and lost balls.</li><li>No judging. Just numbers they can see.</li></ul><p><a class="dl" href="tryout-sheets.pdf" target="_blank" rel="noopener">Print the score sheets</a><a class="dl" href="station-cards.pdf" target="_blank" rel="noopener">Print the station cards</a></p></div>
+  </div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><div class="cue">After each day</div><h3>10-minute staff huddle</h3><p>Copy everyone's numbers onto the totals sheet and mark every player <b>K</b> (keep), <b>B</b> (bubble) or <b>C</b> (likely cut). Write down the bubble numbers you need to see again.</p></div>
+    <div class="card"><div class="cue">Day 3</div><h3>Bubble vs bubble</h3><p>Coaches build the half-court teams so bubble players go head to head. The last 12 minutes are a full-court game with bubble players only.</p></div>
+    <div class="card"><div class="cue">Picking 20</div><h3>Build a team, not a list</h3><p>Use the Final 20 sheet: guards who handle pressure, bigs who rebound, and at least 4 or 5 kids who talk and pass. Ties go to the kid who follows directions, talks and stays calm.</p></div>
+  </div>
+  <div class="notes" style="margin-top:16px">
+    <div class="notes-head"><label for="coachNotes">Coach's notes</label><span id="notesStatus" class="notes-status"></span></div>
+    <textarea id="coachNotes" rows="5" placeholder="Type your tryout notes…"></textarea>
+  </div>
+</section>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const COLORS=[{n:"Red",c:"#C8102E",r:"1–14"},{n:"Blue",c:"#1F5FBF",r:"15–28"},{n:"Green",c:"#1E9E5A",r:"29–42"},{n:"Gold",c:"#D9A400",r:"43–55"}];
+/* ---- stations: same 4 spots all three days, one new wrinkle each day ---- */
+const STN=[
+ {key:"1",name:"Screen and cut",place:"Main A (main basket, left end)",loc:"MA",lead:"Coach 1",leadType:"coach",rim:true,
+  eq:"Floor dots, hit pad, 3 balls",
+  rate:"Follows directions · Sets real screens · Cuts and reads the defense · Mid-range shot · Talk",
+  days:[
+   {title:"Get open: V-cut, catch, mid-range",talk:"Passer says the cutter's name before the pass",lvset:"cut1",
+    dots:[{p:[160,222],l:"P",c:"Passer line (has the balls)"},{p:[360,204],l:"W",c:"Wing line"},{p:[322,132],l:"C",c:"Catch spot (mid-range)"}],
+    stacks:[{from:[160,222],d:[0,1]},{from:[360,204],d:[0,1]}],
+    teach:["\"Walk your man toward the rim, then explode back out to the C dot with your hands up. That's a V-cut.\" Show it with the first player.","\"Passer, say his name, then hit him on the catch. Catch on two feet, square up, shoot.\"","\"Shooter gets his own rebound and goes to the back of the passer line. Passer goes to the back of the wing line.\""],
+    run:"Fast reps. Fix lazy cuts (no change of speed), catching on the move, and passes without a name.",goal:"Every cut has a change of speed and every catch is on two feet"},
+   {title:"Downscreens: pop and curl",talk:"Screener yells the cutter's name and \"Screen!\"",lvset:"down",
+    dots:[{p:[150,222],l:"P",c:"Passer line (has the balls)"},{p:[340,150],l:"S",c:"Screener line"},{p:[262,74],l:"C",c:"Cutter line (on the block)"},{p:[282,100],l:"X",c:"Where the screen is set"}],
+    stacks:[{from:[150,222],d:[0,1]},{from:[340,150],d:[1,0]},{from:[262,74],d:[1,0]}],
+    teach:["\"Screener, come down and set a screen at the X dot: stop, feet wide, yell his name and 'Screen!'\" Show it.","\"Cutter, walk your man into the paint, wait for the screen, then come off it shoulder to shoulder.\"","\"Rotate: passer → screener line, screener → cutter line, cutter gets his rebound → passer line.\""],
+    run:"Start with the pop, then the curl. Stop and fix moving screens and cutters who leave before the screen is set.",goal:"Real screens (feet set) and cutters who wait for them"},
+   {title:"Live downscreen: 2-on-2 + a passer",talk:"Defense: \"Screen left / right!\" Offense: names",lvset:"down3",
+    dots:[{p:[150,222],l:"P",c:"Passer line"},{p:[340,150],l:"S",c:"Screener line"},{p:[262,74],l:"C",c:"Cutter line"},{p:[282,100],l:"X",c:"Screen spot"}],
+    stacks:[{from:[150,222],d:[0,1]},{from:[340,150],d:[1,0]},{from:[262,74],d:[1,0]}],
+    teach:["\"Same downscreen, but now two defenders guard the screener and the cutter.\"","\"Defense has to talk: 'Screen left!' 'Screen right!' Cutter, read your man: trails you = curl, goes under = pop.\"","\"Rotate: screener and cutter stay on as defense, defense goes to the back of the lines, passer goes to the back of his line.\""],
+    run:"Live to a score or stop. Coach freezes it to ask the cutter what he read.",goal:"Cutters make the right read; defense talks every screen"}]},
+ {key:"2",name:"Compete",place:"Side rim 4 (uses the 20-foot strip in front of it)",loc:"S4",lead:"Coach 2",leadType:"coach",rim:true,
+  eq:"Floor dots, hit sticks, 2 balls",
+  rate:"Defense (stance, closeout) · Physical and tough · Sees the open man · Calm · Talk",
+  days:[
+   {title:"Closeout and 1-on-1",talk:"\"Ball! Ball!\" on every closeout",
+    dots:[{p:[200,222],l:"O",c:"Offense line"},{p:[262,92],l:"D",c:"Defense line (holds a hit stick)"}],
+    stacks:[{from:[200,222],d:[0,1]},{from:[262,92],d:[1,0]}],
+    arrows:[{k:"pass",pts:[[262,92],[200,210]]},{k:"cut",pts:[[262,92],[214,180]]}],
+    teach:["\"D passes to O, then closes out: chop your feet, hit stick up high, yell 'Ball! Ball!'\" Show it with the first 2 players.","\"D drops the stick. Now it's live 1-on-1. Two dribbles max.\"","\"Score or stop, then switch: O goes to the back of the D line, D goes to the back of the O line.\""],
+    run:"Fast reps. Stop and fix bad closeouts (running past the shooter, no high hand, no call).",goal:"Every closeout has a call and a high hand"},
+   {title:"2-on-2 pass and cut",talk:"\"Ball!\" \"Help!\" on defense, \"Backdoor!\" on offense",
+    dots:[{p:[165,222],l:"O1",c:"Top (offense line)"},{p:[330,150],l:"O2",c:"Wing (offense line)"},{p:[172,196],l:"X",c:"Defender on the top"},{p:[318,128],l:"X",c:"Defender on the wing"}],
+    stacks:[{from:[165,222],d:[0,1]},{from:[330,150],d:[1,0]}],
+    arrows:[{k:"pass",pts:[[165,222],[318,156]]},{k:"cut",pts:[[165,222],[190,150],[214,64]]}],
+    teach:["\"O1 passes to O2 and cuts to the rim. That's a give and go.\" Walk it.","\"If your defender is overplaying you, cut behind him. That's a backdoor.\" Walk it.","\"Defense calls 'Ball!' and 'Help!'. Live, but you can only score off a cut.\""],
+    run:"Live. Offense rotates to defense, defense to the back of the offense lines.",goal:"Defense talks every pass; offense scores off cuts"},
+   {title:"3-on-3 scramble",talk:"\"I got ball!\" \"I got (name)!\"",
+    dots:[{p:[200,226],l:"O",c:"Offense top"},{p:[70,150],l:"O",c:"Offense left wing"},{p:[330,150],l:"O",c:"Offense right wing"},{p:[150,72],l:"D",c:"Defense starts"},{p:[200,92],l:"D",c:"Defense starts"},{p:[250,72],l:"D",c:"Defense starts"}],
+    stacks:[{from:[365,250],d:[1,0]}],
+    teach:["\"Coach throws the ball to any offensive player. Defense sprints out and matches up.\"","\"Defense yells who they've got: 'I got ball!' 'I got Mike!'\"","\"Offense has to make 2 passes before a shot. Stay calm and find the open man.\""],
+    run:"Live to a score or stop, then the next 6 come on. Coach throws from the side.",goal:"Defense matched up and talking in 2 seconds"}]},
+ {key:"3",name:"Shooting machine",place:"Main B (main basket, right end)",loc:"MB",lead:"Assistant 1",leadType:"asst",rim:true,
+  eq:"Shooting machine (set to pass to dots 1, 2 and 3), floor dots, stopwatch",
+  count:"Makes in round 1 and round 2 (out of 8 each). Check if he yelled \"Shot!\" when he was the caller.",
+  days:[
+   {title:"Catch and shoot",talk:"Caller yells \"Shot!\" every time the ball goes up",
+    dots:[{p:[105,150],l:"1",c:"Shooting spot"},{p:[200,196],l:"2",c:"Shooting spot"},{p:[295,150],l:"3",c:"Shooting spot"},{p:[200,262],l:"S",c:"Caller (next up)"}],
+    stacks:[{from:[200,262],d:[1,0]}],machine:true,
+    teach:["Read this: \"The machine passes to dots 1, 2 and 3. Move to the next dot after every shot. Catch, square up, shoot.\"","\"8 shots, then go to the back of the line. You'll go twice.\"","\"The player on the S dot is the caller. Yell 'Shot!' every time the ball goes up. I count your makes.\""],
+    run:"Shooter takes 8, caller becomes the shooter, next player steps on the S dot.",goal:"Count every make"},
+   {title:"One-dribble pull-up",talk:"Caller yells \"Shot!\"",
+    dots:[{p:[105,150],l:"1",c:"Catch here"},{p:[200,196],l:"2",c:"Catch here"},{p:[295,150],l:"3",c:"Catch here"},{p:[200,262],l:"S",c:"Caller (next up)"}],
+    stacks:[{from:[200,262],d:[1,0]}],machine:true,arrows:[{k:"drib",pts:[[105,150],[132,128]]},{k:"drib",pts:[[200,196],[200,164]]},{k:"drib",pts:[[295,150],[268,128]]}],
+    teach:["Read this: \"Same dots as yesterday. Now catch, jab, one hard dribble toward the rim, pull up and shoot.\"","\"8 shots, twice through.\"","\"Caller yells 'Shot!'. I count your makes.\""],
+    run:"Same rotation as day 1.",goal:"Count every make"},
+   {title:"25-second make-it challenge",talk:"Whole line counts the makes out loud",
+    dots:[{p:[105,150],l:"1",c:"Spot"},{p:[200,196],l:"2",c:"Spot"},{p:[295,150],l:"3",c:"Spot"},{p:[200,262],l:"S",c:"Next up"}],
+    stacks:[{from:[200,262],d:[1,0]}],machine:true,arrows:[{k:"cut",pts:[[105,150],[200,196]]},{k:"cut",pts:[[200,196],[295,150]]}],
+    teach:["Read this: \"25 seconds. The machine feeds you fast. Move dot to dot after every shot.\"","\"Everybody in line counts the makes out loud.\"","\"I write down how many you made.\""],
+    run:"One shooter at a time, 25 seconds each.",goal:"Count every make"}]},
+ {key:"4",name:"Handle and pass",place:"Side 3 strip (no rim, between the court and the wall)",loc:"S3",lead:"Assistant 2",leadType:"asst",rim:false,
+  eq:"Floor dots, floor sticks, heavy balls, pop-up defenders, hit sticks, stopwatch",
+  count:"Day 1: highest clean level. Day 2: his triangle's best pass count. Day 3: highest clean level vs hit sticks + lost balls.",
+  days:[
+   {title:"Dribble course",talk:"Yell the number of fingers before you turn",
+    dots:[{p:[70,80],l:"S",c:"Start lane 1"},{p:[70,200],l:"S",c:"Start lane 2"},{p:[360,80],l:"T",c:"Turn"},{p:[360,200],l:"T",c:"Turn"}],
+    stacks:[{from:[70,80],d:[-1,0]},{from:[70,200],d:[-1,0]}],sticks:[[130,80],[180,80],[230,80],[280,80],[130,200],[180,200],[230,200],[280,200]],helper:[215,140],
+    arrows:[{k:"drib",pts:[[86,80],[130,64],[180,96],[230,64],[280,96],[344,80]]},{k:"drib",pts:[[86,200],[130,184],[180,216],[230,184],[280,216],[344,200]]}],
+    levels:true,teach:["Read this: \"Two at a time. Do your level's move at every stick. At the turn dot, I hold up fingers: yell the number. Speed dribble back.\"","\"Everyone starts at Level 1. A clean run means no lost ball and you yelled the number. Clean run? Next time, go up one level.\"","\"I write down the highest level you did clean.\""],
+    run:"Two racers at a time. Each player moves up a level after every clean run.",goal:"Write each player's highest clean level"},
+   {title:"Pop-up passing",talk:"Say the teammate's name before every pass",
+    dots:[{p:[80,90],l:"",c:""},{p:[42,200],l:"",c:""},{p:[118,200],l:"",c:""},{p:[200,90],l:"",c:""},{p:[162,200],l:"",c:""},{p:[238,200],l:"",c:""},{p:[320,90],l:"",c:""},{p:[282,200],l:"",c:""},{p:[358,200],l:"",c:""}],
+    popups:[[80,160],[200,160],[320,160]],helper:[372,262],
+    arrows:[{k:"pass",pts:[[80,90],[45,186]]},{k:"pass",pts:[[42,200],[104,200]]},{k:"pass",pts:[[118,200],[84,104]]}],
+    teach:["Read this: \"3 players to a triangle. A pop-up stands in the middle.\" (4 triangles; the extra 2 players sub in.)","\"Pass around the pop-up: bounce pass or push pass. Say the teammate's name BEFORE every pass. No name, no pass.\"","\"45-second rounds. I count the good passes for each triangle.\""],
+    run:"45-second rounds, then switch who's in.",goal:"Write each triangle's best count next to its players"},
+   {title:"Pressure handle",talk:"Name before the pass at the end",
+    dots:[{p:[50,80],l:"S",c:"Start"},{p:[50,200],l:"S",c:"Start"},{p:[370,80],l:"P",c:"Teammate to pass to"},{p:[370,200],l:"P",c:"Teammate to pass to"}],
+    stacks:[{from:[50,80],d:[0,-1]},{from:[50,200],d:[0,1]}],hitd:[[160,96],[250,64],[160,216],[250,184]],
+    arrows:[{k:"drib",pts:[[66,80],[300,80]]},{k:"pass",pts:[[300,80],[356,80]]},{k:"drib",pts:[[66,200],[300,200]]},{k:"pass",pts:[[300,200],[356,200]]}],
+    levels:true,teach:["Read this: \"Dribble down your lane. Two defenders swipe hit sticks at the BALL, never the body. Do your level's move at each hit stick.\"","\"At the end, pick it up, say your teammate's name and pass it to him on the P dot.\"","\"Start at the highest level you did clean yesterday. Clean run? Go up one. I count every lost ball.\""],
+    run:"Rotate: dribbler → hit stick → P dot → back of the line.",goal:"Tally lost balls for every player"}]}];
+const LEVELS=[{n:"Level 1 · Basic",d:"Switch hands (crossover) at every stick",m:["CROSS","CROSS","CROSS","CROSS"]},
+ {n:"Level 2 · Medium",d:"Between the legs at every stick",m:["TWEEN","TWEEN","TWEEN","TWEEN"]},
+ {n:"Level 3 · Advanced",d:"Mix it: between, behind, cross",m:["TWEEN","BEHIND","CROSS","BEHIND"]},
+ {n:"Level 4 · Float",d:"Float (in-and-out) at every stick",m:["FLOAT","FLOAT","FLOAT","FLOAT"]},
+ {n:"Level 5 · Cross-tween",d:"Crossover into between the legs",m:["CROSS-TWEEN","CROSS-TWEEN","CROSS-TWEEN","CROSS-TWEEN"]},
+ {n:"Level 6 · Tween-hesi-cross",d:"Between the legs, hesitation, crossover",m:["TWEEN-HESI-CROSS","TWEEN-HESI-CROSS","TWEEN-HESI-CROSS","TWEEN-HESI-CROSS"]},
+ {n:"Level 7 · Tween-hesi-behind-behind",d:"Between the legs, hesitation, behind the back twice",m:["TWEEN-HESI-BEHIND-BEHIND","TWEEN-HESI-BEHIND-BEHIND","TWEEN-HESI-BEHIND-BEHIND","TWEEN-HESI-BEHIND-BEHIND"]}];
+const DAYS=[
+ {d:1,theme:"Day 1: learn the 4 stations. Every station starts with its leader teaching it.",blocks:[
+  {t:"0:00",dur:8,name:"Warm-up and the 5 talk calls",loc:"BASE",what:"Line up by color on the Main A baseline. Dynamic warm-up led by Coach 2, then learn the 5 talk calls."},
+  {t:"0:08",dur:4,name:"Station walk",loc:"WALK",what:"Whole group walks to each station. The leader shows the dots and says the job in one sentence."},
+  {t:"0:12",dur:72,name:"4 stations × 18 minutes",rot:true,split:"3 teach · 13 work · 2 move"},
+  {t:"1:24",dur:6,name:"Wrap-up",loc:"BASE",what:"Water. Talk check quiz. Coach says what's new tomorrow."},
+  {t:"1:30",dur:30,name:"Coach's 30 minutes",coach:true,loc:"MAIN",what:"Conditioning, rebounding and ball handling under pressure."}]},
+ {d:2,theme:"Day 2: new colors by level (see the regroup list), same 4 stations with one new thing each, then 4-on-4 games against players at your level.",blocks:[
+  {t:"0:00",dur:8,name:"New colors + warm-up",loc:"BASE",what:"Find your number on the regroup list by the door and get your new pinny color. Line up by color. Warm-up, then Coach 2 yells \"Talk check!\""},
+  {t:"0:08",dur:4,name:"What's new today",loc:"BASE",what:"Coach 1 tells the whole group the one new thing at each station."},
+  {t:"0:12",dur:60,name:"4 stations × 15 minutes",rot:true,split:"2 teach · 11 work · 2 move"},
+  {t:"1:12",dur:16,name:"4-on-4 games",games:[{t:"1:12",dur:8,c:["C1","C2","WAIT","WAIT"],n:"Round 1"},{t:"1:20",dur:8,c:["WAIT","WAIT","C1","C2"],n:"Round 2"}],what:"Your color plays your color: 3 teams of 4, 4-minute games, winner stays. Coaches watch with the game checklist."},
+  {t:"1:28",dur:2,name:"Wrap-up",loc:"BASE",what:"Water. Tomorrow: more games."},
+  {t:"1:30",dur:30,name:"Coach's 30 minutes",coach:true,loc:"MAIN",what:"Conditioning, rebounding and ball handling under pressure."}]},
+ {d:3,theme:"Day 3: colors updated by level again. Quick stations, then 50 minutes of 5-on-5 on the two short courts, two games at once.",blocks:[
+  {t:"0:00",dur:8,name:"New colors + warm-up",loc:"BASE",what:"Check the regroup list for your color. Warm-up and talk check."},
+  {t:"0:08",dur:32,name:"4 stations × 8 minutes",rot:true,split:"1 refresh · 6 work · 1 move"},
+  {t:"0:40",dur:50,name:"5-on-5 games",games:[{t:"0:40",dur:8,c:["C1","C2","WAIT","WAIT"],n:"Round 1"},{t:"0:48",dur:8,c:["WAIT","WAIT","C1","C2"],n:"Round 2"},{t:"0:56",dur:8,c:["C1","C2","WAIT","WAIT"],n:"Round 3: new teams"},{t:"1:04",dur:8,c:["WAIT","WAIT","C1","C2"],n:"Round 4: new teams"},{t:"1:12",dur:9,c:["CALL","CALL","CALL","CALL"],n:"Round 5: bubble games"},{t:"1:21",dur:9,c:["CALL","CALL","CALL","CALL"],n:"Round 6: last looks"}],what:"Your color plays your color, 5-on-5, subs in at the halfway whistle. Rounds 5 and 6: coaches call the bubble players and anyone they still need to see."},
+  {t:"1:30",dur:30,name:"Coach's 30 minutes",coach:true,loc:"MAIN",what:"Conditioning, rebounding and ball handling under pressure."}]}];
+
+/* ---- gym map ---- */
+const LOC={MA:{p:[150,250],n:"Main A"},MB:{p:[800,250],n:"Main B"},S4:{p:[690,500],n:"Side rim 4"},S3:{p:[220,500],n:"Side 3 strip"},BASE:{p:[70,250],n:"Main A baseline, lined up by color"},C1:{p:[250,360],n:"Short court 1 (Side 1 ↔ Side 3)"},C2:{p:[690,360],n:"Short court 2 (Side 2 ↔ Side 4)"},WAIT:{p:[70,110],n:"Waiting: sit by color along the end lines, watch and talk"},CALL:{p:[470,262],n:"Short court 1 or 2 if the coach calls your number"},WALK:{p:[470,250],n:"Walk with the whole group"},SCRIM:{p:[470,250],n:"Main A or Main B (coach calls your number)"},MAIN:{p:[470,250],n:"Main court"}};
+function drawGym(svg){const W="#FFFBF3",F="Barlow Condensed, sans-serif";el("rect",{x:0,y:0,width:940,height:600,fill:"#B9B2A6",rx:8},svg);
+  el("rect",{x:20,y:20,width:900,height:40,fill:"#8F877A"},svg);const t0=el("text",{x:470,y:46,"text-anchor":"middle",fill:"#fff","font-family":F,"font-weight":800,"font-size":15},svg);t0.textContent="WALL · only about 1 foot of room on this side";
+  el("rect",{x:40,y:60,width:860,height:400,fill:"#E3BA82"},svg);el("rect",{x:40,y:462,width:860,height:104,fill:"#D9C9A8"},svg);el("rect",{x:20,y:566,width:900,height:22,fill:"#8F877A"},svg);
+  const t1=el("text",{x:470,y:582,"text-anchor":"middle",fill:"#fff","font-family":F,"font-weight":800,"font-size":13},svg);t1.textContent="WALL";
+  const ts=el("text",{x:890,y:478,"text-anchor":"end",fill:"#6B5A3E","font-family":F,"font-weight":700,"font-size":14},svg);ts.textContent="↕ about 20 ft to the wall";
+  const g=el("g",{fill:"none",stroke:W,"stroke-width":3},svg);el("rect",{x:40,y:60,width:860,height:400},g);el("line",{x1:470,y1:60,x2:470,y2:460},g);el("circle",{cx:470,cy:260,r:48},g);
+  el("rect",{x:40,y:200,width:150,height:120,fill:"#CF9A5C"},g);el("rect",{x:750,y:200,width:150,height:120,fill:"#CF9A5C"},g);el("path",{d:"M40 80 Q 300 260 40 440"},g);el("path",{d:"M900 80 Q 640 260 900 440"},g);
+  const d=el("g",{fill:"none",stroke:W,"stroke-width":2,"stroke-dasharray":"6 6",opacity:.8},svg);[250,690].forEach(x=>{el("rect",{x:x-50,y:60,width:100,height:80},d);el("rect",{x:x-50,y:486,width:100,height:80},d);});
+  const rim=(x,y,dir,used)=>{const o=used?1:.35;if(dir==="h"){el("line",{x1:x,y1:y-22,x2:x,y2:y+22,stroke:"#fff","stroke-width":5,opacity:o},svg);el("circle",{cx:x+(x<470?12:-12),cy:y,r:8,fill:"none",stroke:"#E8601C","stroke-width":3,opacity:o},svg);}else{el("line",{x1:x-22,y1:y,x2:x+22,y2:y,stroke:"#fff","stroke-width":5,opacity:o},svg);el("circle",{cx:x,cy:y+(y<300?12:-12),r:8,fill:"none",stroke:"#E8601C","stroke-width":3,opacity:o},svg);}};
+  rim(52,260,"h",1);rim(888,260,"h",1);rim(250,64,"v",0);rim(690,64,"v",0);rim(250,562,"v",0);rim(690,562,"v",1);
+  const lab=(x,y,t,o,a)=>{const e=el("text",{x,y,"text-anchor":a||"middle",fill:"#3A2A18",opacity:o||1,"font-family":F,"font-weight":800,"font-size":15},svg);e.textContent=t;};
+  lab(110,190,"MAIN A");const sc=(x,t)=>{const e=el("text",{x,y:405,"text-anchor":"middle",fill:"#3A2A18",opacity:.45,"font-family":F,"font-weight":800,"font-size":13},svg);e.textContent=t;};sc(250,"SHORT COURT 1");sc(690,"SHORT COURT 2");lab(830,190,"MAIN B");lab(310,84,"SIDE 1 (games only)",.55,"start");lab(750,84,"SIDE 2 (games only)",.55,"start");lab(310,556,"SIDE 3 rim (games only)",.55,"start");lab(750,556,"SIDE 4",1,"start");}
+function stationBadges(g){STN.forEach(s=>{const p=LOC[s.loc].p,b=el("g",{transform:`translate(${p[0]},${p[1]})`},g);el("circle",{r:26,fill:"#131A26",stroke:"#fff","stroke-width":3},b);
+  const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":26},b);t.textContent=s.key;
+  const n=el("text",{y:42,"text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":15,stroke:"#E3BA82","stroke-width":3,"paint-order":"stroke"},b);n.textContent=(s.name+" · "+s.lead).toUpperCase();});}
+
+/* ---- station dot diagram ---- */
+function drawStation(svg,s,di,anim){const D=s.days[di];svg.innerHTML="";const F="Barlow Condensed, Arial Narrow, sans-serif";
+  const defs=el("defs",{},svg);[["a","#1B2A4A"],["p","#131A26"]].forEach(([n,c])=>{const m=el("marker",{id:svg.id+n,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:5,markerHeight:5,orient:"auto"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:c},m);});
+  el("rect",{x:0,y:0,width:400,height:300,fill:s.rim?"#E3BA82":"#D9C9A8",rx:6},svg);
+  if(s.rim){el("rect",{x:0,y:0,width:400,height:10,fill:"#8F877A"},svg);const g=el("g",{fill:"none",stroke:"#FFFBF3","stroke-width":2.5},svg);el("rect",{x:150,y:10,width:100,height:130,fill:"#CF9A5C"},g);el("path",{d:"M150 140 A50 50 0 0 0 250 140"},g);el("path",{d:"M20 10 Q 200 330 380 10"},g);
+    el("line",{x1:180,y1:18,x2:220,y2:18,stroke:"#fff","stroke-width":4},svg);el("circle",{cx:200,cy:30,r:8,fill:"none",stroke:"#E8601C","stroke-width":3},svg);
+    const w=el("text",{x:8,y:24,fill:"#5B5247","font-family":F,"font-weight":700,"font-size":11},svg);w.textContent=(s.loc==="MA"||s.loc==="MB")?"BASELINE":"WALL";}
+  else{el("rect",{x:0,y:0,width:400,height:8,fill:"#FFFBF3"},svg);el("rect",{x:0,y:290,width:400,height:10,fill:"#8F877A"},svg);const a=el("text",{x:8,y:22,fill:"#5B5247","font-family":F,"font-weight":700,"font-size":11},svg);a.textContent="MAIN COURT SIDELINE";const b=el("text",{x:8,y:286,fill:"#5B5247","font-family":F,"font-weight":700,"font-size":11},svg);b.textContent="WALL";}
+  if(D.machine){el("rect",{x:180,y:44,width:40,height:24,rx:4,fill:"#444",stroke:"#fff","stroke-width":2},svg);const m=el("text",{x:200,y:60,"text-anchor":"middle",fill:"#fff","font-family":F,"font-weight":800,"font-size":11},svg);m.textContent="MACHINE";}
+  (D.sticks||[]).forEach(p=>el("rect",{x:p[0]-3,y:p[1]-14,width:6,height:28,rx:3,fill:"#F2C200",stroke:"#7A6200"},svg));
+  (D.popups||[]).forEach(p=>{el("path",{d:`M${p[0]} ${p[1]-16} L${p[0]+12} ${p[1]+12} L${p[0]-12} ${p[1]+12} Z`,fill:"#C8102E",stroke:"#fff","stroke-width":2},svg);});
+  const pts=a=>a.map(q=>q.join(" ")).join(" L");
+  if(!anim)(D.arrows||[]).forEach(A=>{let d;if(A.k==="drib"){d="";for(let i=1;i<A.pts.length;i++){const [x0,y0]=A.pts[i-1],[x1,y1]=A.pts[i],L=Math.hypot(x1-x0,y1-y0),n=Math.max(3,Math.round(L/10)),ux=(x1-x0)/L,uy=(y1-y0)/L;d+=(i===1?`M${x0} ${y0}`:"");for(let k=1;k<=n;k++){const t=k/n,s2=k===n?0:(k%2?1:-1)*4;d+=` L${x0+ux*L*t-uy*s2} ${y0+uy*L*t+ux*s2}`;}}}else d="M"+pts(A.pts);
+    el("path",{d,fill:"none",stroke:A.k==="pass"?"#131A26":"#1B2A4A","stroke-width":A.k==="drib"?2:3,"stroke-dasharray":A.k==="pass"?"7 6":"none","marker-end":`url(#${svg.id}${A.k==="pass"?"p":"a"})`},svg);});
+  if(!anim)(D.stacks||[]).forEach(S=>{for(let k=1;k<=3;k++){const q=[S.from[0]+S.d[0]*k*20,S.from[1]+S.d[1]*k*20];if(q[0]<6||q[0]>394||q[1]<6||q[1]>294)continue;el("circle",{cx:q[0],cy:q[1],r:7,fill:"#8C95A5",stroke:"#fff","stroke-width":1.5},svg);}});
+  if(!anim)(D.hitd||[]).forEach(p=>{el("circle",{cx:p[0],cy:p[1],r:10,fill:"#C8102E",stroke:"#fff","stroke-width":2},svg);el("line",{x1:p[0]+6,y1:p[1]-6,x2:p[0]+22,y2:p[1]-20,stroke:"#2BA84A","stroke-width":5,"stroke-linecap":"round"},svg);});
+  D.dots.forEach(o=>{el("circle",{cx:o.p[0],cy:o.p[1],r:12,fill:"#FF8A1F",stroke:"#7A3B00","stroke-width":2},svg);const t=el("text",{x:o.p[0],y:o.p[1]+1,"text-anchor":"middle","dominant-baseline":"central",fill:"#111","font-family":F,"font-weight":800,"font-size":o.l.length>1?10:13},svg);t.textContent=o.l;});
+  const lead=s.leadType==="coach"?(s.lead==="Coach 1"?"C1":"C2"):(s.lead==="Assistant 1"?"A1":"A2"),lp=D.helper||(s.rim?[372,272]:[372,150]);el("rect",{x:lp[0]-14,y:lp[1]-11,width:28,height:22,rx:4,fill:"#131A26"},svg);const lt=el("text",{x:lp[0],y:lp[1]+1,"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":F,"font-weight":800,"font-size":12},svg);lt.textContent=lead;}
+function dotList(D){const n=D.dots.length;const named=D.dots.filter(o=>o.c);return {n,list:named.map(o=>`<li><b>${o.l||"•"}</b> ${o.c}</li>`).join("")};}
+/* ---- levels for every station ---- */
+const SHOOT_LV=[{n:"Level 1 · Catch and shoot",d:"Catch, square up, shoot",m:[]},
+ {n:"Level 2 · Jab and shoot",d:"Catch, jab step, shoot",m:["JAB"]},
+ {n:"Level 3 · One-dribble pull-up",d:"Catch, one hard dribble, pull up",m:["1 DRIBBLE"]},
+ {n:"Level 4 · Jab, one-dribble pull-up",d:"Catch, jab, one hard dribble, pull up",m:["JAB","1 DRIBBLE"]},
+ {n:"Level 5 · Tween pull-up",d:"Catch, between the legs, pull up",m:["TWEEN"]},
+ {n:"Level 6 · Tween, tween, shot",d:"Catch, between the legs twice, shoot",m:["TWEEN","TWEEN"]},
+ {n:"Level 7 · Cross, step-back",d:"Catch, crossover, step-back jumper",m:["CROSS","STEP-BACK"]}];
+const C1_LV=[{n:"Level 1 · Closeout only",d:"Closeout with a call and a high hand. No live play yet."},
+ {n:"Level 2 · Closeout + 2 dribbles",d:"Closeout, then live 1-on-1, two dribbles max."},
+ {n:"Level 3 · Jab first, 3 dribbles",d:"Offense must jab or shot fake first, then live with three dribbles max."}];
+const C2_LV=[{n:"Level 1 · Give and go",d:"Pass to the wing and cut to the rim."},
+ {n:"Level 2 · Backdoor",d:"The wing's defender overplays, so the wing cuts backdoor and the top bounce-passes to him."},
+ {n:"Level 3 · Read it",d:"Defense picks: deny the wing (backdoor) or play off (give and go). Offense has to read it."}];
+const C3_LV=[{n:"Level 1 · 2 passes",d:"Make 2 passes before a shot."},
+ {n:"Level 2 · 3 passes",d:"Make 3 passes before a shot."},
+ {n:"Level 3 · 3 passes + a cut",d:"Make 3 passes, then score off a cut to the rim."}];
+const PASS_LV=[{n:"Level 1 · Name and pass",d:"Say the teammate's name, then pass around the pop-up."},
+ {n:"Level 2 · Fake, name, pass",d:"Pass fake to move the pop-up, say the name, then pass."},
+ {n:"Level 3 · Two balls",d:"Two balls in each triangle. Name before every pass, eyes up."}];
+const CUT_LV=[{n:"Level 1 · V-cut, catch and shoot",d:"V-cut to the C dot, catch on two feet, shoot."},
+ {n:"Level 2 · V-cut, one-dribble pull-up",d:"V-cut, catch, one hard dribble, pull-up jumper."},
+ {n:"Level 3 · Backdoor when denied",d:"Coach denies with a hit pad. Cutter plants and goes backdoor, passer bounces it."}];
+const DOWN_LV=[{n:"Level 1 · Pop",d:"Come off the screen and pop to the wing for a mid-range shot."},
+ {n:"Level 2 · Curl",d:"Curl tight around the screen toward the elbow for a mid-range shot or layup."},
+ {n:"Level 3 · Read it",d:"A defender chases the cutter. Trails you = curl. Goes under = pop."}];
+const DOWN3_LV=[{n:"Level 1 · Half-speed defense",d:"Defense guards at half speed and talks. Offense learns the read."},
+ {n:"Level 2 · Live",d:"Live 2-on-2. The cutter has to use the screen and read his man."},
+ {n:"Level 3 · Live + slip",d:"Live. If both defenders go with the cutter, the screener slips to the rim."}];
+const LVSETS={cut1:CUT_LV,down:DOWN_LV,down3:DOWN3_LV,dribble:LEVELS,shoot:SHOOT_LV,c1:C1_LV,c2:C2_LV,c3:C3_LV,pass:PASS_LV};
+(function(){const S=STN;
+ S[1].days[0].lvset="c1";S[1].days[1].lvset="c2";S[1].days[2].lvset="c3";
+ S[1].days.forEach(d=>{d.run+=" Coach moves the group up a level when they do it right.";});
+ S[2].days.forEach(d=>d.lvset="shoot");
+ Object.assign(S[2].days[0],{title:"Shooting levels: start at Level 1",teach:["Read this: \"The machine passes to dots 1, 2 and 3. Move to the next dot after every shot.\"","\"Everyone starts at Level 1: catch and shoot. Make 5 of your 8 and you go up one level next turn.\"","\"The player on the S dot is the caller: yell 'Shot!' every time the ball goes up. I count your makes and write your level.\""],run:"8 shots per turn, two turns each. Make 5 of 8 and you move up one level next turn.",goal:"Write makes and the highest level with 5 of 8"});
+ Object.assign(S[2].days[1],{title:"Shooting levels: start at yesterday's best",teach:["Read this: \"Start at the highest level you made yesterday.\"","\"Make 5 of 8 and you go up one level. Miss it? Stay at that level.\"","\"Caller yells 'Shot!'. I count your makes and write your level.\""],run:"Same rotation as day 1. Make 5 of 8 and you move up a level.",goal:"Write makes and the highest level with 5 of 8"});
+ Object.assign(S[2].days[2],{title:"25-second make-it at your level",teach:["Read this: \"25 seconds at your best level. The machine feeds you fast. Move dot to dot after every shot.\"","\"Everybody in line counts the makes out loud.\"","\"I write down how many you made.\""]});
+ S[2].count="Makes each turn (out of 8) and the highest level where he made 5 of 8. Check if he yelled \"Shot!\" as the caller.";
+ S[3].days[0].lvset="dribble";S[3].days[2].lvset="dribble";S[3].days[1].lvset="pass";
+ S[3].days[1].teach[2]="\"45-second rounds. I count good passes for each triangle. A good round moves your triangle up a level.\"";
+})();
+/* ---------- animated station drills ---------- */
+const DCOL={navy:"#1B2A4A",red:"#C8102E",gray:"#8C95A5"};
+function lane(y,dy){return y+dy;}
+function mkCompete1(lv){lv=lv||0;const R={cast:{O1:[200,222,"navy"],O2:[200,246,"gray"],O3:[200,270,"gray"],D1:[262,92,"red"],D2:[286,92,"gray"],D3:[310,92,"gray"]},balls:["D1"],
+ beats:[{cap:"D passes to O.",pass:[["D1","O1"]],ev:{D1:{t:"You're first in the D line with a ball and a hit stick",a:"Pass to the front of the O line"},O1:{t:"You're first in the O line",a:"Catch it and face the rim"}}},
+  {cap:"Closeout: chop your feet, hit stick up high, yell \"Ball! Ball!\"",mv:[{id:"D1",to:[208,192],k:"cut"}],tag:{D1:"BALL! BALL!"},ev:{D1:{t:"Right after your pass",a:"Close out: chop your feet, hit stick high, yell \"Ball! Ball!\""}}},
+  ...(lv===0?[]:lv===2?[{cap:"Offense jabs first.",tag:{O1:"JAB"},dur:.7,ev:{O1:{t:"He closes out",a:"Jab or shot fake first"}}},{cap:"Live 1-on-1, three dribbles max.",mv:[{id:"O1",to:[180,82],via:[150,150],k:"drib"},{id:"D1",to:[176,104],via:[160,160],k:"cut"}],ev:{O1:{t:"You jabbed",a:"Attack: three dribbles max, score"},D1:{t:"He drives",a:"Drop the stick, slide, stay in front"}}},{cap:"Shot.",shot:"O1"}]:[{cap:"D drops the stick. Live 1-on-1, two dribbles max.",mv:[{id:"O1",to:[236,84],via:[242,160],k:"drib"},{id:"D1",to:[224,106],via:[230,160],k:"cut"}],ev:{O1:{t:"He closes out",a:"Attack him: two dribbles max, then score"},D1:{t:"He drives",a:"Drop the stick, slide, stay in front, contest"}}},
+  {cap:"Shot.",shot:"O1"}]),
+  {cap:lv===0?"Level 1: closeout only. Switch lines, next two up.":"Switch lines. The next two step up.",mv:[{id:"O1",to:[310,92],via:[300,130],k:"jog"},{id:"D1",to:[200,270],via:[140,200],k:"jog"},{id:"O2",to:[200,222],k:"jog"},{id:"O3",to:[200,246],k:"jog"},{id:"D2",to:[262,92],k:"jog"},{id:"D3",to:[286,92],k:"jog"}],...(lv===0?{pass:[["O1","D2"]]}:{give:"D2"}),col:{O1:"gray",D1:"gray",O2:"navy",D2:"red"},
+   ev:{O1:{t:"Score or stop",a:"Go to the back of the D line"},D1:{t:"Score or stop",a:"Go to the back of the O line"},O2:{t:"The two in front finish",a:"Step up: you're first in the O line"},D2:{t:"The two in front finish",a:"Step up: you're first in the D line, grab the ball"}}}],
+ spots:[["O1","Front of the O line"],["D1","Front of the D line"],["O2","Waiting in the O line"]],next:{O1:"Next rep you're on defense.",D1:"Next rep you're on offense.",O2:"Your turn on offense."}};return R;}
+function mkCompete2(lv){if(lv)return mkBackdoor(lv);return {cast:{O1:[165,222,"navy"],Oa:[165,246,"gray"],O2:[330,150,"navy"],Ob:[354,150,"gray"],X1:[172,196,"red"],X2:[318,128,"red"]},balls:["O1"],
+ beats:[{cap:"Top passes to the wing. Defense jumps to the ball and talks.",pass:[["O1","O2"]],mv:[{id:"X1",to:[196,182],k:"cut"}],tag:{X1:"HELP!",X2:"BALL!"},ev:{O1:{t:"You're on top with the ball",a:"Pass to the wing"},O2:{t:"You're on the wing",a:"Step up and catch it"},X1:{t:"You're guarding the top man",a:"Jump toward the ball on the pass, yell \"Help!\""},X2:{t:"You're guarding the wing",a:"Pressure the catch, yell \"Ball!\""}}},
+  {cap:"Give and go: the passer cuts hard to the rim. Overplayed? Go backdoor.",mv:[{id:"O1",to:[214,66],via:[192,150],k:"cut"},{id:"X1",to:[204,98],via:[202,150],k:"cut"}],tag:{O1:"GIVE AND GO"},ev:{O1:{t:"You passed",a:"Cut hard to the rim, hand up. If he overplays, go backdoor"},X1:{t:"Your man cuts",a:"Stay between him and the ball, fight to the rim"}}},
+  {cap:"Wing hits the cutter.",pass:[["O2","O1"]],ev:{O2:{t:"He cuts",a:"Hit him with the pass"}}},
+  {cap:"Layup.",shot:"O1"},
+  {cap:"Rotate: offense stays on as defense. Defense goes to the back of the offense lines.",mv:[{id:"O1",to:[172,196],k:"jog"},{id:"O2",to:[318,128],k:"jog"},{id:"X1",to:[165,246],via:[110,200],k:"jog"},{id:"X2",to:[354,150],via:[370,120],k:"jog"},{id:"Oa",to:[165,222],k:"jog"},{id:"Ob",to:[330,150],k:"jog"}],give:"Oa",col:{O1:"red",O2:"red",X1:"gray",X2:"gray",Oa:"navy",Ob:"navy"},
+   ev:{O1:{t:"Score or stop",a:"Stay on: guard the top"},O2:{t:"Score or stop",a:"Stay on: guard the wing"},X1:{t:"Score or stop",a:"Go to the back of the top line"},X2:{t:"Score or stop",a:"Go to the back of the wing line"}}}],
+ spots:[["O1","Top (offense)"],["O2","Wing (offense)"],["X1","Defending the top"],["X2","Defending the wing"]],next:{O1:"Next rep: defense on the top.",O2:"Next rep: defense on the wing.",X1:"Wait your turn on offense.",X2:"Wait your turn on offense."}};}
+
+function mkBackdoor(lv){return {cast:{O1:[165,222,"navy"],Oa:[165,246,"gray"],O2:[330,150,"navy"],Ob:[354,150,"gray"],X1:[172,196,"red"],X2:[318,128,"red"]},balls:["O1"],
+ beats:[{cap:lv===2?"Defense picks. This time the wing's defender overplays the pass.":"The wing's defender overplays the pass.",mv:[{id:"X2",to:[300,160],k:"cut"}],tag:{X2:"DENY",O2:"BACKDOOR!"},ev:{X2:{t:"You're guarding the wing",a:"Overplay: get in the passing lane"},O2:{t:"Your man is in the passing lane",a:"Yell \"Backdoor!\""},O1:{t:"You're on top with the ball",a:"Watch the wing's defender"}}},
+  {cap:"Wing cuts backdoor behind his man.",mv:[{id:"O2",to:[244,66],via:[330,96],k:"cut"},{id:"X2",to:[266,96],via:[300,120],k:"cut"}],ev:{O2:{t:"You called it",a:"Cut behind your man to the rim, hand up"},X2:{t:"He cuts behind you",a:"Turn and chase, get your hand in the lane"}}},
+  {cap:"Top bounce-passes to the cutter.",pass:[["O1","O2"]],tag:{O1:"BOUNCE"},ev:{O1:{t:"He cuts backdoor",a:"Bounce pass to his outside hand"},X1:{t:"Ball is passed",a:"Help toward the rim"}}},
+  {cap:"Layup.",shot:"O2"},
+  {cap:"Rotate: offense stays on as defense. Defense goes to the back of the offense lines.",mv:[{id:"O1",to:[172,196],k:"jog"},{id:"O2",to:[318,128],k:"jog"},{id:"X1",to:[165,246],via:[110,200],k:"jog"},{id:"X2",to:[354,150],via:[370,120],k:"jog"},{id:"Oa",to:[165,222],k:"jog"},{id:"Ob",to:[330,150],k:"jog"}],give:"Oa",col:{O1:"red",O2:"red",X1:"gray",X2:"gray",Oa:"navy",Ob:"navy"},
+   ev:{O1:{t:"Score or stop",a:"Stay on: guard the top"},O2:{t:"Score or stop",a:"Stay on: guard the wing"},X1:{t:"Score or stop",a:"Go to the back of the top line"},X2:{t:"Score or stop",a:"Go to the back of the wing line"}}}],
+ spots:[["O2","Wing (offense)"],["O1","Top (offense)"],["X2","Defending the wing"],["X1","Defending the top"]],next:{O1:"Next rep: defense on the top.",O2:"Next rep: defense on the wing.",X1:"Wait your turn on offense.",X2:"Wait your turn on offense."}};}
+function mkCompete3(lv){lv=lv||0;const W=[[24,288],[44,288],[64,288],[84,288],[104,288],[124,288]];
+ return {cast:{O1:[200,226,"navy"],O2:[70,150,"navy"],O3:[330,150,"navy"],D1:[150,72,"red"],D2:[200,92,"red"],D3:[250,72,"red"],W1:[...W[0],"gray"],W2:[...W[1],"gray"],W3:[...W[2],"gray"],W4:[...W[3],"gray"],W5:[...W[4],"gray"],W6:[...W[5],"gray"]},pts:{C:[372,262]},balls:["C"],
+ beats:[{cap:"Coach throws it to any offensive player.",pass:[["C","O3"]],ev:{O3:{t:"Coach throws it to you",a:"Catch, face the rim"},D2:{t:"Coach throws the ball",a:"Sprint to the ball"},D1:{t:"Coach throws the ball",a:"Sprint out to an open man"},O1:{t:"Coach throws to someone else",a:"Stay spread, be ready"}}},
+  {cap:"Defense sprints out and yells who they've got.",mv:[{id:"D2",to:[312,140],k:"cut"},{id:"D1",to:[88,140],k:"cut"},{id:"D3",to:[200,200],k:"cut"}],tag:{D2:"I GOT BALL!",D1:"I GOT TWO!",D3:"I GOT TOP!"},ev:{D2:{t:"He catches it",a:"Guard the ball, yell \"I got ball!\""},D1:{t:"Ball is on the other side",a:"Take the open man, yell his name"}}},
+  ...(()=>{const OP={O1:[200,226],O2:[70,150],O3:[330,150]},G={O1:"D3",O2:"D1",O3:"D2"},seq=lv===0?[["O3","O1"],["O1","O2"]]:[["O3","O1"],["O1","O2"],["O2","O1"]],out=[];
+   const dp=(o,b)=>{const p=OP[o],B=OP[b];let vx=200-p[0],vy=30-p[1],l=Math.hypot(vx,vy);vx/=l;vy/=l;if(o===b)return [p[0]+vx*20,p[1]+vy*20];let bx=B[0]-p[0],by=B[1]-p[1],m=Math.hypot(bx,by);bx/=m;by/=m;return [p[0]+vx*18+bx*26,p[1]+vy*18+by*26];};
+   seq.forEach(([a,z],k)=>{out.push({cap:`Pass ${k+1}.`,pass:[[a,z]],mv:Object.keys(G).map(o=>({id:G[o],to:dp(o,z),k:"cut"})),ev:k===0?{O3:{t:"You're guarded",a:"Stay calm, find the open man: pass"},O1:{t:"The wing looks at you",a:"Catch it. That's pass 1"},D3:{t:"Ball moves",a:"Move with every pass: guard your man, see the ball"}}:k===1?{O2:{t:"Ball comes to you",a:"Catch it. Count the passes"}}:{}});});
+   const last=seq[seq.length-1][1];
+   if(lv===2){out.push({cap:"Cut! The far wing cuts backdoor to the rim.",mv:[{id:"O3",to:[244,66],via:[330,96],k:"cut"},{id:"D2",to:[268,96],via:[300,110],k:"cut"}],tag:{O3:"CUT!"},ev:{O3:{t:"Three passes done",a:"Cut hard to the rim, hand up"}}});out.push({cap:"Pass to the cutter.",pass:[[last,"O3"]]});out.push({cap:"Layup off the cut.",shot:"O3"});}
+   else{const dr=last==="O2"?[[154,80],[110,112]]:[[214,80],[214,150]];out.push({cap:`${seq.length} passes done. Attack.`,mv:[{id:last,to:dr[0],via:dr[1],k:"drib"},{id:G[last],to:[dr[0][0]-10,dr[0][1]+16],via:[dr[1][0],dr[1][1]+12],k:"cut"}],ev:{[last]:{t:"The passes are done",a:"Attack the rim"}}});out.push({cap:"Shot.",shot:last});}
+   return out;})(),
+  {cap:"All 6 go to the back. The next 6 come on.",mv:["O1","O2","O3","D1","D2","D3"].map((id,k)=>({id,to:W[k],k:"jog"})).concat(["W1","W2","W3","W4","W5","W6"].map((id,k)=>({id,to:[[200,226],[70,150],[330,150],[150,72],[200,92],[250,72]][k],k:"jog"}))),give:"C",
+   col:{O1:"gray",O2:"gray",O3:"gray",D1:"gray",D2:"gray",D3:"gray",W1:"navy",W2:"navy",W3:"navy",W4:"red",W5:"red",W6:"red"},ev:{O1:{t:"Score or stop",a:"Go to the waiting group"},O3:{t:"Score or stop",a:"Go to the waiting group"},D1:{t:"Score or stop",a:"Go to the waiting group"},D2:{t:"Score or stop",a:"Go to the waiting group"},W1:{t:"The 6 on the court finish",a:"Run on: offense at the top"},W4:{t:"The 6 on the court finish",a:"Run on: defense"}}}],
+ spots:[["O3","Offense (coach throws to you)"],["O1","Offense (top)"],["D2","Defense (ball)"],["D1","Defense (help)"],["W1","Waiting"]],next:{O3:"Wait for your next turn.",O1:"Wait for your next turn.",D2:"Wait for your next turn.",D1:"Wait for your next turn.",W1:"You're on."}};}
+function mkShoot(day,lv){const d1=[105,150],d2=[200,196],d3=[295,150],S=[200,262];const L=[[222,262],[244,262],[266,262]];const LV=SHOOT_LV[lv||0];const fast=day===2;
+ const cast={Sh:[...d1,"navy"],Ca:[...S,"navy"],L1:[...L[0],"gray"],L2:[...L[1],"gray"],L3:[...L[2],"gray"]};const beats=[];
+ const spot=[d1,d2,d3];let cur=d1.slice();const towards=(p,d)=>{const vx=200-p[0],vy=30-p[1],l=Math.hypot(vx,vy);return [p[0]+vx/l*d,p[1]+vy/l*d];};
+ spot.forEach((p,k)=>{if(k){beats.push({cap:fast?"Next dot. Hurry!":"Move to the next dot.",mv:[{id:"Sh",to:p,k:"cut"}],ev:k===1?{Sh:{t:"After every shot",a:"Move to the next dot"}}:{},dur:fast?.6:1});cur=p.slice();}
+  beats.push({cap:`Dot ${k+1}: the machine passes. ${LV.d}.`,pass:[["M","Sh"]],ev:k===0?{Sh:{t:"You're on dot 1",a:LV.d}}:{},dur:fast?.6:1});
+  LV.m.forEach(m=>{let to=cur;if(m==="1 DRIBBLE"||m==="TWEEN"||m==="CROSS")to=towards(cur,m==="TWEEN"?14:24);if(m==="STEP-BACK")to=towards(cur,-22);if(m==="CROSS")to=[to[0]+(cur[0]<200?18:-18),to[1]];
+   beats.push({cap:m==="JAB"?"Jab step.":m==="STEP-BACK"?"Step back.":m.toLowerCase().replace(/^\w/,c=>c.toUpperCase())+".",mv:to===cur?[]:[{id:"Sh",to,k:m==="STEP-BACK"?"cut":"drib"}],tag:{Sh:m},dur:fast?.5:.8});cur=to;});
+  beats.push({cap:fast?"Shoot. The line counts makes out loud.":"Shoot. The caller yells \"Shot!\"",shot:"Sh",tag:fast?{L1:"MAKE "+String(k+1)+"!"}:{Ca:"SHOT!"},ev:k===0?(fast?{Sh:{t:"Every catch",a:"Your level's move, then shoot. 40 seconds"},Ca:{t:"Every make",a:"Count it out loud with the line"}}:{Sh:{t:"You did the move",a:"Shoot it"},Ca:{t:"Every time the ball goes up",a:"Yell \"Shot!\""}}):{},dur:fast?.6:1});});
+ beats.push({cap:fast?"…25 seconds. Then the next shooter.":"…until 8 shots. Make 5? Next turn, go up a level. Then rotate.",mv:[{id:"Ca",to:d1,k:"jog"},{id:"L1",to:S,k:"jog"},{id:"L2",to:L[0],k:"jog"},{id:"L3",to:L[1],k:"jog"},{id:"Sh",to:L[2],via:[330,230],k:"jog"}],col:{Sh:"gray",L1:"navy"},
+  ev:{Sh:{t:"Your shots are done",a:"Go to the back of the line. Made 5 of 8? Next turn, go up a level"},Ca:{t:"Shooter is done",a:"You're the shooter now: go to dot 1"},L1:{t:"Caller moves up",a:"Step on the S dot. You're the caller"}}});
+ return {cast,pts:{M:[200,56]},balls:["M"],beats,spots:[["Sh","Shooter"],["Ca","Caller (S dot)"],["L1","First in line"]],next:{Sh:"Wait for your next turn.",Ca:"Shoot your 8.",L1:"Next, you're the caller."}};}
+function mkCourse(lv){const M=LEVELS[lv].m;const cast={R1:[70,80,"navy"],Q1:[46,80,"gray"],P1:[22,80,"gray"],R2:[70,200,"navy"],Q2:[46,200,"gray"],P2:[22,200,"gray"]};
+ const sx=[130,180,230,280],beats=[];
+ sx.forEach((x,k)=>{const off=k%2?16:-16;beats.push({cap:`Stick ${k+1}: ${M[k].toLowerCase().replace(/-/g," → ")}.`,mv:[{id:"R1",to:[x+14,80+off],k:"drib"},{id:"R2",to:[x+14,200+off],k:"drib"}],tag:{R1:M[k],R2:M[k]},
+  ev:k===0?{R1:{t:"You're on the start dot",a:`Dribble to the first stick and do your move: ${LEVELS[lv].d.toLowerCase()}`}}:k===1?{R1:{t:"Every stick",a:"Same move, eyes up, ball low"}}:{}});});
+ beats.push({cap:"Turn dot: the helper holds up fingers. Yell the number.",mv:[{id:"R1",to:[360,80],k:"drib"},{id:"R2",to:[360,200],k:"drib"}],tag:{R1:"THREE!",R2:"THREE!"},ev:{R1:{t:"At the turn dot",a:"Look up at the helper's fingers, yell the number"}}});
+ beats.push({cap:"Speed dribble back on the outside.",mv:[{id:"R1",to:[90,40],via:[330,40],k:"drib"},{id:"R2",to:[90,240],via:[330,240],k:"drib"}],ev:{R1:{t:"You turned",a:"Speed dribble back on the outside of the sticks"}}});
+ beats.push({cap:"Hand the ball to the next racer. Go to the back of your line.",pass:[["R1","Q1"],["R2","Q2"]],mv:[{id:"R1",to:[22,80],via:[22,50],k:"jog"},{id:"R2",to:[22,200],via:[22,230],k:"jog"},{id:"Q1",to:[70,80],k:"jog"},{id:"Q2",to:[70,200],k:"jog"},{id:"P1",to:[46,80],k:"jog"},{id:"P2",to:[46,200],k:"jog"}],col:{R1:"gray",R2:"gray",Q1:"navy",Q2:"navy"},
+  ev:{R1:{t:"You're back",a:"Hand the ball to the next racer, go to the back of your line"},Q1:{t:"The racer comes back",a:"Take the ball, step on the start dot"}}});
+ return {cast,balls:["R1","R2"],beats,spots:[["R1","Racer on the start dot"],["Q1","Next in line"]],next:{R1:"Clean run? Next time, go up one level.",Q1:"You're racing next."}};}
+function mkTriangles(lv){lv=lv||0;const T=[[[80,90],[42,200],[118,200]],[[200,90],[162,200],[238,200]],[[320,90],[282,200],[358,200]]];const N=["JAY!","SAM!","LEO!"];
+ const cast={};T.forEach((t,i)=>t.forEach((p,j)=>cast["T"+i+j]=[...p,"navy"]));cast.S1=[150,276,"gray"];cast.S2=[250,276,"gray"];
+ const ids=j=>[0,1,2].map(i=>"T"+i+j),beats=[];
+ const passRound=(a,b,cap,tag)=>{const ps=[0,1,2].map(i=>["T"+i+a,"T"+i+b]),tg={};[0,1,2].forEach(i=>tg["T"+i+a]=tag||N[b]);return {cap,pass:ps,tag:tg};};
+ if(lv<2){const b1=passRound(0,1,lv?"Pass fake, then say his name and pass around the pop-up.":"Say his name, then pass around the pop-up.");if(lv){[0,1,2].forEach(i=>b1.tag["T"+i+0]="FAKE · "+N[1]);}
+  b1.ev={T00:{t:"You have the ball",a:lv?"Pass fake to move the pop-up, say his name, then pass":"Say the teammate's name, then bounce or push pass around the pop-up"},T01:{t:"His name was called",a:"Hands up, catch it"}};beats.push(b1);
+  const b2=passRound(1,2,"Name, then pass.");b2.ev={T01:{t:"You caught it",a:lv?"Fake, say the next name, pass":"Say the next teammate's name, then pass"}};beats.push(b2);
+  beats.push(passRound(2,0,"Keep it moving."));beats.push(passRound(0,1,"Again: name before every pass."));beats.push(passRound(1,2,"Name, pass."));beats.push(passRound(2,0,"Back to the top."));}
+ else{const two=(cap)=>{const ps=[],tg={};[0,1,2].forEach(i=>{ps.push(["T"+i+cur[1],"T"+i+((cur[1]+1)%3)]);ps.push(["T"+i+cur[0],"T"+i+cur[1]]);tg["T"+i+cur[1]]=N[(cur[1]+1)%3];tg["T"+i+cur[0]]=N[cur[1]];});cur=[cur[1],(cur[1]+1)%3];return {cap,pass:ps,tag:tg};};let cur=[0,1];
+  const b1=two("Two balls: both passes go at the same time. Name before every pass.");b1.ev={T00:{t:"You have a ball",a:"Say the name and pass to the next teammate"},T01:{t:"You have the other ball",a:"Pass yours on at the same time, then catch the next one"}};beats.push(b1);
+  const b2=two("Eyes up. Catch, name, pass.");b2.ev={T01:{t:"A ball is coming",a:"Catch it, say the next name, pass"}};beats.push(b2);beats.push(two("Keep both balls moving."));}
+ beats.push({cap:"After 45 seconds, the subs swap in.",...(lv===2?{pass:[["T00","S1"],["T10","S2"]]}:{}),mv:[{id:"S1",to:[80,90],via:[110,140],k:"jog"},{id:"T00",to:[150,276],via:[110,170],k:"jog"},{id:"S2",to:[200,90],via:[230,140],k:"jog"},{id:"T10",to:[250,276],via:[230,170],k:"jog"}],...(lv===2?{}:{pass:[["T00","S1"],["T10","S2"]]}),col:{S1:"navy",S2:"navy",T00:"gray",T10:"gray"},
+  ev:{T00:{t:"45 seconds are up",a:"Sub out: go to the sub spot"},S1:{t:"45 seconds are up",a:"Sub in to the top of the triangle"}}});
+ return {cast,balls:lv===2?["T00","T01","T10","T11","T20","T21"]:["T00","T10","T20"],beats,spots:[["T00","Triangle (top)"],["T01","Triangle (bottom)"],["S1","Sub"]],next:{T00:"Sub back in after the next round.",T01:"Keep going: next round.",S1:"You're in the triangle now."}};}
+function mkPressure(lv){const M=LEVELS[lv].m;const L=(y,dy,sg)=>({R:[50,y],Q:[50,y+20*sg],Z:[50,y+40*sg],H1:[160,y+16*sg*-1*-1],H2:[250,y-16*sg*-1*-1],P:[370,y]});
+ const A=L(80,0,-1),B=L(200,0,1);A.H1=[160,96];A.H2=[250,64];B.H1=[160,216];B.H2=[250,184];
+ const cast={},put=(p,s)=>{cast["R"+s]=[...p.R,"navy"];cast["Q"+s]=[...p.Q,"gray"];cast["Z"+s]=[...p.Z,"gray"];cast["H"+s]=[...p.H1,"red"];cast["K"+s]=[...p.H2,"red"];cast["P"+s]=[...p.P,"navy"];};put(A,1);put(B,2);
+ const beats=[{cap:`First hit stick: ${M[0].toLowerCase().replace(/-/g," → ")}.`,mv:[{id:"R1",to:[150,74],k:"drib"},{id:"R2",to:[150,194],k:"drib"}],tag:{R1:M[0],R2:M[0],H1:"SWIPE",H2:"SWIPE"},ev:{R1:{t:"You're on the start dot",a:`Dribble into the lane. Do your move at the first hit stick: ${LEVELS[lv].d.toLowerCase()}`},H1:{t:"You're the first hit stick",a:"Swipe at the BALL, never the body"}}},
+  {cap:"Second hit stick. Eyes up, stay calm.",mv:[{id:"R1",to:[250,86],k:"drib"},{id:"R2",to:[250,206],k:"drib"}],tag:{R1:M[1],R2:M[1],K1:"SWIPE",K2:"SWIPE"},ev:{R1:{t:"Second hit stick",a:"Same move. Eyes up. Stay calm"},K1:{t:"You're the second hit stick",a:"Swipe at the BALL"}}},
+  {cap:"Pick it up, say his name, pass to the P dot.",mv:[{id:"R1",to:[300,80],k:"drib"},{id:"R2",to:[300,200],k:"drib"}],pass:[["R1","P1"],["R2","P2"]],tag:{R1:"MIKE!",R2:"MIKE!"},ev:{R1:{t:"End of the lane",a:"Pick it up, say your teammate's name, pass to the P dot"},P1:{t:"Your name is called",a:"Catch the pass"}}},
+  {cap:"Rotate: dribbler → first hit stick → second hit stick → P dot → back of the line.",mv:[{id:"R1",to:A.H1,k:"jog"},{id:"H1",to:A.H2,k:"jog"},{id:"K1",to:A.P,k:"jog"},{id:"P1",to:A.Z,via:[370,30],k:"jog"},{id:"Q1",to:A.R,k:"jog"},{id:"Z1",to:A.Q,k:"jog"},
+    {id:"R2",to:B.H1,k:"jog"},{id:"H2",to:B.H2,k:"jog"},{id:"K2",to:B.P,k:"jog"},{id:"P2",to:B.Z,via:[370,270],k:"jog"},{id:"Q2",to:B.R,k:"jog"},{id:"Z2",to:B.Q,k:"jog"}],pass:[["P1","Q1"],["P2","Q2"]],
+   col:{R1:"red",K1:"navy",P1:"gray",Q1:"navy",R2:"red",K2:"navy",P2:"gray",Q2:"navy"},
+   ev:{R1:{t:"You passed",a:"Grab a hit stick: you're the first defender now"},H1:{t:"Rep is over",a:"Move down to the second hit stick"},K1:{t:"Rep is over",a:"Go to the P dot"},P1:{t:"You caught it",a:"Hand the ball to the next dribbler, go to the back of the line"}}}];
+ return {cast,balls:["R1","R2"],beats,spots:[["R1","Dribbler"],["H1","First hit stick"],["K1","Second hit stick"],["P1","P dot (catcher)"]],next:{R1:"Next rep: you're the first hit stick.",H1:"Next rep: second hit stick.",K1:"Next rep: the P dot.",P1:"Back of the line. Then you dribble again."}};}
+
+function mkVcut(lv){lv=lv||0;const P=[[160,222],[160,246],[160,270]],W=[[360,204],[360,228],[360,252]],C=[322,132];
+ const cast={P1:[...P[0],"navy"],P2:[...P[1],"gray"],P3:[...P[2],"gray"],W1:[...W[0],"navy"],W2:[...W[1],"gray"],W3:[...W[2],"gray"]};if(lv===2)cast.X=[300,118,"red"];
+ const beats=[{cap:"Walk your man toward the rim.",mv:[{id:"W1",to:[282,108],k:"cut"}],tag:{W1:"WALK IN"},dur:1.1,ev:{W1:{t:"You're first in the wing line",a:"Walk your man toward the rim"},P1:{t:"You're first in the passer line with a ball",a:"Watch the cutter"}}},
+  {cap:lv===2?"Explode out. The coach (hit pad) jumps into the passing lane.":"Explode back out to the C dot, hands up.",mv:[{id:"W1",to:lv===2?[314,140]:C,k:"cut"}].concat(lv===2?[{id:"X",to:[306,150],k:"cut"}]:[]),tag:lv===2?{W1:"V-CUT",X:"DENY"}:{W1:"V-CUT"},dur:.8,ev:{W1:{t:"Near the rim",a:"Change speed: explode back out to the C dot, hands up"}}}];
+ if(lv===2){beats.push({cap:"Denied? Plant and go backdoor.",mv:[{id:"W1",to:[234,70],via:[300,110],k:"cut"},{id:"X",to:[270,104],k:"cut"}],tag:{W1:"BACKDOOR!"},ev:{W1:{t:"The coach is in the passing lane",a:"Plant your outside foot and cut backdoor to the rim"}}});
+  beats.push({cap:"Passer bounces it to the cutter.",pass:[["P1","W1"]],tag:{P1:"BOUNCE"},ev:{P1:{t:"He goes backdoor",a:"Say his name, bounce pass to his outside hand"}}});beats.push({cap:"Layup.",shot:"W1"});}
+ else{beats.push({cap:"Passer says his name, hits him on the catch.",pass:[["P1","W1"]],tag:{P1:"JAY!"},ev:{P1:{t:"He explodes out",a:"Say his name, pass on time"},W1:{t:"The pass comes",a:"Catch on two feet, square up"}}});
+  if(lv===1)beats.push({cap:"One hard dribble, pull up.",mv:[{id:"W1",to:[296,112],k:"drib"}],tag:{W1:"1 DRIBBLE"}});
+  beats.push({cap:"Mid-range jumper.",shot:"W1",ev:{W1:{t:"You're square",a:lv?"Pull up and shoot":"Shoot it"}}});}
+ const rot=[{id:"P1",to:W[2],via:[260,250],k:"jog"},{id:"W1",to:P[2],via:[230,180],k:"jog"},{id:"P2",to:P[0],k:"jog"},{id:"P3",to:P[1],k:"jog"},{id:"W2",to:W[0],k:"jog"},{id:"W3",to:W[1],k:"jog"}];if(lv===2)rot.push({id:"X",to:[300,118],k:"jog"});
+ beats.push({cap:"Shooter rebounds → back of the passer line. Passer → back of the wing line.",mv:rot,give:"P2",col:{P1:"gray",W1:"gray",P2:"navy",W2:"navy"},ev:{W1:{t:"You shot",a:"Get your rebound, go to the back of the passer line"},P1:{t:"You passed",a:"Go to the back of the wing line"},P2:{t:"The rep ends",a:"Step up with a ball. You pass next"}}});
+ return {cast,balls:["P1"],beats,spots:[["W1","Wing (cutter)"],["P1","Passer"],["P2","Next passer"]],next:{W1:"Next you're a passer.",P1:"Next you're a cutter.",P2:"You pass next."}};}
+function mkDown(lv,live){lv=lv||0;const P=[[150,222],[150,246]],S=[[340,150],[364,150],[388,150]],C=[[262,74],[286,74],[310,74]];
+ const cast={P1:[...P[0],"navy"],P2:[...P[1],"gray"],S1:[...S[0],"navy"],S2:[...S[1],"gray"],C1:[...C[0],"navy"],C2:[...C[1],"gray"]};
+ if(live){cast.S3=[...S[2],"gray"];cast.C3=[...C[2],"gray"];cast.XS=[322,132,"red"];cast.XC=[248,90,"red"];}else if(lv===2)cast.XC=[248,90,"red"];
+ const curl=!live&&lv===1||(!live&&lv===2),pop=!curl,beats=[];
+ const mvS=[{id:"S1",to:[284,98],k:"scr"},{id:"C1",to:[236,84],k:"cut"}];if(live)mvS.push({id:"XS",to:[296,112],k:"cut"});
+ beats.push({cap:"Screener comes down and sets the screen. Cutter walks his man into the paint.",mv:mvS,tag:live?{S1:"SCREEN!",XS:"SCREEN LEFT!"}:{S1:"JAY! SCREEN!"},ev:{S1:{t:"You're first in the screener line",a:"Come down to the X dot, stop, feet wide, yell his name and \"Screen!\""},C1:{t:"You're on the block",a:"Walk your man into the paint and wait for the screen"},P1:{t:"You have the ball up top",a:"Watch the cutter"},...(live?{XS:{t:"You're guarding the screener",a:"Yell \"Screen left!\" so your teammate knows"}}:{})}});
+ if(live||lv===2){const under=live;beats.push({cap:under?"The cutter's defender cheats under the screen.":"The cutter's defender trails him.",mv:[{id:"XC",to:under?[262,116]:[250,86],k:"cut"}],tag:{XC:under?"UNDER":"TRAIL"},dur:.7,ev:{XC:{t:"The screen comes",a:under?"Cheat under the screen":"Chase him over the top of the screen"}}});}
+ const cutPath=pop?[[236,84],[300,104],[334,140]]:[[236,84],[300,92],[292,126],[244,120]],cEnd=cutPath[cutPath.length-1];
+ const mvC=[{id:"C1",to:cEnd,via:cutPath[1],k:"cut"}];if(!pop)mvC[0]={id:"C1",to:cEnd,via:[302,104],k:"cut"};
+ if(cast.XC)mvC.push({id:"XC",to:pop?[300,128]:[262,112],via:pop?undefined:[296,96],k:"cut"});
+ beats.push({cap:pop?(live||lv===2?"He went under, so the cutter pops to the wing.":"Cutter pops off the screen to the wing."):(lv===2?"He trailed, so the cutter curls tight to the elbow.":"Cutter curls tight around the screen."),mv:mvC,tag:{C1:pop?"POP":"CURL"},ev:{C1:{t:"The screen is set",a:live||lv===2?(pop?"He went under: pop to the wing":"He trailed: curl tight around the screen"):(pop?"Come off shoulder to shoulder and pop to the wing":"Curl tight around the screen toward the elbow")}}});
+ beats.push({cap:"Pass on time. Say his name.",pass:[["P1","C1"]],tag:{P1:"JAY!"},ev:{P1:{t:"He comes off the screen",a:"Say his name, hit him on time"}}});
+ if(live&&lv===2){beats.push({cap:"Both defenders went with the cutter. Screener slips to the rim.",mv:[{id:"S1",to:[234,66],k:"cut"}],tag:{S1:"SLIP!"},ev:{S1:{t:"Both defenders chase the cutter",a:"Slip to the rim, hand up"}}});beats.push({cap:"Cutter hits the slip.",pass:[["C1","S1"]]});beats.push({cap:"Layup.",shot:"S1"});}
+ else beats.push({cap:pop?"Mid-range jumper.":"Mid-range jumper or layup.",shot:"C1",ev:{C1:{t:"You catch it",a:"Square up and shoot"}}});
+ let rot,col,ev,give="P2";
+ if(live){rot=[{id:"S1",to:[322,132],k:"jog"},{id:"C1",to:[248,90],k:"jog"},{id:"XS",to:S[2],via:[380,120],k:"jog"},{id:"XC",to:C[2],via:[300,50],k:"jog"},{id:"S2",to:S[0],k:"jog"},{id:"S3",to:S[1],k:"jog"},{id:"C2",to:C[0],k:"jog"},{id:"C3",to:C[1],k:"jog"},{id:"P1",to:P[1],via:[110,240],k:"jog"},{id:"P2",to:P[0],k:"jog"}];
+  col={S1:"red",C1:"red",XS:"gray",XC:"gray",S2:"navy",C2:"navy",P1:"gray",P2:"navy"};ev={S1:{t:"Score or stop",a:"Stay on: guard the next screener"},C1:{t:"Score or stop",a:"Stay on: guard the next cutter"},XS:{t:"Score or stop",a:"Go to the back of the screener line"},XC:{t:"Score or stop",a:"Go to the back of the cutter line"},P1:{t:"Rep is over",a:"Go to the back of the passer line"}};}
+ else{rot=[{id:"P1",to:S[1],via:[300,220],k:"jog"},{id:"S1",to:C[1],via:[300,70],k:"jog"},{id:"C1",to:P[1],via:[200,180],k:"jog"},{id:"S2",to:S[0],k:"jog"},{id:"C2",to:C[0],k:"jog"},{id:"P2",to:P[0],k:"jog"}];if(cast.XC)rot.push({id:"XC",to:[248,90],k:"jog"});
+  col={P1:"gray",S1:"gray",C1:"gray",P2:"navy",S2:"navy",C2:"navy"};ev={P1:{t:"You passed",a:"Go to the back of the screener line"},S1:{t:"You screened",a:"Go to the back of the cutter line"},C1:{t:"You shot",a:"Get your rebound, go to the back of the passer line"}};}
+ beats.push({cap:live?"Screener and cutter stay on as defense. Defense to the back of the lines.":"Rotate: passer → screener line, screener → cutter line, cutter → passer line.",mv:rot,give,col,ev});
+ const spots=[["S1","Screener"],["C1","Cutter"],["P1","Passer"]];if(cast.XC&&live)spots.push(["XS","Defending the screener"],["XC","Defending the cutter"]);else if(cast.XC)spots.push(["XC","Defender on the cutter"]);
+ return {cast,balls:["P1"],beats,spots,next:live?{S1:"Next rep: defense.",C1:"Next rep: defense.",P1:"Wait in the passer line.",XS:"Next: screener line.",XC:"Next: cutter line."}:{S1:"Next you're a cutter.",C1:"Next you're a passer.",P1:"Next you're a screener.",XC:"Stay on defense or swap with the coach's call."}};}
+function drillFor(si,di,lv){if(si===0)return di===0?mkVcut(lv):mkDown(lv,di===2);if(si===1)return [mkCompete1,mkCompete2,mkCompete3][di](lv);if(si===2)return mkShoot(di,lv);if(si===3)return di===0?mkCourse(lv):di===1?mkTriangles(lv):mkPressure(lv);return null;}
+/* engine */
+function zz(a,z){const L=Math.hypot(z[0]-a[0],z[1]-a[1])||1,n=Math.max(3,Math.round(L/9)),ux=(z[0]-a[0])/L,uy=(z[1]-a[1])/L;let d=`M${a[0]} ${a[1]}`;for(let i=1;i<=n;i++){const t=i/n,s=i===n?0:(i%2?1:-1)*4;d+=` L${a[0]+ux*L*t-uy*s} ${a[1]+uy*L*t+ux*s}`;}return d;}
+function alongP(p,t){const L=[];let T=0;for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);L.push(d);T+=d;}if(!T)return p[0];let d=t*T;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const u=L[i]?Math.min(1,d/L[i]):1;return [p[i][0]+(p[i+1][0]-p[i][0])*u,p[i][1]+(p[i+1][1]-p[i][1])*u];}d-=L[i];}return p[p.length-1];}
+function Drill(svg,stn,di,drill,o){o=o||{};const F="Barlow Condensed, Arial Narrow, sans-serif";drawStation(svg,stn,di,true);
+ const gT=el("g",{},svg),gP=el("g",{},svg),gB=el("g",{},svg),gTag=el("g",{},svg);const R=[200,30];
+ 
+ const tok={};for(const id in drill.cast){const [x,y,c]=drill.cast[id];const g=el("g",{},gP);const ci=el("circle",{r:10,fill:DCOL[c],stroke:"#fff","stroke-width":2},g);const ring=el("circle",{r:15,fill:"none",stroke:"#C8102E","stroke-width":3.5,style:"display:none"},g);tok[id]={g,ci,ring,p:[x,y],c};}
+ const balls=drill.balls.map(h=>({h:drill.pts&&drill.pts[h]?null:h,p:drill.pts&&drill.pts[h]?drill.pts[h].slice():tok[h].p.slice(),g:(()=>{const b=el("circle",{r:5.5,fill:"#E8601C",stroke:"#5A2100","stroke-width":1.2},gB);return b;})()}));
+ let bi=0,t=0,playing=o.autoplay!==false,once=false,speed=1,you=o.you||null,start=null,flight=[],last=null;
+ function reset(){for(const id in tok){const [x,y,c]=drill.cast[id];tok[id].p=[x,y];tok[id].c=c;tok[id].ci.setAttribute("fill",DCOL[c]);}drill.balls.forEach((h,k)=>{const P=drill.pts&&drill.pts[h];balls[k].h=P?null:h;balls[k].p=P?P.slice():tok[h].p.slice();});bi=0;begin();}
+ function pos(id){return drill.pts&&drill.pts[id]?drill.pts[id]:tok[id].p;}
+ function begin(){const b=drill.beats[bi];t=0;start={};for(const id in tok)start[id]=tok[id].p.slice();gT.innerHTML="";gTag.innerHTML="";flight=[];
+  (b.mv||[]).forEach(m=>{const path=[start[m.id]].concat(m.via?[m.via]:[],[m.to]);m._p=path;if(you&&o.youOnly&&m.id!==you&&m.k!=="jog")return;
+   if(m.k==="scr"){const e=path[path.length-1],q=path[path.length-2],L=Math.hypot(e[0]-q[0],e[1]-q[1])||1,ux=(e[0]-q[0])/L,uy=(e[1]-q[1])/L,bx=e[0]+ux*14,by=e[1]+uy*14,col=you===m.id?"#C8102E":"#1B2A4A";el("path",{d:"M"+path.map(q=>q.join(" ")).join(" L")+` L${bx} ${by}`,fill:"none",stroke:col,"stroke-width":3},gT);el("line",{x1:bx-uy*11,y1:by+ux*11,x2:bx+uy*11,y2:by-ux*11,stroke:col,"stroke-width":4,"stroke-linecap":"round"},gT);return;}
+   const d=m.k==="drib"?path.slice(1).map((q,i)=>zz(path[i],q)).join(" "):"M"+path.map(q=>q.join(" ")).join(" L");el("path",{d,fill:"none",stroke:m.k==="jog"?"#8C95A5":(you===m.id?"#C8102E":"#1B2A4A"),"stroke-width":m.k==="jog"?2:(m.k==="drib"?2:3),"stroke-dasharray":m.k==="jog"?"2 6":"none",opacity:.9},gT);});
+  (b.pass||[]).forEach(([a,z])=>{const fromPt=a==="M"||a==="C";const k=fromPt?balls.findIndex(x=>x.h===null):balls.findIndex(x=>x.h===a);if(k<0)return;const from=fromPt?drill.pts[a].slice():balls[k].p.slice();balls[k].h=null;flight.push({k,from,to:z});
+   const zp=(b.mv||[]).find(m=>m.id===z);const end=zp?zp.to:pos(z);el("path",{d:`M${from[0]} ${from[1]} L${end[0]} ${end[1]}`,fill:"none",stroke:"#131A26","stroke-width":2,"stroke-dasharray":"6 5"},gT);});
+  if(b.shot){const k=balls.findIndex(x=>x.h===b.shot);if(k>=0){balls[k].h=null;flight.push({k,from:balls[k].p.slice(),to:"RIM"});}}
+  if(b.give){const k=balls.findIndex(x=>x.h===null);if(k>=0)flight.push({k,from:balls[k].p.slice(),to:b.give,late:true});}
+  for(const id in (b.tag||{})){const p=start[id],txt=b.tag[id],w=txt.length*7.2+16,g=el("g",{transform:`translate(${p[0]},${p[1]-24})`},gTag);el("rect",{x:-w/2,y:-10,width:w,height:20,rx:10,fill:"#fff",stroke:"#D9541A","stroke-width":2},g);const tx=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#D9541A","font-family":F,"font-weight":800,"font-size":12},g);tx.textContent=txt;g._id=id;}
+  if(o.onBeat)o.onBeat(bi,b);}
+ function dur(){return (drill.beats[bi].dur||1.3)/speed;}
+ function frame(){const b=drill.beats[bi],u=Math.min(1,t/dur()),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  (b.mv||[]).forEach(m=>{tok[m.id].p=alongP(m._p,e);});
+  for(const id in tok){tf2(tok[id].g,tok[id].p);const y=you===id;tok[id].ring.style.display=y?"":"none";tok[id].g.setAttribute("opacity",you&&!y?.45:1);}
+  [...gTag.children].forEach(g=>{const p=tok[g._id]?tok[g._id].p:[0,0];g.setAttribute("transform",`translate(${p[0]},${p[1]-24})`);});
+  balls.forEach((B,k)=>{const f=flight.find(x=>x.k===k);if(f){const w=f.late?Math.max(0,(u-.5)*2):u;const to=f.to==="RIM"?R:pos(f.to);B.p=[f.from[0]+(to[0]-f.from[0])*w,f.from[1]+(to[1]-f.from[1])*w-(f.to==="RIM"?Math.sin(Math.PI*w)*18:0)];if(u>=1&&f.to!=="RIM")B.h=f.to;}
+   else if(B.h&&tok[B.h]){const p=tok[B.h].p;B.p=[p[0]+8,p[1]-8];}tf2(B.g,B.p);});}
+ function endBeat(){const b=drill.beats[bi];for(const id in (b.col||{})){tok[id].c=b.col[id];tok[id].ci.setAttribute("fill",DCOL[b.col[id]]);}flight.forEach(f=>{if(f.to!=="RIM")balls[f.k].h=f.to;});
+  bi++;if(bi>=drill.beats.length){reset();if(o.onLoop)o.onLoop();}else begin();}
+ function tick(ts){if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;if(!svg.isConnected)return;if(playing||once){t+=dt;if(t>=dur()){t=dur();frame();if(once){once=false;}if(playing&&t>=dur()){holdT=(holdT||0)+dt;if(holdT>.45/speed){holdT=0;endBeat();}}}else frame();}requestAnimationFrame(tick);}
+ let holdT=0;function tf2(g,p){g.setAttribute("transform",`translate(${p[0]},${p[1]})`);}
+ reset();frame();requestAnimationFrame(tick);
+ return {play(v){playing=v;},step(){playing=false;t=dur();frame();endBeat();once=true;},setSpeed(s){speed=s;},setYou(id){you=id;reset();frame();},restart(){reset();frame();},get beat(){return bi;}};}
+(function(){
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("colorKey").innerHTML=COLORS.map(c=>`<li><span class="swatch" style="background:${c.c}"></span><b>${c.n}</b> · numbers ${c.r}</li>`).join("");
+const gym=$("gym");drawGym(gym);stationBadges(el("g",{},gym));
+
+/* stations */
+let si=0,sd=0,lv=0,D1=null,D2=null,yid=null,ySteps=[];const sSvg=$("sSvg"),ySvg=$("ySvg");
+$("sLv").onchange=e=>{lv=+e.target.value;showSt();};
+function freshSvg(old){const n=old.cloneNode(false);old.parentNode.replaceChild(n,old);return n;}
+function showSt(){const s=STN[si],D=s.days[sd];
+  [...$("sTabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===si));[...$("sDay").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===sd));
+  $("sTag").textContent=`Station ${s.key} · Day ${sd+1} · ${s.lead}`;$("sTitle").textContent=`${s.name}: ${D.title}`;$("sPlace").textContent=s.place;
+  const dl=dotList(D);$("sDotsH").textContent=`Floor dots: ${dl.n}`;$("sDots").innerHTML=dl.list||"<li>3 dots per triangle, 4 triangles, a pop-up in the middle of each.</li>";
+  $("sTeach").innerHTML=D.teach.map(t=>`<li><span>${t}</span></li>`).join("");$("sRun").textContent=D.run+" Goal: "+D.goal+".";$("sTalk").textContent=D.talk;
+  $("sJudgeH").textContent=s.leadType==="coach"?"Coach rates (1–5)":"Assistant counts";$("sJudge").textContent=s.leadType==="coach"?s.rate:s.count;$("sEq").textContent="Equipment: "+s.eq;
+  const LS=D.lvset?LVSETS[D.lvset]:null;$("sLvWrap").style.display=LS?"":"none";if(LS){if(lv>=LS.length)lv=0;const sel=$("sLv");if(sel._set!==D.lvset){sel.innerHTML=LS.map((L,k)=>`<option value="${k}">${L.n}</option>`).join("");sel._set=D.lvset;}sel.value=lv;$("sLvD").textContent=LS[lv].d;}
+  const sv=freshSvg($("sSvg")),yv=freshSvg($("ySvg"));const dr=drillFor(si,sd,lv);
+  $("sBuzz").style.display=dr?"none":"";$("sCtl").style.display=dr?"":"none";$("yWrap").style.display=dr?"":"none";$("sCap").textContent="";
+  if(!dr){drawStation(sv,s,sd,false);$("sBuzzBuild").href="../buzzsaw/#build";return;}
+  D1=Drill(sv,s,sd,dr,{onBeat:(i,b)=>{$("sCap").textContent=b.cap;}});D1.play(!reduce);$("sPlay").textContent=reduce?"Play":"Pause";
+  const dr2=drillFor(si,sd,lv);$("yTabs").innerHTML="";dr2.spots.forEach(([id,n],k)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>pickY(id);$("yTabs").appendChild(b);});
+  D2=Drill(yv,s,sd,dr2,{you:dr2.spots[0][0],onBeat:(i)=>markY(i)});D2.play(!reduce);D2._dr=dr2;pickY(dr2.spots[0][0]);}
+function pickY(id){yid=id;const dr=D2._dr;[...$("yTabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",dr.spots[k][0]===id));
+  ySteps=[];dr.beats.forEach((b,i)=>{if(b.ev&&b.ev[id])ySteps.push(Object.assign({i},b.ev[id]));});
+  const nm=dr.spots.find(x=>x[0]===id)[1];$("yTag").textContent=`Station ${STN[si].key} · Day ${sd+1}`;$("yTitle").textContent="You: "+nm;
+  $("yList").innerHTML=ySteps.map((e,k)=>`<li><span class="n">${k+1}</span><div><small>When: ${e.t}</small><b>${e.a}</b></div></li>`).join("")+`<li><span class="n">↻</span><div><small>Then</small><b>${dr.next[id]||"Repeat."}</b></div></li>`;
+  D2.setYou(id);markY(0);}
+function markY(i){const lis=[...$("yList").children];let c=-1;ySteps.forEach((e,k)=>{if(e.i<=i)c=k;});lis.forEach((li,k)=>{li.classList.toggle("on",k===c);li.classList.toggle("done",k<c);});}
+STN.forEach((s,k)=>{const b=document.createElement("button");b.type="button";b.textContent=`${s.key} · ${s.name}`;b.onclick=()=>{si=k;lv=0;showSt();};$("sTabs").appendChild(b);});
+[0,1,2].forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent="Day "+(k+1);b.onclick=()=>{sd=k;lv=0;showSt();};$("sDay").appendChild(b);});
+let sPl=!reduce,sSp=1;$("sPlay").onclick=()=>{sPl=!sPl;D1&&D1.play(sPl);$("sPlay").textContent=sPl?"Pause":"Play";};$("sStep").onclick=()=>{sPl=false;$("sPlay").textContent="Play";D1&&D1.step();};
+$("sSlow").onclick=e=>{sSp=sSp===1?.55:1;D1&&D1.setSpeed(sSp);e.target.textContent="Speed: "+(sSp===1?"Normal":"Slow");};
+let yPl=!reduce;$("yPlay").onclick=()=>{yPl=!yPl;D2&&D2.play(yPl);$("yPlay").textContent=yPl?"Pause":"Play";};$("yRe").onclick=()=>{D2&&D2.restart();markY(0);};
+si=1;showSt();
+/* days */
+function addMin(t,m){const [h,mm]=t.split(":").map(Number),x=Math.round(h*60+mm+m);return Math.floor(x/60)+":"+String(x%60).padStart(2,"0");}
+function showDay(i){[...$("dTabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));const D=DAYS[i];$("dTheme").textContent=D.theme;
+  $("dBlocks").innerHTML=D.blocks.map(b=>{let body=`<p>${b.what||""}</p>`;
+    if(b.games){body=`<p>${b.what}</p><div class="tbl"><table><tr><th>Time</th><th>Round</th><th>Short court 1</th><th>Short court 2</th></tr>${b.games.map(g=>{const on=k=>g.c.map((x,ci)=>x===k?COLORS[ci]:null).filter(Boolean);const cell=k=>{const L=on(k);return L.length?L.map(c=>`<span class="swatch" style="background:${c.c}"></span>${c.n} vs ${c.n}`).join(""):"Bubble players (coach calls numbers)";};return `<tr><td>${g.t}</td><td>${g.n}</td><td>${cell("C1")}</td><td>${cell("C2")}</td></tr>`;}).join("")}</table></div><p style="margin-top:6px"><a href="#games">Open the game checklist →</a></p>`;}
+    else if(b.rot){const per=b.dur/4;body=`<p>Each station: ${b.split}.</p><div class="tbl"><table><tr><th>Time</th>${COLORS.map(c=>`<th><span class="swatch" style="background:${c.c}"></span>${c.n}</th>`).join("")}</tr>${[0,1,2,3].map(r=>`<tr><td>${addMin(b.t,per*r)}</td>${COLORS.map((c,ci)=>{const s=STN[(ci+r)%4];return `<td>${s.key} · ${s.name}<br><small>${s.days[i].title}</small></td>`;}).join("")}</tr>`).join("")}</table></div>`;}
+    return `<div class="blk${b.coach?" coach":""}"><div><div class="tm">${b.t}</div><div class="where">${b.dur} min</div></div><div style="display:grid;gap:6px"><h3>${b.name}</h3>${b.rot||b.games?"":`<div class="where">${LOC[b.loc].n}</div>`}${body}</div></div>`;}).join("");}
+DAYS.forEach((D,i)=>{const b=document.createElement("button");b.type="button";b.textContent="Day "+D.d;b.onclick=()=>showDay(i);$("dTabs").appendChild(b);});
+showDay(0);
+function hashDay(){const m=location.hash.match(/^#day([123])$/);if(!m)return;const i=+m[1]-1;showDay(i);sd=i;lv=0;showSt();di=i;build();const t=$("days");if(t)t.scrollIntoView({behavior:"smooth"});}
+window.addEventListener("hashchange",hashDay);setTimeout(hashDay,0);
+
+/* Where do I go? */
+const cg=$("cGym");drawGym(cg);const cB=el("g",{},cg),cDot=el("g",{},cg);
+let ci=0,di=0,steps=[],k=0,playing=!reduce,acc=0,last=null;
+function build(){const D=DAYS[di];steps=[];
+  D.blocks.forEach(b=>{if(b.rot){const per=b.dur/4;for(let r=0;r<4;r++){const s=STN[(ci+r)%4],Dd=s.days[di];steps.push({t:addMin(b.t,per*r),loc:s.loc,title:`Station ${s.key}: ${s.name}`,job:`${Dd.title}. ${s.lead} teaches it. ${Dd.run}`,talk:Dd.talk});}}
+    else if(b.games){b.games.forEach(g=>{const c=g.c[ci];steps.push({t:g.t,loc:c,title:`${b.name}: ${g.n}`,job:c==="WAIT"?"You're not playing this round. Sit by color along the end line and watch. Talk to your team about what you see.":c==="CALL"?"Coaches call numbers for these games. If they call yours, go to the court they tell you.":`You play this round: ${COLORS[ci].n} vs ${COLORS[ci].n}. Cut, screen, pass, talk.`,talk:c==="WAIT"?"":"Ball! Help! Screen! Names!"});});}
+    else steps.push({t:b.t,loc:b.loc,title:b.name,job:b.what,talk:""});});
+  steps.forEach((s,j)=>{const n=steps[j+1];s.next=n?`Then go to: ${LOC[n.loc].n}${n.title.startsWith("Station")?" ("+n.title.split(":")[0]+")":""}.`:"Then: water. See you tomorrow.";});
+  const C=COLORS[ci];$("cTag").textContent=`Day ${di+1} · numbers ${C.r}`;$("cTitle").innerHTML=`<span class="swatch" style="background:${C.c};width:20px;height:20px"></span>You: ${C.n}`;
+  $("cList").innerHTML=steps.map((s,j)=>`<li data-k="${j}"><span class="n">${j+1}</span><div><small>${s.t} · ${LOC[s.loc].n}</small><b>${s.title}</b><span class="jt">${s.job}</span>${s.talk?`<span class="jt"><b style="display:inline;font-size:15px">Talk:</b> ${s.talk}</span>`:""}<span class="jt then">${s.next}</span></div></li>`).join("");
+  [...$("cList").children].forEach(li=>li.onclick=()=>{k=+li.dataset.k;acc=0;show();});
+  [...$("cTabs").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===ci));[...$("cDay").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===di));k=0;acc=0;show();}
+function show(){cDot.innerHTML="";cB.innerHTML="";const s=steps[k],C=COLORS[ci],p=LOC[s.loc].p;
+  if(k>0){const q=LOC[steps[k-1].loc].p;if(q[0]!==p[0]||q[1]!==p[1])el("path",{d:`M${q[0]} ${q[1]} L${p[0]} ${p[1]}`,stroke:C.c,"stroke-width":4,"stroke-dasharray":"2 8","stroke-linecap":"round",fill:"none"},cB);}
+  const g=el("g",{transform:`translate(${p[0]},${p[1]})`},cDot);el("circle",{r:30,fill:C.c,stroke:"#fff","stroke-width":4},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":18},g);t.textContent="YOU";
+  const lb=el("text",{y:48,"text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":17,stroke:"#E3BA82","stroke-width":4,"paint-order":"stroke"},g);lb.textContent=s.title.toUpperCase();
+  [...$("cList").children].forEach((li,j)=>{li.classList.toggle("on",j===k);li.classList.toggle("done",j<k);});}
+function tick(ts){if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;if(playing){acc+=dt;if(acc>3.4){acc=0;k=(k+1)%steps.length;show();}}requestAnimationFrame(tick);}
+COLORS.forEach((C,j)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<span class="swatch" style="background:${C.c}"></span>${C.n}`;b.onclick=()=>{ci=j;build();};$("cTabs").appendChild(b);});
+[0,1,2].forEach(j=>{const b=document.createElement("button");b.type="button";b.textContent="Day "+(j+1);b.onclick=()=>{di=j;build();};$("cDay").appendChild(b);});
+const pb=$("cPlay");pb.textContent=playing?"Pause":"Play";pb.onclick=()=>{playing=!playing;pb.textContent=playing?"Pause":"Play";};$("cRe").onclick=()=>{k=0;acc=0;show();};
+build();requestAnimationFrame(tick);
+(function(){const ta=$("coachNotes"),st=$("notesStatus");try{ta.value=localStorage.getItem("tryoutNotes")||"";}catch(e){}let t=null;ta.addEventListener("input",()=>{st.textContent="Editing…";clearTimeout(t);t=setTimeout(()=>{try{localStorage.setItem("tryoutNotes",ta.value);st.textContent="Saved on this device";}catch(e){st.textContent="Couldn't save";}},800);});})();
+})();
+</script>
