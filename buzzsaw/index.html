@@ -309,7 +309,9 @@ html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
       <div class="cue">Hit the cutter, close out</div>
       <ul>
         <li>Bounce pass to the cutter coming to your side. Lead him to the spot.</li>
-        <li>Sprint and close out on the shooter: short steps, hands high, no contact.</li>
+        <li><b>Passed to the low cutter?</b> The moment he kicks it out, sprint at the corner shooter and contest the three.</li>
+        <li><b>Passed to the high cutter?</b> Sprint right at him and contest his pull-up.</li>
+        <li>Finish in front of the shooter, between him and the rim: short choppy steps, hands high, no contact. Nobody sets a screen in Buzzsaw.</li>
         <li><b>Then:</b> closed out on the corner? Go to the corner line. Closed out on the pull-up? Go to the slot line.</li>
       </ul>
     </div>
@@ -418,7 +420,7 @@ const svg=document.getElementById("bzSvg");
 const defs=el("defs",{},svg);
 const pat=el("pattern",{id:"bzpl",width:"24",height:"8",patternUnits:"userSpaceOnUse"},defs);
 el("rect",{width:"24",height:"8",fill:C.floor},pat);el("line",{x1:"0",y1:"0",x2:"0",y2:"8",stroke:"#C99A5E","stroke-width":"0.6",opacity:"0.55"},pat);
-[["mTeal",C.teal],["mNavy",C.navy],["mPurple",C.purple],["mInk",C.ink],["mRed","#C8102E"]].forEach(([id,col])=>{const m=el("marker",{id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);});
+[["mTeal",C.teal],["mNavy",C.navy],["mPurple",C.purple],["mInk",C.ink],["mRed","#C8102E"],["mClose","#D9541A"]].forEach(([id,col])=>{const m=el("marker",{id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);});
 el("rect",{x:"-70",y:"-40",width:"640",height:"380",fill:C.floor2,rx:"8"},svg);
 el("rect",{x:"0",y:"0",width:"500",height:"300",fill:"url(#bzpl)"},svg);
 const g=el("g",{fill:"none",stroke:C.line,"stroke-width":"3"},svg);
@@ -467,13 +469,13 @@ function buildRep(lines,K){
   const pullSpot=f([228,186]);
   S(lowC,0,1.1,low,"cut");S(highC,0.15,1.15,high,"cut");
   S(highC,1.25,1.6,[f([214,176]),pullSpot]);
-  S(pullP,1.3,1.95,[start[pullP],f([150,192]),f([190,192])],"close");
-  S(kickP,1.6,2.2,[start[kickP],f([452,112]),f([456,74])],"close");
+  S(pullP,1.3,1.95,[start[pullP],f([150,178]),f([234,156])],"close");
+  S(kickP,1.6,2.2,[start[kickP],f([452,112]),f([444,52])],"close");
   const lowEnd=f([312,94]);S(lowC,1.8,3.0,[lowEnd,f([380,130]),back(lowC,wK)]);
   const rebH=f([248,80]);S(highC,2.3,2.8,[pullSpot,rebH]);S(highC,3.3,4.1,[rebH,f([150,190]),back(highC,wU)]);
   const rebS=f([272,66]);S(shooter,2.6,3.1,[start[shooter],f([380,44]),rebS]);S(shooter,3.6,4.4,[rebS,f([300,200]),back(shooter,sK)]);
-  S(pullP,2.1,3.1,[f([190,192]),back(pullP,sU)]);
-  S(kickP,2.3,3.2,[f([456,74]),back(kickP,cK)]);
+  S(pullP,2.1,3.1,[f([234,156]),f([170,200]),back(pullP,sU)]);
+  S(kickP,2.3,3.2,[f([444,52]),back(kickP,cK)]);
   const newFrontK=nl[wK][0],newFrontU=nl[wU][0];
   const rim=[250,52];
   const ballK=[{t0:0,t1:0.75,hold:kickP},{t0:0.75,t1:1.15,from:kickP,to:lowC,pass:1},{t0:1.15,t1:1.35,hold:lowC},{t0:1.35,t1:1.75,from:lowC,to:shooter,pass:1},{t0:1.75,t1:1.95,hold:shooter},
@@ -485,7 +487,7 @@ function buildRep(lines,K){
     [0,"Scissor cut",`${lowC} goes first, low in front of the rim to the ${side(K)} block. ${highC} crosses behind him to the ${side(U)} elbow.`],
     [0.75,"Cut passes",`${kickP} bounces it to ${lowC}. ${pullP} hits ${highC}.`],
     [1.3,"Kick out + pull-up",`${lowC} jump stops and kicks to ${shooter} in the ${side(K)} corner. ${highC} takes one dribble and rises up.`],
-    [1.9,"Close out",`${pullP} closes out on the pull-up. ${kickP} closes out on the corner three.`],
+    [1.9,"Close out",`No screens. ${kickP} sprints at the ${side(K)} corner shooter the moment the kick-out goes. ${pullP} sprints at the pull-up shooter. Both finish in front of their shooter, hands high, and contest the shot.`],
     [2.6,"Rotate",`${shooter} and ${highC} rebound and outlet to their wing. Everyone sprints to a new line.`]];
   const role={};LINES.forEach(L=>lines[L].forEach(id=>role[id]=roleOf(L)));
   return {segs,start,balls:[ballK,ballU],phases,next:nl,role,K,lowC,highC,kickP,pullP,shooter};
@@ -508,8 +510,8 @@ function computeJourney(F){let L=initLines();startLine=LINES.find(x=>L[x].includ
     if(role){const at=LINES.find(x=>L[x].includes(F)),next=LINES.find(x=>r.next[x].includes(F));
       const T={lowC:["Low cutter",`Cut in front of the rim to the ${sideW(K)} block, catch the bounce pass, jump stop, and kick it out to the ${sideW(K)} corner.`],
         highC:["High cutter",`Cross behind the low cutter to the ${sideW(U)} elbow. Catch, one dribble, pull-up. Rebound it and pass it out to the ${sideW(U)} wing.`],
-        kickP:["Passer, then close out",`Bounce pass to the low cutter, then sprint and close out on the ${sideW(K)} corner shooter.`],
-        pullP:["Passer, then close out",`Bounce pass to the high cutter, then close out on the pull-up.`],
+        kickP:["Passer, then close out",`Bounce pass to the low cutter. The moment he kicks it out, sprint at the ${sideW(K)} corner shooter and contest the three, hands high. No screen.`],
+        pullP:["Passer, then close out",`Bounce pass to the high cutter at the elbow, then sprint at him and contest his pull-up. Finish in front of him, between him and the rim, hands high. No screen.`],
         shooter:["Corner shooter",`Catch the kick-out and shoot the three. Rebound it and pass it out to the ${sideW(K)} wing.`]}[role];
       out.push({n,role,at,next,title:T[0],text:T[1]});}
     L=r.next;}
@@ -534,10 +536,12 @@ function ballAt(tl,t){for(const k of tl){if(t<k.t0||t>=k.t1)continue;const u=(t-
   const z=k.toPt||(()=>{const p=posAt(k.to,k.t1);return [p[0]+11,p[1]-11];})();
   const e=k.arc?u:ease(u);return [a[0]+(z[0]-a[0])*e,a[1]+(z[1]-a[1])*e-(k.arc?Math.sin(Math.PI*u)*k.arc:0)];}
   const lastK=tl[tl.length-1];const p=posAt(lastK.hold,t);return [p[0]+11,p[1]-11];}
+function closeTag(path,op){const a=path[path.length-2],z=path[path.length-1];const x=(a[0]+z[0])/2+(z[0]<250?-46:46),y=(a[1]+z[1])/2;const g=el("g",{transform:`translate(${x},${y})`,opacity:op},gTrail);el("rect",{x:-40,y:-11,width:80,height:22,rx:11,fill:"#fff",stroke:"#D9541A","stroke-width":2},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#D9541A","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":13},g);t.textContent="CLOSE OUT";}
 function drawTrails(){gTrail.innerHTML="";const hl=walk&&follow;
   for(const id in rep.segs)rep.segs[id].forEach(q=>{const mine=hl&&+id===follow;if(!q.trail&&!mine)return;
-    const col=mine?RED:(q.trail==="cut"?C.teal:ROLECOL[rep.role[id]]);const mk=mine?"mRed":q.trail==="cut"?"mTeal":rep.role[id]==="pass"?"mNavy":"mPurple";
-    el("path",{d:smoothD(trim(q.path,18,18)),fill:"none",stroke:col,"stroke-width":mine?"5":"4","stroke-linecap":"round",opacity:hl&&!mine?"0.18":"0.85","marker-end":`url(#${mk})`},gTrail);});
+    const cl=q.trail==="close";const col=mine?RED:(q.trail==="cut"?C.teal:cl?"#D9541A":ROLECOL[rep.role[id]]);const mk=mine?"mRed":q.trail==="cut"?"mTeal":cl?"mClose":rep.role[id]==="pass"?"mNavy":"mPurple";
+    el("path",{d:smoothD(trim(q.path,18,18)),fill:"none",stroke:col,"stroke-width":mine?"5":"4","stroke-linecap":"round","stroke-dasharray":cl?"10 5":"none",opacity:hl&&!mine?"0.18":"0.85","marker-end":`url(#${mk})`},gTrail);
+    if(cl)closeTag(q.path,hl&&!mine?0.25:1);});
   rep.balls.forEach(tl=>tl.forEach(k=>{if(!k.pass)return;const a=posAt(k.from,k.t0),z=posAt(k.to,k.t1);const mine=hl&&(k.from===follow||k.to===follow);
     el("path",{d:smoothD(trim([a,z],18,20)),fill:"none",stroke:mine?RED:C.ink,"stroke-width":mine?"3":"2.5","stroke-dasharray":"8 6",opacity:hl&&!mine?"0.18":"0.8","marker-end":`url(#${mine?"mRed":"mInk"})`},gTrail);}));}
 const phaseTitle=document.getElementById("phaseTitle"),phaseText=document.getElementById("phaseText"),repTag=document.getElementById("repTag"),list=document.getElementById("phaseList"),fsCap=document.getElementById("fsCap"),fsSub=document.getElementById("fsSub");
@@ -616,9 +620,9 @@ function smoothD(p){if(p.length<3)return "M"+p.map(q=>q[0].toFixed(1)+" "+q[1].t
 /* ---------- stages ---------- */
 const STAGES=[
  {name:"Cut and kick",lines:{LS:4,RW:3,RC:3},flip:false,coach:false,tag:"Stage 1 · 3 lines · 10 per basket",
-  isNew:"Just the kick-out side: one cutter, one passer, one shooter, one ball. This is the heart of the drill.",
-  say:"“Cut hard, jump stop, kick it. Passer, hit him and go close out.”",
-  steps:["Walk it with no ball, 3–4 times through every line.","Add the ball. Walk, then jog.","Add the closeout: the passer sprints at the corner shooter, hands high.","Game speed."],
+  isNew:"Just the kick-out side: one cutter, one passer, one shooter, one ball. The passer bounces it to the cutter. When the cutter kicks it out, the passer sprints at the corner shooter to contest the three.",
+  say:"“Cut hard, jump stop, kick it. Passer: the second it’s kicked, sprint at the shooter, hands up.”",
+  steps:["Walk it with no ball, 3–4 times through every line.","Add the ball. Walk, then jog.","Add the closeout: when the cutter kicks it out, the passer sprints at the corner shooter and contests the three, hands high.","Game speed."],
   rot:"Left slot → right wing → right corner → left slot. The shooter rebounds, outlets to the next passer, then goes to the left slot.",
   goal:"10 reps in a row with a jump stop, an on-time kick and a closeout every time."},
  {name:"The scissor",lines:{LS:3,RS:3,RW:2,RC:2},flip:false,coach:true,tag:"Stage 2 · 4 lines + coach · 10 per basket",
@@ -628,7 +632,7 @@ const STAGES=[
   rot:"Left slot → right wing → right corner → right slot → left slot. The high cutter rebounds his pull-up, passes it back to the coach and goes to the left slot.",
   goal:"10 reps in a row with no collisions and the low cutter always going first."},
  {name:"Two passers",lines:{LS:4,RS:4,LW:4,RW:4,RC:4},flip:false,coach:false,tag:"Stage 3 · 5 lines · all 20 at one basket",
-  isNew:"A player takes the coach's spot at the left wing. Now there are two passers and two closeouts, and it's the real Buzzsaw rotation, with the kick-out always to the right.",
+  isNew:"A player takes the coach's spot at the left wing. Now there are two passers and two closeouts (left wing contests the pull-up, right wing contests the corner three), and it's the real Buzzsaw rotation, with the kick-out always to the right.",
   say:"“Two balls, two passes, two closeouts. Then sprint to your new line.”",
   steps:["Walk one full lap so everyone has been in all five lines.","Jog it.","Add the closeouts on both shots.","Game speed for 2 minutes. Count balls on the floor: zero."],
   rot:"Left slot → right wing → right corner → right slot → left wing → left slot. These are the real Buzzsaw rules.",
@@ -645,7 +649,7 @@ const svg=document.getElementById("bSvg");
 const defs=el("defs",{},svg);
 const pat=el("pattern",{id:"bpl",width:"24",height:"8",patternUnits:"userSpaceOnUse"},defs);
 el("rect",{width:"24",height:"8",fill:C.floor},pat);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"#C99A5E","stroke-width":"0.6",opacity:"0.55"},pat);
-[["bTeal",C.teal],["bNavy",C.navy],["bPurple",C.purple],["bInk",C.ink]].forEach(([id,col])=>{const m=el("marker",{id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);});
+[["bTeal",C.teal],["bNavy",C.navy],["bPurple",C.purple],["bInk",C.ink],["bClose","#D9541A"]].forEach(([id,col])=>{const m=el("marker",{id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);});
 el("rect",{x:-70,y:-40,width:640,height:430,fill:"#D6A96E",rx:8},svg);
 el("rect",{x:0,y:0,width:500,height:300,fill:"url(#bpl)"},svg);
 const g=el("g",{fill:"none",stroke:C.line,"stroke-width":3},svg);
@@ -691,11 +695,11 @@ function buildRep(lines,K){
   shift(sU,0.4,1.1);shift(sK,0.5,1.2);shift(wK,1.2,1.8);shift(wU,1.2,1.8);shift(cK,2.1,2.7);
   const rim=[250,52],rebS=f([272,66]),rebH=f([248,80]),pullSpot=f([228,186]);
   S(lowC,0,1.1,[start[lowC],f([200,172]),f([252,112]),f([312,94])],"cut");
-  S(kickP,1.6,2.2,[start[kickP],f([452,112]),f([456,74])],"close");
+  S(kickP,1.6,2.2,[start[kickP],f([452,112]),f([444,52])],"close");
   S(lowC,1.8,3.0,[f([312,94]),f([380,130]),back(lowC,wK)]);
   S(shooter,2.6,3.1,[start[shooter],f([380,44]),rebS]);
   S(shooter,3.6,4.4,[rebS,f([300,200]),back(shooter,has(sK)?sK:sU)]);
-  S(kickP,2.3,3.2,[f([456,74]),back(kickP,cK)]);
+  S(kickP,2.3,3.2,[f([444,52]),back(kickP,cK)]);
   const newK=nl[wK][0];
   const ballK=[{t0:0,t1:0.75,hold:kickP},{t0:0.75,t1:1.15,from:kickP,to:lowC},{t0:1.15,t1:1.35,hold:lowC},{t0:1.35,t1:1.75,from:lowC,to:shooter},{t0:1.75,t1:1.95,hold:shooter},
     {t0:1.95,t1:2.6,from:shooter,toPt:rim,arc:60},{t0:2.6,t1:2.9,fromPt:rim,toPt:rebS},{t0:2.9,t1:3.1,rest:rebS},{t0:3.1,t1:3.2,hold:shooter},{t0:3.2,t1:3.6,from:shooter,to:newK},{t0:3.6,t1:99,hold:newK}];
@@ -704,7 +708,7 @@ function buildRep(lines,K){
     S(highC,0.15,1.15,[start[highC],f([304,214]),f([252,190]),f([214,176])],"cut");S(highC,1.25,1.6,[f([214,176]),pullSpot]);
     S(highC,2.3,2.8,[pullSpot,rebH]);S(highC,3.3,4.1,[rebH,f([150,190]),back(highC,has(wU)?wU:sU)]);
     const src=pullP!=null?pullP:"coach";
-    if(pullP!=null){S(pullP,1.3,1.95,[start[pullP],f([150,192]),f([190,192])],"close");S(pullP,2.1,3.1,[f([190,192]),back(pullP,sU)]);}
+    if(pullP!=null){S(pullP,1.3,1.95,[start[pullP],f([150,178]),f([234,156])],"close");S(pullP,2.1,3.1,[f([234,156]),f([170,200]),back(pullP,sU)]);}
     const dest=pullP!=null?nl[wU][0]:"coach";
     ballU=[{t0:0,t1:0.8,hold:src},{t0:0.8,t1:1.15,from:src,to:highC},{t0:1.15,t1:1.7,hold:highC},{t0:1.7,t1:2.3,from:highC,toPt:rim,arc:34},{t0:2.3,t1:2.6,fromPt:rim,toPt:rebH},{t0:2.6,t1:2.8,rest:rebH},{t0:2.8,t1:2.9,hold:highC},{t0:2.9,t1:3.3,from:highC,to:dest},{t0:3.3,t1:99,hold:dest}];
   }
@@ -713,12 +717,12 @@ function buildRep(lines,K){
     [0,"Cut",`${lowC} cuts in front of the rim to the ${side(K)} block.`],
     [0.75,"Pass",`${kickP} bounces it to ${lowC} on the cut.`],
     [1.3,"Kick out",`${lowC} jump stops and kicks to ${shooter} in the corner.`],
-    [1.9,"Close out",`${kickP} sprints at the shooter, hands high.`],
+    [1.9,"Close out",`The moment ${lowC} kicks it out, ${kickP} sprints at the corner shooter and contests the three, hands high. No screen, just a closeout.`],
     [2.6,"Rotate",`${shooter} rebounds and outlets to the next passer. Everyone sprints to a new line.`]]:[
     [0,"Scissor cut",`${lowC} goes first, low to the ${side(K)} block. ${highC} crosses behind him to the ${side(U)} elbow.`],
     [0.75,"Cut passes",`${kickP} bounces it to ${lowC}. ${pullP!=null?pullP:"The coach"} hits ${highC}.`],
     [1.3,"Kick out + pull-up",`${lowC} kicks to ${shooter} in the corner. ${highC} takes one dribble and pulls up.`],
-    [1.9,"Close out",pullP!=null?`${pullP} closes out on the pull-up. ${kickP} closes out on the corner.`:`${kickP} closes out on the corner.`],
+    [1.9,"Close out",pullP!=null?`No screens. ${kickP} sprints at the corner shooter as soon as the kick-out goes. ${pullP} sprints at the pull-up shooter. Both contest the shot, hands high.`:`${kickP} sprints at the corner shooter as soon as the kick-out goes. Hands high, contest the three.`],
     [2.6,"Rotate",`Shooters rebound and outlet. Everyone sprints to a new line.`]];
   const role={};for(const L in lines)lines[L].forEach(id=>role[id]=roleOf(L));
   return {segs,start,balls:[ballK,ballU],phases,next:nl,role};
@@ -736,7 +740,8 @@ function ballAt(tl,t){for(const k of tl){if(t<k.t0||t>=k.t1)continue;const u=(t-
   const A=k.from!=null?at(k.from,k.t0):k.fromPt,Z=k.to!=null?at(k.to,k.t1):k.toPt,a=[A[0]+(k.from!=null?12:0),A[1]-(k.from!=null?12:0)],z=[Z[0]+(k.to!=null?12:0),Z[1]-(k.to!=null?12:0)];
   return [a[0]+(z[0]-a[0])*u,a[1]+(z[1]-a[1])*u-(k.arc?Math.sin(Math.PI*u)*k.arc:0)];}
   return null;}
-function drawTrails(){gTrail.innerHTML="";for(const id in rep.segs)rep.segs[id].forEach(q=>{if(!q.trail)return;const col=q.trail==="cut"?C.teal:C.navy;el("path",{d:smoothD(trim(q.path,18,18)),fill:"none",stroke:col,"stroke-width":3.5,"stroke-linecap":"round",opacity:.75,"marker-end":`url(#b${q.trail==="cut"?"Teal":"Navy"})`},gTrail);});}
+function drawTrails(){gTrail.innerHTML="";for(const id in rep.segs)rep.segs[id].forEach(q=>{if(!q.trail)return;const cl=q.trail==="close";el("path",{d:smoothD(trim(q.path,18,18)),fill:"none",stroke:cl?"#D9541A":C.teal,"stroke-width":3.5,"stroke-linecap":"round","stroke-dasharray":cl?"10 5":"none",opacity:.85,"marker-end":`url(#b${cl?"Close":"Teal"})`},gTrail);
+  if(cl){const a=q.path[q.path.length-2],z=q.path[q.path.length-1];const x=(a[0]+z[0])/2+(z[0]<250?-46:46),y=(a[1]+z[1])/2;const g=el("g",{transform:`translate(${x},${y})`,opacity:1},gTrail);el("rect",{x:-40,y:-11,width:80,height:22,rx:11,fill:"#fff",stroke:"#D9541A","stroke-width":2},g);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#D9541A","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":13},g);t.textContent="CLOSE OUT";}});}
 function newRep(){repN++;const K=st.flip?(repN%2?"R":"L"):"R";rep=buildRep(lines,K);tt=0;curPhase=-1;
   for(const id in rep.role)P[id].c.setAttribute("fill",ROLECOL[rep.role[id]]);drawTrails();}
 function setPhase(){let k=0;rep.phases.forEach((p,i)=>{if(tt>=p[0])k=i;});if(k===curPhase)return;curPhase=k;const p=rep.phases[k];
