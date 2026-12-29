@@ -232,6 +232,42 @@ html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
   </div>
 </section>
 
+<section id="myline" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">Confused? Tap your line</div>
+    <h2>What do I do from here?</h2>
+    <p>Tap the line you're standing in. Every line has two jobs, depending on which side the kick-out goes. You're the red player.</p>
+  </div>
+  <div class="tabs" id="lnTabs" role="group" aria-label="Pick your line">
+    <button type="button" data-l="LS">Left slot</button><button type="button" data-l="RS">Right slot</button>
+    <button type="button" data-l="LW">Left wing</button><button type="button" data-l="RW">Right wing</button>
+    <button type="button" data-l="LC">Left corner</button><button type="button" data-l="RC">Right corner</button>
+  </div>
+  <div class="toggles modes" id="lnSide" style="margin-top:10px">
+    <button type="button" data-k="same" aria-pressed="true">Kick-out comes to my side</button>
+    <button type="button" data-k="opp" aria-pressed="false">Kick-out goes to the other side</button>
+  </div>
+  <div class="stage" style="margin-top:14px">
+    <div class="court-box"><svg id="lnSvg" viewBox="-70 -40 640 400" role="img" aria-label="Animated court showing your job from the line you picked"></svg></div>
+    <div class="panel">
+      <div class="now">
+        <div class="tag" id="lnTag"></div>
+        <h3 id="lnTitle"></h3>
+      </div>
+      <ol class="path-list" id="lnList"></ol>
+      <div class="controls">
+        <button class="primary" id="lnPlay" type="button">Pause</button>
+        <button id="lnRe" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><div class="cue">Which job is mine?</div><h3>Watch the last shot</h3><p>Sides take turns every rep. If the last kick-out went to the right corner, this one goes to the left corner. Coach can yell "Right!" or "Left!" before each rep while you're learning.</p></div>
+    <div class="card"><div class="cue">The ball</div><h3>Front of the wing has it</h3><p>The rebounder outlets to the front of the wing line on his side. If you're at the front of a wing line, you should have a ball before the cutters go.</p></div>
+    <div class="card"><div class="cue">Lost?</div><h3>Go to the slot</h3><p>If you don't know where to go, jog to the back of the nearest slot line and say so. Next rep, tap your line here and check.</p></div>
+  </div>
+</section>
+
 <section id="build" class="hide-video">
   <div class="sec-head">
     <div class="eyebrow">How we teach it · 3 → 4 → 5 → 6 lines</div>
@@ -768,6 +804,105 @@ document.getElementById("bSpeed").onclick=e=>{speedI=(speedI+1)%3;e.target.textC
 document.getElementById("bRe").onclick=reset;
 pick(0);requestAnimationFrame(tick);
 window.__bz={get lines(){return lines},pick,step(){tt=REP-0.001;}};
+})();
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const C={floor:"#E3BA82",paint:"#CF9A5C",line:"#FFFBF3",navy:"#1B2A4A",teal:"#0C7C73",purple:"#6B4FA0",ball:"#E8601C",ink:"#131A26",red:"#C8102E",close:"#D9541A"};
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function along(path,t){const L=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);L.push(d);tot+=d;}
+  if(!tot)return path[0];let d=t*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const u=L[i]?clamp(d/L[i],0,1):1;return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}d-=L[i];}return path[path.length-1];}
+function trim(path,a,b){const p=path.map(q=>q.slice());const s0=p[0],s1=p[1];let d=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);if(d>a)p[0]=[s0[0]+(s1[0]-s0[0])*a/d,s0[1]+(s1[1]-s0[1])*a/d];const n=p.length-1,e0=p[n-1],e1=p[n];d=Math.hypot(e1[0]-e0[0],e1[1]-e0[1]);if(d>b)p[n]=[e1[0]-(e1[0]-e0[0])*b/d,e1[1]-(e1[1]-e0[1])*b/d];return p;}
+function smoothD(p){if(p.length<3)return "M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");let d="M"+p[0][0]+" "+p[0][1];for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=` Q${p[i][0]} ${p[i][1]} ${m[0]} ${m[1]}`;}const l=p[p.length-1];return d+` L${l[0]} ${l[1]}`;}
+
+/* ---------- court ---------- */
+const svg=document.getElementById("lnSvg");const defs=el("defs",{},svg);
+const pat=el("pattern",{id:"lnpl",width:24,height:8,patternUnits:"userSpaceOnUse"},defs);el("rect",{width:24,height:8,fill:C.floor},pat);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"#C99A5E","stroke-width":.6,opacity:.55},pat);
+[["lnRed",C.red],["lnInk",C.ink],["lnClose",C.close]].forEach(([id,c])=>{const m=el("marker",{id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:c},m);});
+el("rect",{x:-70,y:-40,width:640,height:400,fill:"#D6A96E",rx:8},svg);el("rect",{x:0,y:0,width:500,height:300,fill:"url(#lnpl)"},svg);
+const g=el("g",{fill:"none",stroke:C.line,"stroke-width":3},svg);
+el("rect",{x:170,y:0,width:160,height:190,fill:C.paint,stroke:C.line},g);el("path",{d:"M190 190 A60 60 0 0 0 310 190"},g);el("path",{d:"M190 190 A60 60 0 0 1 310 190","stroke-dasharray":"8 8"},g);
+el("path",{d:"M59.6 0 A197.5 197.5 0 1 0 440.4 0"},g);el("line",{x1:220,y1:40,x2:280,y2:40,"stroke-width":4},g);el("circle",{cx:250,cy:52,r:9,stroke:C.ball},g);el("path",{d:"M0 300 V0 H500 V300",stroke:C.line,"stroke-width":4},g);
+const SPOT={LS:[172,262],RS:[328,262],LW:[62,172],RW:[438,172],LC:[30,34],RC:[470,34]};
+const LBL={LS:["LEFT SLOT",172,330,"middle"],RS:["RIGHT SLOT",328,330,"middle"],LW:["LEFT WING",-24,140,"middle"],RW:["RIGHT WING",524,140,"middle"],LC:["LEFT CORNER",-66,-22,"start"],RC:["RIGHT CORNER",566,-22,"end"]};
+const lblEl={};for(const k in LBL){const [t,x,y,a]=LBL[k];const e=el("text",{x,y,"text-anchor":a,fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":14},svg);e.textContent=t;lblEl[k]=e;}
+const gHome=el("g",{},svg),gArrow=el("g",{},svg),gMates=el("g",{},svg),gYou=el("g",{},svg),gBall=el("g",{},svg);
+for(const k in SPOT)el("circle",{cx:SPOT[k][0],cy:SPOT[k][1],r:15,fill:"none",stroke:"#8C7350","stroke-width":2,"stroke-dasharray":"4 4"},gHome);
+const you=el("g",{},gYou);el("circle",{r:25,fill:"none",stroke:C.red,"stroke-width":4},you);el("circle",{r:16,fill:C.red,stroke:"#fff","stroke-width":2.5},you);
+const yt=el("text",{y:-31,"text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":17},you);yt.textContent="YOU";
+const ball=el("g",{},gBall);el("circle",{r:8,fill:C.ball,stroke:"#5A2100","stroke-width":1.5},ball);el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":1},ball);
+const tf=(n,p)=>n.setAttribute("transform",`translate(${p[0]},${p[1]})`);
+
+/* ---------- jobs, drawn for a right-side line; left-side lines are the mirror ---------- */
+const RIM=[250,52];
+const JOBS={
+ W:{same:{title:"Passer, then close out on the corner",next:"corner",steps:[
+   {t:"Front of your line",a:"Catch the outlet so you have a ball",you:[[438,172]],ball:[[272,66],[438,172]]},
+   {t:"The low cutter comes to your block",a:"Bounce pass to him at the {s} block",you:null,mates:{C:[312,94]},ball:[[438,172],[312,94]]},
+   {t:"He jump stops",a:"Watch him kick it out to your corner",mates:{C:[312,94],S:[470,34]},ball:[[312,94],[470,34]]},
+   {t:"The kick-out leaves his hands",a:"Close out: sprint at the corner shooter, hands high",close:true,you:[[438,172],[452,112],[440,68]],mates:{S:[470,34]},ball:[[470,34],RIM],arc:60},
+   {t:"After the shot",a:"Go to the back of the {s} corner line",you:[[440,68],[500,50],[536,52]]}]},
+  opp:{title:"Passer, then close out on the pull-up",next:"slot",steps:[
+   {t:"Front of your line",a:"Catch the outlet so you have a ball",you:[[438,172]],ball:[[252,80],[438,172]]},
+   {t:"The high cutter crosses to your elbow",a:"Bounce pass to him at the {s} elbow",mates:{C:[286,176]},ball:[[438,172],[286,176]]},
+   {t:"He takes one dribble",a:"Close out on his pull-up. Finish in front of him, hands high",close:true,you:[[438,172],[350,178],[262,146]],mates:{C:[272,186]},ball:[[272,186],RIM],arc:34},
+   {t:"After the shot",a:"Go to the back of the {s} slot line",you:[[262,146],[320,210],[328,320]]}]}},
+ S:{same:{title:"High cutter: pull-up",next:"wing",steps:[
+   {t:"The low cutter goes first",a:"Wait one step. Let him go in front of you",you:[[328,262]],mates:{C:[252,112]}},
+   {t:"He's past you",a:"Cross behind him to the {o} elbow",you:[[328,262],[304,214],[252,190],[214,176]]},
+   {t:"You're at the elbow",a:"Catch the bounce pass from the {o} wing",mates:{P:[62,172]},ball:[[62,172],[214,176]]},
+   {t:"You caught it",a:"One dribble and pull up",you:[[214,176],[228,186]],ball:[[228,186],RIM],arc:34,mates:{P:[234,156]}},
+   {t:"The shot goes up",a:"Rebound your own shot and pass it out to the {o} wing",you:[[228,186],[248,80]],ball:[[248,80],[62,172]]},
+   {t:"After the outlet",a:"Go to the back of the {o} wing line",you:[[248,80],[150,190],[8,212]]}]},
+  opp:{title:"Low cutter: kick-out",next:"wing",steps:[
+   {t:"Start of the rep",a:"Go first: cut low in front of the rim to the {o} block",you:[[328,262],[300,172],[248,112],[188,94]]},
+   {t:"You're at the block",a:"Catch the bounce pass from the {o} wing and jump stop",mates:{P:[62,172]},ball:[[62,172],[188,94]]},
+   {t:"Feet set",a:"Kick it out to the {o} corner",mates:{S:[30,34]},ball:[[188,94],[30,34]]},
+   {t:"After the kick-out",a:"Go to the back of the {o} wing line",you:[[188,94],[120,130],[8,212]]}]}},
+ C:{same:{title:"Corner shooter",next:"slot",steps:[
+   {t:"Before the rep",a:"Feet set behind the line, hands ready",you:[[470,34]],mates:{C:[312,94]}},
+   {t:"The low cutter jump stops",a:"Catch the kick-out",mates:{C:[312,94]},ball:[[312,94],[470,34]]},
+   {t:"You caught it",a:"Shoot the three over the closeout",mates:{P:[444,52]},ball:[[470,34],RIM],arc:60},
+   {t:"The shot goes up",a:"Rebound your own shot",you:[[470,34],[380,44],[272,66]],ball:[[RIM[0],RIM[1]],[272,66]]},
+   {t:"You have the rebound",a:"Outlet it to the front of the {s} wing line",ball:[[272,66],[438,172]],mates:{P:[438,172]}},
+   {t:"After the outlet",a:"Go to the back of the {s} slot line",you:[[272,66],[300,200],[328,320]]}]},
+  opp:{title:"Not your turn",next:null,steps:[
+   {t:"The kick-out goes to the {o} corner",a:"Stay set at the front of your line. You shoot next rep",you:[[470,34]]}]}}};
+const MATE={C:["Cutter",C.teal],S:["Shooter",C.purple],P:["Passer",C.navy]};
+
+let line="RW",kind="same",steps=[],si=0,t=0,playing=!reduce,last=null,end=false;
+const side=L=>L[0]==="L"?"left":"right",other=L=>L[0]==="L"?"right":"left";
+function build(){const job=JOBS[line[1]][kind],m=line[0]==="L"?(p=>[500-p[0],p[1]]):(p=>p);
+  const fill=s=>s.replace(/\{s\}/g,side(line)).replace(/\{o\}/g,other(line));
+  let pos=m(SPOT[line]);steps=job.steps.map(s=>{const o={t:fill(s.t),a:fill(s.a),close:s.close,arc:s.arc};o.path=s.you?s.you.map(m):[pos];if(o.path.length===1)o.path=[o.path[0]];o.from=pos;pos=o.path[o.path.length-1];o.ball=s.ball?s.ball.map(m):null;o.mates={};for(const k in (s.mates||{}))o.mates[k]=m(s.mates[k]);return o;});
+  document.getElementById("lnTag").textContent=`${side(line)} ${line[1]==="S"?"slot":line[1]==="W"?"wing":"corner"} · ${kind==="same"?"kick-out to my side":"kick-out to the other side"}`;
+  document.getElementById("lnTitle").textContent=job.title;
+  const L=document.getElementById("lnList");L.innerHTML="";steps.forEach((s,i)=>{const li=document.createElement("li");li.innerHTML=`<span class="n">${i+1}</span><div><small>When: ${s.t}</small><b>${s.a}</b></div>`;li.onclick=()=>{si=i;t=0;end=false;mark();};L.appendChild(li);});
+  if(job.next){const li=document.createElement("li");li.innerHTML=`<span class="n">↻</span><div><small>Next rep</small><b>You're in a new line now. Tap it above to see your next job.</b></div>`;L.appendChild(li);}
+  for(const k in lblEl)lblEl[k].setAttribute("font-weight",k===line?900:800),lblEl[k].setAttribute("fill",k===line?C.red:"#3A2A18");
+  document.querySelectorAll("#lnTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===line));
+  document.querySelectorAll("#lnSide button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===kind));
+  si=0;t=0;end=false;mark();}
+function mark(){const lis=[...document.getElementById("lnList").children];lis.forEach((li,i)=>{li.classList.toggle("on",end?i===lis.length-1:i===si);li.classList.toggle("done",!end&&i<si);});
+  gArrow.innerHTML="";gMates.innerHTML="";const s=steps[si];if(end)return;
+  for(const k in s.mates){const [lab,col]=MATE[k],p=s.mates[k];const mg=el("g",{transform:`translate(${p[0]},${p[1]})`,opacity:.9},gMates);el("circle",{r:15,fill:col,stroke:"#fff","stroke-width":2.5},mg);const tx=el("text",{y:30,"text-anchor":"middle",fill:"#131A26","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":13},mg);tx.textContent=lab.toUpperCase();}
+  if(s.path.length>1)el("path",{d:smoothD(trim(s.path,18,18)),fill:"none",stroke:s.close?C.close:C.red,"stroke-width":5,"stroke-linecap":"round","stroke-dasharray":s.close?"10 5":"none",opacity:.85,"marker-end":`url(#${s.close?"lnClose":"lnRed"})`},gArrow);
+  if(s.ball&&!(s.ball[1][0]===RIM[0]&&s.ball[1][1]===RIM[1]))el("path",{d:smoothD(trim(s.ball,16,18)),fill:"none",stroke:C.ink,"stroke-width":2.5,"stroke-dasharray":"8 6",opacity:.8,"marker-end":"url(#lnInk)"},gArrow);}
+function render(){const s=steps[si],u=ease(clamp(t/1.3,0,1));tf(you,s.path.length>1?along(s.path,u):s.path[0]);
+  if(s.ball){const a=s.ball[0],z=s.ball[1];const v=clamp((t-0.15)/1.0,0,1);tf(ball,[a[0]+12+(z[0]-a[0])*v,a[1]-12+(z[1]-a[1])*v-(s.arc?Math.sin(Math.PI*v)*s.arc:0)]);ball.style.display="";}
+  else{const p=s.path.length>1?along(s.path,u):s.path[0];const prev=steps[si-1];ball.style.display=(si===0||!prev||!prev.ball)?"none":"none";tf(ball,[p[0]+12,p[1]-12]);}}
+function tick(ts){if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;
+  if(playing&&steps.length){t+=dt;if(end){if(t>2.6){end=false;si=0;t=0;mark();}}else{if(t>3.1){if(si+1<steps.length){si++;t=0;mark();}else{end=true;t=0;mark();}}render();}}
+  requestAnimationFrame(tick);}
+document.querySelectorAll("#lnTabs button").forEach(b=>b.onclick=()=>{line=b.dataset.l;build();render();});
+document.querySelectorAll("#lnSide button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;build();render();});
+const pb=document.getElementById("lnPlay");pb.textContent=playing?"Pause":"Play";pb.onclick=()=>{playing=!playing;pb.textContent=playing?"Pause":"Play";};
+document.getElementById("lnRe").onclick=()=>{build();render();};
+build();render();requestAnimationFrame(tick);
+window.__ln={set(l,k){line=l;kind=k;build();render();},go(i){si=i;t=1.4;end=false;mark();render();}};
 })();
 </script>
 </body></html>
