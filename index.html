@@ -123,6 +123,7 @@ div.play.ready:hover{border-color:#35C978}
 .play.ready a.open:hover{color:#35C978}
 .play.ready a.where{background:#1E9E5A}
 .play.ready a.where:hover{background:#167A45}
+.play .links{flex-wrap:wrap}
 .play.ready .dia{background:#13241B}
 .play.soon{opacity:.62}
 .play.soon .tag{background:var(--line);color:var(--muted)}
@@ -153,6 +154,7 @@ footer b{color:var(--ink);font-family:var(--display);font-weight:800;text-transf
     <a class="t" href="#ch-zone">Vs zone</a>
     <a class="t" href="#ch-special">Special</a>
     <a class="t" href="#ch-defense">Defense</a>
+    <a class="t" href="#ch-tryouts">Tryouts</a>
     <a class="t" href="#ch-warmups">Warmups</a>
     <a class="t" href="#way">Our way</a>
     <a class="t" href="#staff">Staff</a>
@@ -303,6 +305,13 @@ const PLAYBOOK={
       {id:"mand",call:"TBD",vs:"Base man-to-man",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[],xs:[[240,240],[100,160],[400,160],[160,80],[340,80]],arrows:[]}},
       {id:"zoned",call:"TBD",vs:"Zone defense",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[],xs:[[200,200],[300,200],[110,90],[250,70],[390,90]],arrows:[]}}
     ]},
+    {id:"ch-tryouts",label:"Tryouts",title:"Tryouts",blurb:"Three days, four stations, 55 players down to 20.",items:[
+      {id:"tryouts",ready:true,noPath:true,openLabel:"Open tryouts",call:"Tryouts",vs:"3 days · 4 stations · 55 → 20",status:"live",url:"tryouts/",
+       extra:[["Day 1","tryouts/#day1"],["Day 2","tryouts/#day2"],["Day 3","tryouts/#day3"],["Score sheets","tryouts/tryout-sheets.pdf"],["Station cards","tryouts/station-cards.pdf"]],
+       summary:"Screen and cut, Compete, the shooting machine and handle-and-pass, each with levels. Then 4-on-4 and 5-on-5 on the short courts, with kids regrouped by level each day. Tap your color to see where you go.",
+       chips:["Stations","Levels","Games","Regroup"],
+       diagram:{spots:[[90,80],[410,80],[90,230],[410,230]],arrows:[{from:[90,80],to:[410,80],kind:"cut"},{from:[410,80],to:[410,230],kind:"cut"},{from:[410,230],to:[90,230],kind:"cut"},{from:[90,230],to:[90,80],kind:"cut"}]}}
+    ]},
     {id:"ch-warmups",label:"Warmups & drills",title:"Warmups & drills",blurb:"How we get loose, and how we look doing it.",items:[
       {id:"buzzsaw",ready:true,pathHash:"#myline",pathLabel:"What do I do?",call:"Buzzsaw",vs:"Pregame warmup · 12 players, 2 balls",status:"live",url:"buzzsaw/",
        summary:"Scissor cuts through the lane, cut passes, a kick-out three and a short pull-up at the same time. Everyone rotates through five jobs.",
@@ -372,11 +381,12 @@ PLAYBOOK.chapters.forEach((ch,ci)=>{
     const card=document.createElement("div");card.className="play"+(live?" live":" soon")+(live&&it.ready?" ready":"");card.id=it.id;
     const dia=document.createElement("div");dia.className="dia";dia.appendChild(diagram(it.diagram||{}));card.appendChild(dia);
     const tx=document.createElement("div");tx.className="txt";
-    tx.innerHTML=`<div class="vs"></div><h3></h3><p></p><div class="chips"></div>${live?'<div class="links"><a class="go open">Open play</a>'+(it.noPath?"":'<a class="where"></a>')+'</div>':""}`;
+    tx.innerHTML=`<div class="vs"></div><h3></h3><p></p><div class="chips"></div>${live?'<div class="links"><a class="go open">'+(it.openLabel||"Open play")+'</a>'+(it.noPath?"":'<a class="where"></a>')+'</div>':""}`;
     tx.querySelector(".vs").textContent=live?it.vs:"Coming soon";tx.querySelector("h3").textContent=live?it.call:it.vs;tx.querySelector("p").textContent=it.summary;
     it.chips.forEach((c,i)=>{const s=document.createElement("span");s.textContent=(i+1)+" "+c;tx.querySelector(".chips").appendChild(s);});
     if(live){const o=tx.querySelector("a.open");o.href=it.url;o.target="_blank";o.rel="noopener";
       const w=tx.querySelector("a.where");if(w){w.textContent=it.pathLabel||"Where do I go?";w.href=it.url+(it.pathHash||"#path");w.target="_blank";w.rel="noopener";}}
+    if(live&&it.extra){const L=tx.querySelector(".links");it.extra.forEach(([t,h])=>{const a=document.createElement("a");a.className="where";a.textContent=t;a.href=h;a.target="_blank";a.rel="noopener";L.appendChild(a);});}
     card.appendChild(tx);
     const tag=document.createElement("span");tag.className="tag";tag.textContent=live?(it.ready?"✓ Finished · ready to use":"In the book"):"Coming soon";card.appendChild(tag);
     cards.appendChild(card);
