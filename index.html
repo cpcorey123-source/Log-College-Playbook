@@ -239,13 +239,17 @@ footer b{color:var(--ink);font-family:var(--display);font-weight:800;text-transf
    ===================================================================== */
 const PLAYBOOK={
   recognition:[
-    {see:"Every defender follows a man",def:"Man-to-man",call:"Horns / Split / Minuteman",href:"#ch-man",d:"man"},
+    {see:"Every defender follows a man",def:"Man-to-man",call:"Princeton / Horns / Split / Minuteman",href:"#ch-man",d:"man"},
     {see:"Three defenders above the FT line",def:"3-2 zone",call:"Carousel",href:"#carousel",d:"32"},
     {see:"Two jump the ball, middle creeps up",def:"Pressure 2-3",call:"Trapdoor",href:"#trapdoor",d:"23p"},
     {see:"Two up top, three sitting back",def:"Standard 2-3",call:"Liberty",href:"#zone23",d:"23"}
   ],
   chapters:[
     {id:"ch-man",label:"Offense",title:"Offense vs man-to-man",blurb:"Motion sets for when every defender has a man.",items:[
+      {id:"princeton",pathHash:"#myline",pathLabel:"What do I do?",call:"Princeton",vs:"vs Pressure man-to-man · 2-2-1 high post",status:"live",url:"princeton/",
+       summary:"Pete Carril's patient passing offense. Chin cut off the post, fill, reverse, then the post finds the backdoor cutter. Denied? Go backdoor. Sagging? Shoot the three.",
+       chips:["Entry","Chin cut","Fill","Reverse","Backdoor"],
+       diagram:{spots:[[182,262],[318,262],[66,158],[434,158],[250,186]],arrows:[{from:[182,262],via:[224,150],to:[238,96],kind:"cut"},{from:[434,158],via:[384,116],to:[276,92],kind:"cut"},{from:[66,158],to:[180,258],kind:"pass"}]}},
       {id:"split",call:"Split",vs:"vs Man-to-man · 4-out, 1-in",status:"live",url:"split/",
        summary:"Post entry, the passer screens for his wing, the wing pops for a shot, the screener slips to the rim. Everyone rotates through the post.",
        chips:["Entry","Split","Slip","Kick & Flash","Swing"],
