@@ -114,6 +114,16 @@ div.play.live:hover{border-color:var(--red)}
 .play .go{margin-top:0;padding:6px 0;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:center}
 .play .go::after{content:"";width:28px;height:2px;background:var(--red)}
 .play .tag{position:absolute;top:10px;left:10px;font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;padding:2px 8px}
+.play.ready{border-color:#1E9E5A;box-shadow:inset 0 0 0 1px #1E9E5A}
+div.play.ready:hover{border-color:#35C978}
+.play.ready .tag{background:#1E9E5A}
+.play.ready .vs{color:#35C978}
+.play.ready h3{color:#35C978}
+.play.ready .go::after{background:#35C978}
+.play.ready a.open:hover{color:#35C978}
+.play.ready a.where{background:#1E9E5A}
+.play.ready a.where:hover{background:#167A45}
+.play.ready .dia{background:#13241B}
 .play.soon{opacity:.62}
 .play.soon .tag{background:var(--line);color:var(--muted)}
 .play.soon h3{color:var(--dim);font-size:30px}
@@ -290,7 +300,7 @@ const PLAYBOOK={
       {id:"zoned",call:"TBD",vs:"Zone defense",status:"soon",summary:"Coming soon.",chips:[],diagram:{spots:[],xs:[[200,200],[300,200],[110,90],[250,70],[390,90]],arrows:[]}}
     ]},
     {id:"ch-warmups",label:"Warmups & drills",title:"Warmups & drills",blurb:"How we get loose, and how we look doing it.",items:[
-      {id:"buzzsaw",noPath:true,call:"Buzzsaw",vs:"Pregame warmup · 12 players, 2 balls",status:"live",url:"buzzsaw/",
+      {id:"buzzsaw",ready:true,pathHash:"#myline",pathLabel:"What do I do?",call:"Buzzsaw",vs:"Pregame warmup · 12 players, 2 balls",status:"live",url:"buzzsaw/",
        summary:"Scissor cuts through the lane, cut passes, a kick-out three and a short pull-up at the same time. Everyone rotates through five jobs.",
        chips:["Scissor cut","Cut passes","Kick out + pull-up","Close out","Rotate"],
        diagram:{spots:[[172,262],[328,262],[62,172],[438,172],[30,34],[470,34]],arrows:[{from:[172,262],via:[252,112],to:[312,94],kind:"cut"},{from:[328,262],via:[252,190],to:[214,176],kind:"cut"},{from:[312,94],to:[462,40],kind:"pass"}]}}
@@ -355,16 +365,16 @@ PLAYBOOK.chapters.forEach((ch,ci)=>{
   const cards=sec.querySelector(".cards");
   ch.items.forEach(it=>{
     const live=it.status==="live"&&it.url;
-    const card=document.createElement("div");card.className="play"+(live?" live":" soon");card.id=it.id;
+    const card=document.createElement("div");card.className="play"+(live?" live":" soon")+(live&&it.ready?" ready":"");card.id=it.id;
     const dia=document.createElement("div");dia.className="dia";dia.appendChild(diagram(it.diagram||{}));card.appendChild(dia);
     const tx=document.createElement("div");tx.className="txt";
-    tx.innerHTML=`<div class="vs"></div><h3></h3><p></p><div class="chips"></div>${live?'<div class="links"><a class="go open">Open play</a>'+(it.noPath?"":'<a class="where">Where do I go?</a>')+'</div>':""}`;
+    tx.innerHTML=`<div class="vs"></div><h3></h3><p></p><div class="chips"></div>${live?'<div class="links"><a class="go open">Open play</a>'+(it.noPath?"":'<a class="where"></a>')+'</div>':""}`;
     tx.querySelector(".vs").textContent=live?it.vs:"Coming soon";tx.querySelector("h3").textContent=live?it.call:it.vs;tx.querySelector("p").textContent=it.summary;
     it.chips.forEach((c,i)=>{const s=document.createElement("span");s.textContent=(i+1)+" "+c;tx.querySelector(".chips").appendChild(s);});
     if(live){const o=tx.querySelector("a.open");o.href=it.url;o.target="_blank";o.rel="noopener";
-      const w=tx.querySelector("a.where");if(w){w.href=it.url+"#path";w.target="_blank";w.rel="noopener";}}
+      const w=tx.querySelector("a.where");if(w){w.textContent=it.pathLabel||"Where do I go?";w.href=it.url+(it.pathHash||"#path");w.target="_blank";w.rel="noopener";}}
     card.appendChild(tx);
-    const tag=document.createElement("span");tag.className="tag";tag.textContent=live?"In the book":"Coming soon";card.appendChild(tag);
+    const tag=document.createElement("span");tag.className="tag";tag.textContent=live?(it.ready?"✓ Finished · ready to use":"In the book"):"Coming soon";card.appendChild(tag);
     cards.appendChild(card);
   });
   host.appendChild(sec);
