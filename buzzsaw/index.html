@@ -232,6 +232,59 @@ html.video .fs-sub{top:200px;max-width:370px;font-size:20px}
   </div>
 </section>
 
+<section id="build" class="hide-video">
+  <div class="sec-head">
+    <div class="eyebrow">How we teach it · 3 → 4 → 5 → 6 lines</div>
+    <h2>Build the Buzzsaw</h2>
+    <p>Nobody learns six lines at once. Each stage adds one piece and uses the same rotation as the full drill, so nothing gets unlearned. Move up a stage only when the team hits the goal.</p>
+  </div>
+  <div class="tabs" id="bTabs" role="group" aria-label="Stages"></div>
+  <div class="stage" style="margin-top:14px">
+    <div class="left-col">
+      <div class="court-box"><svg id="bSvg" viewBox="-70 -40 640 430" role="img" aria-label="Animated half court showing the selected teaching stage"></svg></div>
+      <p class="drill-cap" id="bCap"></p>
+    </div>
+    <div class="panel">
+      <div class="now">
+        <div class="tag" id="bTag"></div>
+        <h3 id="bName"></h3>
+        <p id="bNew" style="min-height:0"></p>
+      </div>
+      <div class="meta" id="bMeta"></div>
+      <div class="card" style="padding:12px;gap:4px"><div class="cue" style="font-size:16px">Say this</div><p id="bSay" style="font-weight:600"></p></div>
+      <div><div class="cue" style="font-size:16px">Run it in this order</div><ol id="bSteps" style="margin:4px 0 0;padding-left:20px;display:grid;gap:4px"></ol></div>
+      <div><div class="cue" style="font-size:16px">Rotation</div><p id="bRot"></p></div>
+      <div class="card" style="padding:12px;gap:4px;border-color:var(--accent)"><div class="cue" style="font-size:16px">Move up when</div><p id="bGoal" style="font-weight:600"></p></div>
+      <div class="controls">
+        <button class="primary" id="bPlay" type="button">Pause</button>
+        <button id="bSpeed" type="button">Speed: Walk</button>
+        <button id="bRe" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:28px">
+    <div class="eyebrow">Timeline</div>
+    <h2 style="font-size:clamp(28px,4vw,38px)">Five practices to pregame-ready</h2>
+    <p>About 8–10 minutes a day. Start each day with 2 minutes of the stage before, so it stays sharp.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Practice</th><th>Stage</th><th>Minutes</th><th>What it looks like</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Stage 1 · 3 lines</td><td>8</td><td>Walk it with no ball 3–4 times. Add the ball and walk, then jog. Add the passer's closeout in the last 3 minutes.</td></tr>
+      <tr><td>2</td><td>Stage 1 → Stage 2</td><td>2 + 8</td><td>2 minutes of Stage 1 at game speed. Then add the scissor cut with a coach feeding the pull-up. Walk, then jog.</td></tr>
+      <tr><td>3</td><td>Stage 2 → Stage 3</td><td>2 + 8</td><td>2 minutes of Stage 2. Then add the left wing line: two balls, two passers, two closeouts. Walk, then jog.</td></tr>
+      <tr><td>4</td><td>Stage 3 → Stage 4</td><td>2 + 10</td><td>2 minutes of Stage 3 at game speed. Then add the left corner and flip sides every rep. Walk one full lap, then jog.</td></tr>
+      <tr><td>5</td><td>Stage 4 · full Buzzsaw</td><td>8</td><td>Game speed with the pregame script: jog lap, game speed, then the buzz round to 20 makes. From here on, it's the pregame warmup.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><div class="cue">Behind?</div><h3>Stay put</h3><p>If a stage doesn't hit its goal, run it again next practice. It's better to show up to the first game with a clean Stage 3 than a messy Stage 4.</p></div>
+    <div class="card"><div class="cue">Speed</div><h3>Walk, jog, game</h3><p>Every new stage starts at a walk, even with great kids. The new piece is the timing, and timing is learned slow.</p></div>
+    <div class="card"><div class="cue">20 players</div><h3>Two baskets early</h3><p>Stages 1 and 2 run at two baskets, 10 at each, one coach per basket. From Stage 3 on, everyone is at one basket.</p></div>
+  </div>
+</section>
+
 <section id="rules" class="hide-video">
   <div class="sec-head">
     <div class="eyebrow">Where do I go?</div>
@@ -547,4 +600,169 @@ ta.addEventListener("blur",()=>{clearTimeout(timer);save();});
 })();
 </script>
 
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const C={floor:"#E3BA82",paint:"#CF9A5C",line:"#FFFBF3",navy:"#1B2A4A",teal:"#0C7C73",purple:"#6B4FA0",ball:"#E8601C",ink:"#131A26",coach:"#5F6B7A"};
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function along(path,t){const L=[];let tot=0;for(let i=1;i<path.length;i++){const d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);L.push(d);tot+=d;}
+  if(!tot)return path[0];let d=t*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const u=L[i]?clamp(d/L[i],0,1):1;return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];}d-=L[i];}return path[path.length-1];}
+function trim(path,a,b){const p=path.map(q=>q.slice());const s0=p[0],s1=p[1];let d=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);if(d>a)p[0]=[s0[0]+(s1[0]-s0[0])*a/d,s0[1]+(s1[1]-s0[1])*a/d];const n=p.length-1,e0=p[n-1],e1=p[n];d=Math.hypot(e1[0]-e0[0],e1[1]-e0[1]);if(d>b)p[n]=[e1[0]-(e1[0]-e0[0])*b/d,e1[1]-(e1[1]-e0[1])*b/d];return p;}
+function smoothD(p){if(p.length<3)return "M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L");let d="M"+p[0][0]+" "+p[0][1];for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=` Q${p[i][0]} ${p[i][1]} ${m[0]} ${m[1]}`;}const l=p[p.length-1];return d+` L${l[0]} ${l[1]}`;}
+
+/* ---------- stages ---------- */
+const STAGES=[
+ {name:"Cut and kick",lines:{LS:4,RW:3,RC:3},flip:false,coach:false,tag:"Stage 1 · 3 lines · 10 per basket",
+  isNew:"Just the kick-out side: one cutter, one passer, one shooter, one ball. This is the heart of the drill.",
+  say:"“Cut hard, jump stop, kick it. Passer, hit him and go close out.”",
+  steps:["Walk it with no ball, 3–4 times through every line.","Add the ball. Walk, then jog.","Add the closeout: the passer sprints at the corner shooter, hands high.","Game speed."],
+  rot:"Left slot → right wing → right corner → left slot. The shooter rebounds, outlets to the next passer, then goes to the left slot.",
+  goal:"10 reps in a row with a jump stop, an on-time kick and a closeout every time."},
+ {name:"The scissor",lines:{LS:3,RS:3,RW:2,RC:2},flip:false,coach:true,tag:"Stage 2 · 4 lines + coach · 10 per basket",
+  isNew:"Add the high cutter from the right slot. He crosses behind the low cutter for a pull-up. A coach stands at the left wing and feeds him.",
+  say:"“Low goes first. High waits a step, then crosses behind him. Never in front.”",
+  steps:["Walk the two cuts with no ball until nobody bumps.","Add both balls. Walk, then jog.","Coach counts “one” after the low cutter leaves. That's when high goes.","Game speed."],
+  rot:"Left slot → right wing → right corner → right slot → left slot. The high cutter rebounds his pull-up, passes it back to the coach and goes to the left slot.",
+  goal:"10 reps in a row with no collisions and the low cutter always going first."},
+ {name:"Two passers",lines:{LS:4,RS:4,LW:4,RW:4,RC:4},flip:false,coach:false,tag:"Stage 3 · 5 lines · all 20 at one basket",
+  isNew:"A player takes the coach's spot at the left wing. Now there are two passers and two closeouts, and it's the real Buzzsaw rotation, with the kick-out always to the right.",
+  say:"“Two balls, two passes, two closeouts. Then sprint to your new line.”",
+  steps:["Walk one full lap so everyone has been in all five lines.","Jog it.","Add the closeouts on both shots.","Game speed for 2 minutes. Count balls on the floor: zero."],
+  rot:"Left slot → right wing → right corner → right slot → left wing → left slot. These are the real Buzzsaw rules.",
+  goal:"2 minutes at game speed with no ball piling up on one wing and nobody lost."},
+ {name:"Full Buzzsaw",lines:{LS:4,RS:4,LW:3,RW:3,LC:3,RC:3},flip:true,coach:false,tag:"Stage 4 · 6 lines · sides flip every rep",
+  isNew:"Add the left corner. The kick-out switches sides every rep, so both corners shoot and every player does every job both ways.",
+  say:"“Watch where the ball goes. The kick-out side flips every time.”",
+  steps:["Walk one full lap. Point at the corner that's shooting before each rep.","Jog it.","Game speed with closeouts.","Buzz round: count makes out loud to 20."],
+  rot:"Use the three rules on this page. Cutters go to the wing on the side they finish. Passers go to whatever they closed out on. Corner shooters go to the slot on their side.",
+  goal:"20 makes in 2 minutes. Now it's your pregame warmup."}];
+
+/* ---------- court ---------- */
+const svg=document.getElementById("bSvg");
+const defs=el("defs",{},svg);
+const pat=el("pattern",{id:"bpl",width:"24",height:"8",patternUnits:"userSpaceOnUse"},defs);
+el("rect",{width:"24",height:"8",fill:C.floor},pat);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"#C99A5E","stroke-width":"0.6",opacity:"0.55"},pat);
+[["bTeal",C.teal],["bNavy",C.navy],["bPurple",C.purple],["bInk",C.ink]].forEach(([id,col])=>{const m=el("marker",{id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:col},m);});
+el("rect",{x:-70,y:-40,width:640,height:430,fill:"#D6A96E",rx:8},svg);
+el("rect",{x:0,y:0,width:500,height:300,fill:"url(#bpl)"},svg);
+const g=el("g",{fill:"none",stroke:C.line,"stroke-width":3},svg);
+el("rect",{x:170,y:0,width:160,height:190,fill:C.paint,stroke:C.line},g);
+el("path",{d:"M190 190 A60 60 0 0 0 310 190"},g);el("path",{d:"M190 190 A60 60 0 0 1 310 190","stroke-dasharray":"8 8"},g);
+el("path",{d:"M59.6 0 A197.5 197.5 0 1 0 440.4 0"},g);
+[[160,72,170],[330,72,340],[160,110,170],[330,110,340]].forEach(a=>el("line",{x1:a[0],y1:a[1],x2:a[2],y2:a[1]},g));
+el("line",{x1:220,y1:40,x2:280,y2:40,"stroke-width":4},g);el("circle",{cx:250,cy:52,r:9,stroke:C.ball},g);
+el("path",{d:"M0 300 V0 H500 V300",stroke:C.line,"stroke-width":4},g);
+const LINES=["LS","RS","LW","RW","LC","RC"];
+function spotPos(L,i){switch(L){case "LS":return [172,262+32*i];case "RS":return [328,262+32*i];case "LW":return [62-30*i,172+24*i];case "RW":return [438+30*i,172+24*i];case "LC":return [30-30*i,34+6*i];case "RC":return [470+30*i,34+6*i];}}
+const roleOf=L=>L[1]==="S"?"cut":L[1]==="W"?"pass":"shoot";
+const ROLECOL={cut:C.teal,pass:C.navy,shoot:C.purple};
+const LBL={LS:["LEFT SLOT",172,384,"middle"],RS:["RIGHT SLOT",328,384,"middle"],LW:["LEFT WING",-24,150,"middle"],RW:["RIGHT WING",524,150,"middle"],LC:["LEFT CORNER",-66,-22,"start"],RC:["RIGHT CORNER",566,-22,"end"]};
+const lblEl={};for(const k in LBL){const [t,x,y,a]=LBL[k];const e=el("text",{x,y,"text-anchor":a,fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":14,"letter-spacing":"0.5"},svg);e.textContent=t;lblEl[k]=e;}
+const gTrail=el("g",{},svg),gP=el("g",{},svg),gB=el("g",{},svg);
+const COACH=[62,172];
+const coachG=el("g",{transform:`translate(${COACH[0]},${COACH[1]})`},gP);el("rect",{x:-16,y:-16,width:32,height:32,rx:6,fill:C.coach,stroke:"#fff","stroke-width":2.5},coachG);
+const ct=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":15},coachG);ct.textContent="CO";
+const coachLbl=el("text",{x:-24,y:150,"text-anchor":"middle",fill:"#3A2A18","font-family":"Barlow Condensed, sans-serif","font-weight":800,"font-size":14},svg);coachLbl.textContent="COACH";
+const P={};for(let id=1;id<=20;id++){const gg=el("g",{},gP);const c=el("circle",{r:15,fill:C.navy,stroke:"#fff","stroke-width":2.5},gg);const t=el("text",{"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":800,"font-size":17},gg);t.textContent=id;P[id]={g:gg,c};}
+function ballGlyph(){const b=el("g",{},gB);el("circle",{r:8,fill:C.ball,stroke:"#5A2100","stroke-width":1.5},b);el("path",{d:"M-8 0 H8 M0 -8 V8",stroke:"#5A2100","stroke-width":1},b);return b;}
+const balls=[ballGlyph(),ballGlyph()];
+
+/* ---------- rep builder (same timing and rules as the full drill) ---------- */
+let st=STAGES[0];
+function buildRep(lines,K){
+  const U=K==="R"?"L":"R";const f=p=>K==="R"?p:[500-p[0],p[1]];const has=L=>!!lines[L];
+  const sU=U+"S",sK=K+"S",wK=K+"W",wU=U+"W",cK=K+"C";
+  const lowC=lines[sU][0],kickP=lines[wK][0],shooter=lines[cK][0];
+  const highC=has(sK)?lines[sK][0]:null,pullP=has(wU)?lines[wU][0]:null,coach=st.coach;
+  const nl={};for(const L in lines)nl[L]=lines[L].slice();
+  [sU,sK,wK,wU,cK].forEach(L=>{if(nl[L])nl[L].shift();});
+  nl[wK].push(lowC);nl[cK].push(kickP);
+  if(highC!=null)nl[has(wU)?wU:sU].push(highC);
+  if(pullP!=null)nl[sU].push(pullP);
+  nl[has(sK)?sK:sU].push(shooter);
+  const start={};for(const L in lines)lines[L].forEach((id,i)=>start[id]=spotPos(L,i));
+  const back=(id,L)=>spotPos(L,nl[L].indexOf(id));
+  const segs={};for(const id in start)segs[id]=[];
+  const S=(id,t0,t1,path,trail)=>segs[id].push({t0,t1,path,trail});
+  const shift=(L,t0,t1)=>{if(!lines[L])return;lines[L].slice(1).forEach((id,i)=>S(id,t0,t1,[spotPos(L,i+1),spotPos(L,i)]));};
+  shift(sU,0.4,1.1);shift(sK,0.5,1.2);shift(wK,1.2,1.8);shift(wU,1.2,1.8);shift(cK,2.1,2.7);
+  const rim=[250,52],rebS=f([272,66]),rebH=f([248,80]),pullSpot=f([228,186]);
+  S(lowC,0,1.1,[start[lowC],f([200,172]),f([252,112]),f([312,94])],"cut");
+  S(kickP,1.6,2.2,[start[kickP],f([452,112]),f([456,74])],"close");
+  S(lowC,1.8,3.0,[f([312,94]),f([380,130]),back(lowC,wK)]);
+  S(shooter,2.6,3.1,[start[shooter],f([380,44]),rebS]);
+  S(shooter,3.6,4.4,[rebS,f([300,200]),back(shooter,has(sK)?sK:sU)]);
+  S(kickP,2.3,3.2,[f([456,74]),back(kickP,cK)]);
+  const newK=nl[wK][0];
+  const ballK=[{t0:0,t1:0.75,hold:kickP},{t0:0.75,t1:1.15,from:kickP,to:lowC},{t0:1.15,t1:1.35,hold:lowC},{t0:1.35,t1:1.75,from:lowC,to:shooter},{t0:1.75,t1:1.95,hold:shooter},
+    {t0:1.95,t1:2.6,from:shooter,toPt:rim,arc:60},{t0:2.6,t1:2.9,fromPt:rim,toPt:rebS},{t0:2.9,t1:3.1,rest:rebS},{t0:3.1,t1:3.2,hold:shooter},{t0:3.2,t1:3.6,from:shooter,to:newK},{t0:3.6,t1:99,hold:newK}];
+  let ballU=null;
+  if(highC!=null){
+    S(highC,0.15,1.15,[start[highC],f([304,214]),f([252,190]),f([214,176])],"cut");S(highC,1.25,1.6,[f([214,176]),pullSpot]);
+    S(highC,2.3,2.8,[pullSpot,rebH]);S(highC,3.3,4.1,[rebH,f([150,190]),back(highC,has(wU)?wU:sU)]);
+    const src=pullP!=null?pullP:"coach";
+    if(pullP!=null){S(pullP,1.3,1.95,[start[pullP],f([150,192]),f([190,192])],"close");S(pullP,2.1,3.1,[f([190,192]),back(pullP,sU)]);}
+    const dest=pullP!=null?nl[wU][0]:"coach";
+    ballU=[{t0:0,t1:0.8,hold:src},{t0:0.8,t1:1.15,from:src,to:highC},{t0:1.15,t1:1.7,hold:highC},{t0:1.7,t1:2.3,from:highC,toPt:rim,arc:34},{t0:2.3,t1:2.6,fromPt:rim,toPt:rebH},{t0:2.6,t1:2.8,rest:rebH},{t0:2.8,t1:2.9,hold:highC},{t0:2.9,t1:3.3,from:highC,to:dest},{t0:3.3,t1:99,hold:dest}];
+  }
+  const side=s=>s==="L"?"left":"right";
+  const phases=highC==null?[
+    [0,"Cut",`${lowC} cuts in front of the rim to the ${side(K)} block.`],
+    [0.75,"Pass",`${kickP} bounces it to ${lowC} on the cut.`],
+    [1.3,"Kick out",`${lowC} jump stops and kicks to ${shooter} in the corner.`],
+    [1.9,"Close out",`${kickP} sprints at the shooter, hands high.`],
+    [2.6,"Rotate",`${shooter} rebounds and outlets to the next passer. Everyone sprints to a new line.`]]:[
+    [0,"Scissor cut",`${lowC} goes first, low to the ${side(K)} block. ${highC} crosses behind him to the ${side(U)} elbow.`],
+    [0.75,"Cut passes",`${kickP} bounces it to ${lowC}. ${pullP!=null?pullP:"The coach"} hits ${highC}.`],
+    [1.3,"Kick out + pull-up",`${lowC} kicks to ${shooter} in the corner. ${highC} takes one dribble and pulls up.`],
+    [1.9,"Close out",pullP!=null?`${pullP} closes out on the pull-up. ${kickP} closes out on the corner.`:`${kickP} closes out on the corner.`],
+    [2.6,"Rotate",`Shooters rebound and outlet. Everyone sprints to a new line.`]];
+  const role={};for(const L in lines)lines[L].forEach(id=>role[id]=roleOf(L));
+  return {segs,start,balls:[ballK,ballU],phases,next:nl,role};
+}
+
+/* ---------- playback ---------- */
+const REP=4.6;let lines,rep,repN=0,tt=0,playing=!reduce,speedI=0,last=null,curPhase=-1;
+const SPEEDS=[["Walk",0.45],["Jog",0.7],["Game",1]];
+function posOf(id){return id==="coach"?COACH:null;}
+function posAt(id,t){const s=rep.segs[id];let p=rep.start[id];for(const q of s){if(t>=q.t1)p=q.path[q.path.length-1];else if(t>=q.t0){return along(q.path,ease((t-q.t0)/(q.t1-q.t0)));}else break;}return p;}
+const at=(id,t)=>posOf(id)||posAt(id,t);
+function ballAt(tl,t){for(const k of tl){if(t<k.t0||t>=k.t1)continue;const u=(t-k.t0)/(k.t1-k.t0);
+  if(k.hold!=null){const p=at(k.hold,t);return [p[0]+12,p[1]-12];}
+  if(k.rest)return k.rest;
+  const A=k.from!=null?at(k.from,k.t0):k.fromPt,Z=k.to!=null?at(k.to,k.t1):k.toPt,a=[A[0]+(k.from!=null?12:0),A[1]-(k.from!=null?12:0)],z=[Z[0]+(k.to!=null?12:0),Z[1]-(k.to!=null?12:0)];
+  return [a[0]+(z[0]-a[0])*u,a[1]+(z[1]-a[1])*u-(k.arc?Math.sin(Math.PI*u)*k.arc:0)];}
+  return null;}
+function drawTrails(){gTrail.innerHTML="";for(const id in rep.segs)rep.segs[id].forEach(q=>{if(!q.trail)return;const col=q.trail==="cut"?C.teal:C.navy;el("path",{d:smoothD(trim(q.path,18,18)),fill:"none",stroke:col,"stroke-width":3.5,"stroke-linecap":"round",opacity:.75,"marker-end":`url(#b${q.trail==="cut"?"Teal":"Navy"})`},gTrail);});}
+function newRep(){repN++;const K=st.flip?(repN%2?"R":"L"):"R";rep=buildRep(lines,K);tt=0;curPhase=-1;
+  for(const id in rep.role)P[id].c.setAttribute("fill",ROLECOL[rep.role[id]]);drawTrails();}
+function setPhase(){let k=0;rep.phases.forEach((p,i)=>{if(tt>=p[0])k=i;});if(k===curPhase)return;curPhase=k;const p=rep.phases[k];
+  document.getElementById("bCap").textContent=`Rep ${repN}${st.flip?(repN%2?" · kick-out right":" · kick-out left"):""} · ${p[1]}: ${p[2]}`;}
+function render(){for(const id in rep.start)P[id].g.setAttribute("transform",`translate(${posAt(+id,tt)})`);
+  rep.balls.forEach((tl,i)=>{if(!tl){balls[i].style.display="none";return;}balls[i].style.display="";const b=ballAt(tl,tt);if(b)balls[i].setAttribute("transform",`translate(${b})`);});setPhase();}
+function reset(){lines={};let id=1;for(const L in st.lines){lines[L]=[];for(let i=0;i<st.lines[L];i++)lines[L].push(id++);}
+  for(let k=1;k<=20;k++)P[k].g.style.display=k<id?"":"none";
+  LINES.forEach(L=>lblEl[L].style.display=lines[L]?"":"none");coachG.style.display=st.coach?"":"none";coachLbl.style.display=st.coach?"":"none";
+  repN=0;newRep();render();}
+function tick(ts){if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;
+  if(playing){tt+=dt*SPEEDS[speedI][1];if(tt>=REP){lines=rep.next;newRep();}render();}
+  requestAnimationFrame(tick);}
+function pick(i){st=STAGES[i];[...document.getElementById("bTabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+  const $=id=>document.getElementById(id);$("bTag").textContent=st.tag;$("bName").textContent=st.name;$("bNew").textContent=st.isNew;$("bSay").textContent=st.say;
+  $("bSteps").innerHTML=st.steps.map(s=>`<li>${s}</li>`).join("");$("bRot").textContent=st.rot;$("bGoal").textContent=st.goal;
+  const n=Object.values(st.lines).reduce((a,b)=>a+b,0),nl=Object.keys(st.lines).length;
+  $("bMeta").innerHTML=`<span>${nl} lines${st.coach?" + coach":""}</span><span>${n} players shown${n<20?" (other 10 at the other basket)":""}</span><span>${st.coach||nl===3?"1–2 balls":"2 balls"}</span>`;
+  speedI=0;$("bSpeed").textContent="Speed: Walk";reset();}
+const tabs=document.getElementById("bTabs");
+STAGES.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=`${i+1} · ${Object.keys(s.lines).length} lines`;b.onclick=()=>pick(i);tabs.appendChild(b);});
+const pb=document.getElementById("bPlay");pb.textContent=playing?"Pause":"Play";pb.onclick=()=>{playing=!playing;pb.textContent=playing?"Pause":"Play";};
+document.getElementById("bSpeed").onclick=e=>{speedI=(speedI+1)%3;e.target.textContent="Speed: "+SPEEDS[speedI][0];};
+document.getElementById("bRe").onclick=reset;
+pick(0);requestAnimationFrame(tick);
+window.__bz={get lines(){return lines},pick,step(){tt=REP-0.001;}};
+})();
+</script>
 </body></html>
